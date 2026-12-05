@@ -54,5 +54,5 @@ offset_right = 20.0
 offset_bottom = -25.0
 text = "aaa"
 
-[node name="Node" type="Node" parent="." unique_id=1367407758]
+[node name="VIDA" type="Node" parent="." unique_id=1367407758]
 script = ExtResource("3_rw1wl")
