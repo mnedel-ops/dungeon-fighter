@@ -1,9 +1,14 @@
 extends CharacterBody2D
 class_name Boss
 
+signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+
 @onready var player: Player = get_tree().current_scene.get_node("Player")
+@onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
-@onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK (corpo a corpo) - criar na cena
+@onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK - criar na cena
+@onready var pain_box: Area2D = $PainBox
+@onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
 @onready var vida: Node = $Node   # node com vida.gd (dica: renomeie para "Vida" na cena)
 @onready var label: Label = $Label
 
@@ -29,8 +34,10 @@ const ATTACK_TIME := 0.4          # hitbox do ATTACK ligada
 const ATTACK_COOLDOWN := 0.6      # pausa entre ATTACKs
 const MID_REST_TIME := Vector2(0.6, 1.2)
 const BEAM_TIME := Vector2(1.5, 2.0)
+const HURT_TIME := 0.3            # boss fica atordoado (sem knockback)
+const DEATH_FADE_TIME := 1.0
 
-enum State { CHASE, ACT, MANUP, FLEE }
+enum State { CHASE, ACT, MANUP, FLEE, HURT, DEAD }
 enum Action { REST, ATTACK, INTELLECT_EAT, SMART_BEAM }
 
 # Ações sorteadas quando player está no alcance do beam mas NÃO perto
@@ -40,6 +47,7 @@ var state: State = State.CHASE
 var action: Action = Action.REST
 var action_timer := 0.0
 var close_timer := 0.0
+var hurt_timer := 0.0
 var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à direita
 
 
@@ -50,18 +58,29 @@ func _ready() -> void:
 	else:
 		push_warning("Boss: falta Node2D/AttackBox/AttackBox (hitbox do ATTACK)")
 
+	# Boss.tscn não liga PainBox -> Vida; liga aqui
+	if not pain_box.area_entered.is_connected(vida._on_pain_box_area_entered):
+		pain_box.area_entered.connect(vida._on_pain_box_area_entered)
+	vida.apanhei.connect(_on_vida_apanhei)
+	vida.morri.connect(_on_vida_morri)
+
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(player):  # player morreu (queue_free)
+	velocity += get_gravity() * delta
+
+	# Morto, ou player morto/sumiu: só gravidade, boss parado
+	if state == State.DEAD or not is_instance_valid(player) or player.is_dead:
+		velocity.x = 0.0
+		if state != State.DEAD:
+			_end_action()
+		move_and_slide()
 		return
 
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
 	var dist := global_position.distance_to(player.global_position)
+	_face_player()   # encara o player SEMPRE, em qualquer estado
 
-	# vida baixa -> FLEE, de qualquer estado (não volta)
-	if state != State.FLEE and _is_low_hp():
+	# vida baixa -> FLEE (não interrompe HURT; HURT decide ao terminar)
+	if state not in [State.FLEE, State.HURT] and _is_low_hp():
 		_enter_flee()
 
 	match state:
@@ -69,6 +88,7 @@ func _physics_process(delta: float) -> void:
 		State.ACT:   _state_act(delta, dist)
 		State.MANUP: _state_manup(delta, dist)
 		State.FLEE:  _state_flee(dist)
+		State.HURT:  _state_hurt(delta)
 
 	move_and_slide()
 	label.text = "%s | %s" % [State.find_key(state), Action.find_key(action)]
@@ -76,7 +96,6 @@ func _physics_process(delta: float) -> void:
 
 # ================= CHASE: anda até o player =================
 func _state_chase(dist: float) -> void:
-	_face_player()
 	if _is_close():
 		_enter_manup()
 	elif dist <= BEAM_RANGE:
@@ -89,7 +108,6 @@ func _state_chase(dist: float) -> void:
 func _enter_act() -> void:
 	state = State.ACT
 	velocity.x = 0.0
-	_face_player()  # trava o lado durante a ação
 	var next: Action = MID_ACTIONS.pick_random()
 	match next:
 		Action.SMART_BEAM: _start_action(next, randf_range(BEAM_TIME.x, BEAM_TIME.y))
@@ -120,7 +138,6 @@ func _enter_manup() -> void:
 	state = State.MANUP
 	velocity.x = 0.0
 	close_timer = 0.0
-	_face_player()
 	_start_action(Action.ATTACK, ATTACK_TIME)
 
 
@@ -164,8 +181,7 @@ func _resolve_intellect_eat() -> void:
 		return
 	var player_vida := player.get_node_or_null("Vida")
 	if player_vida:
-		player_vida.vida_atual = 0
-		player_vida.morri.emit()
+		player_vida.matar()
 
 
 # ================= FLEE: vida baixa, foge do player =================
@@ -176,12 +192,57 @@ func _enter_flee() -> void:
 
 
 func _state_flee(dist: float) -> void:
-	_face_player()
 	if dist < FLEE_SAFE_DISTANCE:
 		velocity.x = direction * FLEE_SPEED   # direction=1 (player à esq.) -> foge p/ direita
 	else:
 		velocity.x = 0.0
 	# TODO: boss encurralado na parede -> voltar a MANUP / pular
+
+
+# ================= HURT: levou dano, atordoa rapidinho (sem knockback) =================
+func _on_vida_apanhei(_origem: Vector2) -> void:
+	if state == State.DEAD:
+		return
+	_end_action()               # cancela beam/ataque/INTELLECT_EAT em andamento
+	action = Action.REST
+	close_timer = 0.0
+	velocity.x = 0.0
+	state = State.HURT
+	hurt_timer = HURT_TIME
+
+	# flash vermelho
+	sprite_2d.modulate = Color(1.0, 0.4, 0.4)
+	create_tween().tween_property(sprite_2d, "modulate", Color.WHITE, HURT_TIME)
+
+
+func _state_hurt(delta: float) -> void:
+	velocity.x = 0.0
+	hurt_timer -= delta
+	if hurt_timer > 0.0:
+		return
+	# acabou o atordoamento: vida baixa -> foge, senão volta a perseguir (CHASE reencaixa em ACT/MANUP)
+	if _is_low_hp():
+		_enter_flee()
+	else:
+		state = State.CHASE
+
+
+# ================= DEAD =================
+func _on_vida_morri() -> void:
+	if state == State.DEAD:
+		return
+	_end_action()
+	action = Action.REST
+	state = State.DEAD
+	velocity.x = 0.0
+	pain_shape.set_deferred("disabled", true)  # não leva mais dano
+	label.text = "DEAD"
+
+	var tween := create_tween()
+	tween.tween_property(sprite_2d, "modulate:a", 0.0, DEATH_FADE_TIME)
+	await tween.finished
+	died.emit()
+	queue_free()
 
 
 # ================= Ações =================
@@ -220,5 +281,8 @@ func _is_low_hp() -> bool:
 
 func _face_player() -> void:
 	direction = 1 if global_position.x > player.global_position.x else -1
-	if scale.x != direction:
-		scale.x = direction
+	# CharacterBody2D: depois do move_and_slide() o Godot re-decompõe o transform
+	# (scale.x = -1 vira rotation = PI + scale.y = -1), então ler scale.x engana
+	# e o boss ficava virado para o lado errado. O eixo X do transform é confiável.
+	if signf(transform.x.x) != direction:
+		transform = Transform2D(Vector2(direction, 0.0), Vector2(0.0, 1.0), position)

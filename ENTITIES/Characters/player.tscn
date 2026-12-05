@@ -16,7 +16,7 @@ size = Vector2(12, 15)
 
 [sub_resource type="Animation" id="Animation_2q3dc"]
 resource_name = "Apanhar"
-length = 0.4583375136595219
+length = 0.45833752
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -57,7 +57,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_q00w3"]
 resource_name = "Ataque"
-length = 0.12500417039208114
+length = 0.12500417
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -146,7 +146,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_cw2lv"]
 resource_name = "Dash"
-length = 0.2500041741173714
+length = 0.25000417
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -199,7 +199,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_1406c"]
 resource_name = "Fall"
-length = 0.3333375099342316
+length = 0.33333752
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -317,7 +317,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_i4hm3"]
 resource_name = "Jump"
-length = 0.2500041741173714
+length = 0.25000417
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -561,7 +561,7 @@ debug_color = Color(0, 1, 0, 0.41960785)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1622780184]
 libraries/ = SubResource("AnimationLibrary_uyvmm")
 
-[node name="Vida" type="Node" parent="." unique_id=1893191748]
+[node name="VIDA" type="Node" parent="." unique_id=1893191748]
 script = ExtResource("10_2q3dc")
 
 [node name="PainBox" type="Area2D" parent="." unique_id=1201793845]
@@ -591,5 +591,5 @@ position = Vector2(6, -8)
 shape = SubResource("RectangleShape2D_2hs0m")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
-[connection signal="morri" from="Vida" to="." method="_on_vida_morri"]
-[connection signal="area_entered" from="PainBox" to="Vida" method="_on_pain_box_area_entered"]
+[connection signal="morri" from="VIDA" to="." method="_on_vida_morri"]
+[connection signal="area_entered" from="PainBox" to="VIDA" method="_on_pain_box_area_entered"]
