@@ -11,11 +11,14 @@ const FLEE_SPEED = SPEED * 2
 const SAFE_DISTANCE : float = 64.00
 const DANGER_DISTANCE : float = SAFE_DISTANCE/2
 
-enum States {IDLE, WALK, JUMP, FALL, FLEE, TELEPORT}
+enum States {IDLE, WALK, JUMP, FALL, FLEE}
 enum Action_States {NONE, ATTACK, INTELLECT_EAT, SMART_BEAN}
 
-var act_state: Action_States = Action_States.NONE
 var state: States = States.IDLE
+var act_state: Action_States = Action_States.NONE
+
+const ACT_STATE_DURATION := 1.0
+var act_state_timer := ACT_STATE_DURATION
 
 @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox
 
@@ -23,18 +26,15 @@ var state: States = States.IDLE
 var direction : int = 1
 var old_direction :int = direction
 
-
-#Sortear o estado de fuga e de ataque
-#var states = [State.Idle, State.Walk, State.Attack]
-#var next_state = states.pick_random()   
 func _ready() -> void:
 	hit_box.set_deferred("disabled", true)
 func _physics_process(delta: float) -> void:
 	velocity += get_gravity() * delta
-	
+
 	# Estados
 	if position.distance_to(player.position) > SAFE_DISTANCE:
 		state = States.WALK
+		
 	else: 
 		state = States.IDLE
 	
@@ -42,16 +42,18 @@ func _physics_process(delta: float) -> void:
 		state = States.FLEE
 		
 	#Ataque de laser
-	if (position.distance_to(player.position) > DANGER_DISTANCE and position.distance_to(player.position) < SAFE_DISTANCE) and hit_box.disabled:
-		act_state = Action_States.SMART_BEAN
+	if (position.distance_to(player.position) > DANGER_DISTANCE and position.distance_to(player.position) < SAFE_DISTANCE):
+		act_state_timer -= delta
+		print_debug(delta)
+		if act_state_timer <= 0:
+			act_state = Action_States.values().pick_random() #Sortear o estado em que vai ficar. Preciso de uma forma de ele ficar ali por um tempo
+			
 	elif !hit_box.disabled:
 		act_state = Action_States.NONE
+
 	if position.distance_to(player.position) > 10:
 		move_and_slide()
 	
-	if state == States.FLEE and velocity.x == 0:
-		state = States.TELEPORT
-
 #	Controlar o sentido do Boss
 	if position.x > player.position.x:
 		direction = 1
@@ -65,8 +67,8 @@ func _physics_process(delta: float) -> void:
 	match state:
 		States.IDLE: idle()
 		States.WALK: walk()
-		#States.FLEE: flee()
-		#States.TELEPORT: teleport()
+		States.FLEE: flee()
+	
 	match act_state:
 		Action_States.NONE: none()
 		Action_States.SMART_BEAN: smart_bean()
@@ -81,16 +83,16 @@ func walk():
 func flee():
 	velocity = -position.direction_to(player.position) * FLEE_SPEED
 
-func teleport() -> void:
-	if direction > 0:
-		position.x = player.position.x - SAFE_DISTANCE
-	elif direction < 0:
-		position.x = player.position.x + SAFE_DISTANCE
-
-
+#Acoes de ataque
 func none():
 	hit_box.set_deferred("disabled", true)
-	
+	act_state_timer = ACT_STATE_DURATION
+	print("none")
 
 func smart_bean():
 	hit_box.set_deferred("disabled", false)
+	print("IM FIRING MA LASAAAAAAA")
+
+func manup():
+	print("sou macho")
+	
