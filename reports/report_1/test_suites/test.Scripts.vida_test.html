@@ -51,7 +51,7 @@
 				</div>
 				<div class="summary-item">
 					<span class="label">Failures</span>
-					<span class="value">326</span>
+					<span class="value">0</span>
 				</div>
 				<div class="summary-item">
 					<span class="label">Orphans</span>
@@ -59,13 +59,13 @@
 				</div>
 				<div class="summary-item">
 					<span class="label">Duration</span>
-					<span class="value">5s 464ms</span>
+					<span class="value">22s 928ms</span>
 				</div>
 				<div class="success-rate">
-					<div class="check-icon status-error">✓</div>
+					<div class="check-icon status-passed">✓</div>
 					<div class="rate-text">
 						<span class="label">Success Rate</span>
-						<span class="value">0%</span>
+						<span class="value">100%</span>
 					</div>
 				</div>
 			</div>
@@ -95,21 +95,12 @@
 						
 								<tr class="testcase-group">
 									<td>test_player_starts_with_full_health</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>71ms</td>
+									<td>70ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_starts_with_full_health&#39; in res://test/Scripts/vida_test.gd:68
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -118,21 +109,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_takes_damage_and_enters_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
 									<td>81ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;apanhei&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_takes_damage_and_enters_hurt&#39; in res://test/Scripts/vida_test.gd:74
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -141,38 +123,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_recovers_from_hurt_without_regaining_life</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>129ms</td>
+									<td>592ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_recovers_from_hurt_without_regaining_life&#39; in res://test/Scripts/vida_test.gd:86
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_recovers_from_hurt_without_regaining_life&#39; in res://test/Scripts/vida_test.gd:92
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -181,195 +137,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_knockback_pushes_away_from_hit_on_the_left</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>759ms</td>
+									<td>735ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_left&#39; in res://test/Scripts/vida_test.gd:97
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting:
- 96.000000
- but was
- 0.000000
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_left&#39; in res://test/Scripts/vida_test.gd:98
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Expecting:
- 0.000000
- in range between
- 5.000000 &lt;&gt; 40.000000
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_left&#39; in res://test/Scripts/vida_test.gd:101
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -378,195 +151,12 @@ Expecting:
 
 								<tr class="testcase-group">
 									<td>test_player_knockback_pushes_away_from_hit_on_the_right</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>750ms</td>
+									<td>757ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_right&#39; in res://test/Scripts/vida_test.gd:106
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting:
- -96.000000
- but was
- 0.000000
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_right&#39; in res://test/Scripts/vida_test.gd:107
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Expecting:
- 0.000000
- in range between
- -40.000000 &lt;&gt; -5.000000
-	at &#39;test_player_knockback_pushes_away_from_hit_on_the_right&#39; in res://test/Scripts/vida_test.gd:110
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -575,29 +165,12 @@ Expecting:
 
 								<tr class="testcase-group">
 									<td>test_player_knockback_has_a_small_hop</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>58ms</td>
+									<td>86ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_knockback_has_a_small_hop&#39; in res://test/Scripts/vida_test.gd:114
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting:
- -80.000000
- but was
- 0.000000
-	at &#39;test_player_knockback_has_a_small_hop&#39; in res://test/Scripts/vida_test.gd:115
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
 
 										</pre>
 									</td>
@@ -606,49 +179,12 @@ Expecting:
 
 								<tr class="testcase-group">
 									<td>test_player_cancels_attack_when_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>150ms</td>
+									<td>149ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_cancels_attack_when_hurt&#39; in res://test/Scripts/vida_test.gd:123
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting: &#39;false&#39; but is &#39;true&#39;
-	at &#39;test_player_cancels_attack_when_hurt&#39; in res://test/Scripts/vida_test.gd:125
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Expecting: &#39;true&#39; but is &#39;false&#39;
-	at &#39;test_player_cancels_attack_when_hurt&#39; in res://test/Scripts/vida_test.gd:126
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Expecting:
- 6
- but was
- 5
-	at &#39;test_player_cancels_attack_when_hurt&#39; in res://test/Scripts/vida_test.gd:127
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -657,46 +193,12 @@ Expecting:
 
 								<tr class="testcase-group">
 									<td>test_player_cancels_dash_when_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>156ms</td>
+									<td>124ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_cancels_dash_when_hurt&#39; in res://test/Scripts/vida_test.gd:135
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting: &#39;false&#39; but is &#39;true&#39;
-	at &#39;test_player_cancels_dash_when_hurt&#39; in res://test/Scripts/vida_test.gd:137
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
-Expecting:
- 6
- but was
- 4
-	at &#39;test_player_cancels_dash_when_hurt&#39; in res://test/Scripts/vida_test.gd:138
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -705,106 +207,12 @@ Expecting:
 
 								<tr class="testcase-group">
 									<td>test_player_cannot_jump_while_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>420ms</td>
+									<td>426ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_cannot_jump_while_hurt&#39; in res://test/Scripts/vida_test.gd:142
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting to be greater than:
- -120.000000 but was -288.000000
-	at &#39;test_player_cannot_jump_while_hurt&#39; in res://test/Scripts/vida_test.gd:149
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -813,27 +221,12 @@ Expecting to be greater than:
 
 								<tr class="testcase-group">
 									<td>test_player_never_gains_health</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>3s 413ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_never_gains_health&#39; in res://test/Scripts/vida_test.gd:153
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_never_gains_health&#39; in res://test/Scripts/vida_test.gd:154
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -842,27 +235,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_negative_or_zero_damage_does_not_heal</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
 									<td>80ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_player&#39; in res://test/Scripts/vida_test.gd:42
-	at &#39;test_player_negative_or_zero_damage_does_not_heal&#39; in res://test/Scripts/vida_test.gd:167
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_negative_or_zero_damage_does_not_heal&#39; in res://test/Scripts/vida_test.gd:168
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -871,21 +249,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_health_only_goes_down</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>1s 101ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_health_only_goes_down&#39; in res://test/Scripts/vida_test.gd:176
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -894,21 +263,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_dies_when_health_reaches_zero</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>1s 812ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;morri&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_dies_when_health_reaches_zero&#39; in res://test/Scripts/vida_test.gd:186
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -917,21 +277,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_dead_cannot_be_hurt_again_nor_heal</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>1s 34ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_dead_cannot_be_hurt_again_nor_heal&#39; in res://test/Scripts/vida_test.gd:201
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -940,21 +291,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_dead_ignores_input</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>1s 549ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;matar&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;test_player_dead_ignores_input&#39; in res://test/Scripts/vida_test.gd:217
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -963,21 +305,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_hitkill_skips_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>992ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;apanhei&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_hitkill_skips_hurt&#39; in res://test/Scripts/vida_test.gd:229
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -986,270 +319,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_player_pain_box_overlap_causes_damage</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>587ms</td>
+									<td>96ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-	at &#39;test_player_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:241
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:242
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_player_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:244
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting: &#39;true&#39; but is &#39;false&#39;
-	at &#39;test_player_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:243
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
 
 										</pre>
 									</td>
@@ -1258,21 +333,12 @@ Expecting: &#39;true&#39; but is &#39;false&#39;
 
 								<tr class="testcase-group">
 									<td>test_player_own_hitbox_does_not_hurt_himself</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>82ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;_on_pain_box_area_entered&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;test_player_own_hitbox_does_not_hurt_himself&#39; in res://test/Scripts/vida_test.gd:252
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1281,21 +347,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_starts_with_full_health</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
 									<td>81ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_starts_with_full_health&#39; in res://test/Scripts/vida_test.gd:261
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1304,21 +361,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_takes_damage_and_enters_hurt</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>89ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;apanhei&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_takes_damage_and_enters_hurt&#39; in res://test/Scripts/vida_test.gd:267
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1327,93 +375,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_has_no_knockback</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>330ms</td>
+									<td>329ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_boss&#39; in res://test/Scripts/vida_test.gd:46
-	at &#39;test_boss_has_no_knockback&#39; in res://test/Scripts/vida_test.gd:278
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting:
- 0.000000
- but was
- -16.000000
-	at &#39;test_boss_has_no_knockback&#39; in res://test/Scripts/vida_test.gd:279
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Expecting to be less than:
- 0.500000 but was 4.000854
-	at &#39;test_boss_has_no_knockback&#39; in res://test/Scripts/vida_test.gd:281
-	at &#39;frames&#39; in res://test/Scripts/arena_helper.gd:56
 
 										</pre>
 									</td>
@@ -1422,27 +389,12 @@ Expecting to be less than:
 
 								<tr class="testcase-group">
 									<td>test_boss_never_gains_health</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>4s 84ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_boss&#39; in res://test/Scripts/vida_test.gd:46
-	at &#39;test_boss_never_gains_health&#39; in res://test/Scripts/vida_test.gd:285
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_never_gains_health&#39; in res://test/Scripts/vida_test.gd:286
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1451,27 +403,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_negative_or_zero_damage_does_not_heal</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>80ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_boss&#39; in res://test/Scripts/vida_test.gd:46
-	at &#39;test_boss_negative_or_zero_damage_does_not_heal&#39; in res://test/Scripts/vida_test.gd:294
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_negative_or_zero_damage_does_not_heal&#39; in res://test/Scripts/vida_test.gd:295
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1480,33 +417,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_does_not_heal_when_fleeing</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>2s 399ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_boss&#39; in res://test/Scripts/vida_test.gd:46
-	at &#39;test_boss_does_not_heal_when_fleeing&#39; in res://test/Scripts/vida_test.gd:302
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;receber_dano&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;_hit_boss&#39; in res://test/Scripts/vida_test.gd:46
-	at &#39;test_boss_does_not_heal_when_fleeing&#39; in res://test/Scripts/vida_test.gd:303
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_does_not_heal_when_fleeing&#39; in res://test/Scripts/vida_test.gd:304
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1515,21 +431,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_dies_when_health_reaches_zero</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>1s 144ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;morri&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_dies_when_health_reaches_zero&#39; in res://test/Scripts/vida_test.gd:312
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1538,21 +445,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_dead_cannot_be_hurt_again</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>81ms</td>
+									<td>1s 285ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_dead_cannot_be_hurt_again&#39; in res://test/Scripts/vida_test.gd:328
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1561,270 +459,12 @@ Godot Runtime Error !
 
 								<tr class="testcase-group">
 									<td>test_boss_pain_box_overlap_causes_damage</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>581ms</td>
+									<td>79ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-	at &#39;test_boss_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:344
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:62
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;&lt;anonymous lambda&gt;&#39; in res://test/Scripts/vida_test.gd:345
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;VIDA_Max&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;test_boss_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:347
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
-Expecting: &#39;true&#39; but is &#39;false&#39;
-	at &#39;test_boss_pain_box_overlap_causes_damage&#39; in res://test/Scripts/vida_test.gd:346
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:65
 
 										</pre>
 									</td>
@@ -1833,21 +473,12 @@ Expecting: &#39;true&#39; but is &#39;false&#39;
 
 								<tr class="testcase-group">
 									<td>test_boss_own_beam_does_not_hurt_boss</td>
-									<td><span class="status status-error">ERROR</span></td>
+									<td><span class="status status-passed">PASSED</span></td>
 									<td>0</td>
 									<td>0</td>
-									<td>80ms</td>
+									<td>74ms</td>
 									<td class="report-column">
 										<pre>
-Godot Runtime Error !
-  &#39;Attempt to call function &#39;_on_pain_box_area_entered&#39; in base &#39;null instance&#39; on a null instance.&#39;
-	at &#39;test_boss_own_beam_does_not_hurt_boss&#39; in res://test/Scripts/vida_test.gd:355
-	at &#39;before_test&#39; in res://test/Scripts/vida_test.gd:22
-	at &#39;wait_until&#39; in res://test/Scripts/arena_helper.gd:63
-Godot Runtime Error !
-  &#39;Invalid access to property or key &#39;vida_atual&#39; on a base object of type &#39;null instance&#39;.&#39;
-	at &#39;_is_low_hp&#39; in res://Scripts/boss.gd:279
-	at &#39;_physics_process&#39; in res://Scripts/boss.gd:83
 
 										</pre>
 									</td>
@@ -1864,7 +495,7 @@ Godot Runtime Error !
 	</main>
 
 	<footer>
-		<p>Generated by <a href="https://github.com/MikeSchulze/gdUnit4">GdUnit4</a> at 2026-12-05 22:51:21</p>
+		<p>Generated by <a href="https://github.com/MikeSchulze/gdUnit4">GdUnit4</a> at 2026-12-06 13:23:18</p>
 		<div class="status-legend">
 			<span class="status-legend-item">
 				<span class="status-box status-skipped"></span> Skipped

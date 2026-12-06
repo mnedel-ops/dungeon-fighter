@@ -9,7 +9,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 @onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK - criar na cena
 @onready var pain_box: Area2D = $PainBox
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
-@onready var vida: Node = $Node   # node com vida.gd (dica: renomeie para "Vida" na cena)
+@onready var vida: Node = $Vida   # node com vida.gd
 @onready var label: Label = $Label
 
 # ---------- Movimento ----------

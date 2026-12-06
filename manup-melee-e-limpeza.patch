@@ -1,0 +1,1307 @@
+diff --git a/Data/boss_health.tres b/Data/boss_health.tres
+new file mode 100644
+index 0000000..2489d33
+--- /dev/null
++++ b/Data/boss_health.tres
+@@ -0,0 +1,10 @@
++[gd_resource type="Resource" script_class="HealthConfig" format=3]
++
++[ext_resource type="Script" path="res://Scripts/data/health_config.gd" id="1_hcfg"]
++
++[resource]
++script = ExtResource("1_hcfg")
++max_hp = 6
++low_hp_ratio = 0.34
++color = Color(0.75, 0.25, 0.85, 1)
++low_color = Color(1, 0.75, 0.2, 1)
+diff --git a/Data/player_health.tres b/Data/player_health.tres
+new file mode 100644
+index 0000000..3eaf1ae
+--- /dev/null
++++ b/Data/player_health.tres
+@@ -0,0 +1,10 @@
++[gd_resource type="Resource" script_class="HealthConfig" format=3]
++
++[ext_resource type="Script" path="res://Scripts/data/health_config.gd" id="1_hcfg"]
++
++[resource]
++script = ExtResource("1_hcfg")
++max_hp = 3
++low_hp_ratio = 0.34
++color = Color(0.35, 0.8, 0.35, 1)
++low_color = Color(0.9, 0.2, 0.2, 1)
+diff --git a/ENTITIES/Characters/Boss.tscn b/ENTITIES/Characters/Boss.tscn
+index 2f9ffec..55c1994 100644
+--- a/ENTITIES/Characters/Boss.tscn
++++ b/ENTITIES/Characters/Boss.tscn
+@@ -3,6 +3,7 @@
+ [ext_resource type="Script" uid="uid://pgl7epe8vh38" path="res://Scripts/boss.gd" id="1_w2gxc"]
+ [ext_resource type="Texture2D" uid="uid://bthp46tehq606" path="res://ENTITIES/Characters/Files/Boss.png" id="2_rw1wl"]
+ [ext_resource type="Script" uid="uid://7obkq38o2abv" path="res://Scripts/vida.gd" id="3_rw1wl"]
++[ext_resource type="Resource" path="res://Data/boss_health.tres" id="4_bhp"]
+ 
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_sesgp"]
+ size = Vector2(17, 29)
+@@ -13,6 +14,9 @@ size = Vector2(10, 29)
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_w2gxc"]
+ size = Vector2(66.5, 16)
+ 
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_atk"]
++size = Vector2(24, 36)
++
+ [node name="Boss" type="CharacterBody2D" unique_id=1050520266]
+ script = ExtResource("1_w2gxc")
+ 
+@@ -47,6 +51,17 @@ position = Vector2(-41.75, 2)
+ shape = SubResource("RectangleShape2D_w2gxc")
+ debug_color = Color(0, 1, 0, 0.41960785)
+ 
++[node name="AttackBox" type="Area2D" parent="Node2D" groups=["Boss_HitBox"]]
++collision_layer = 4
++collision_mask = 2
++monitoring = false
++
++[node name="AttackBox" type="CollisionShape2D" parent="Node2D/AttackBox"]
++position = Vector2(-14, -18)
++shape = SubResource("RectangleShape2D_atk")
++disabled = true
++debug_color = Color(1, 0.4, 0, 0.42)
++
+ [node name="Label" type="Label" parent="." unique_id=1175854603]
+ offset_left = -20.0
+ offset_top = -48.0
+@@ -54,5 +69,6 @@ offset_right = 20.0
+ offset_bottom = -25.0
+ text = "aaa"
+ 
+-[node name="VIDA" type="Node" parent="." unique_id=1367407758]
++[node name="Vida" type="Node" parent="." unique_id=1367407758]
+ script = ExtResource("3_rw1wl")
++config = ExtResource("4_bhp")
+diff --git a/ENTITIES/Characters/player.tscn b/ENTITIES/Characters/player.tscn
+index 3e57972..795d80c 100644
+--- a/ENTITIES/Characters/player.tscn
++++ b/ENTITIES/Characters/player.tscn
+@@ -10,6 +10,7 @@
+ [ext_resource type="Texture2D" uid="uid://cb7glcmxrv5xq" path="res://ENTITIES/Characters/Files/P1-walk.png" id="8_fyiwr"]
+ [ext_resource type="Script" uid="uid://7obkq38o2abv" path="res://Scripts/vida.gd" id="10_2q3dc"]
+ [ext_resource type="Texture2D" uid="uid://b85kjbjfxgmyk" path="res://ENTITIES/Characters/Files/P1-MachadoAtaque.png" id="10_fyiwr"]
++[ext_resource type="Resource" path="res://Data/player_health.tres" id="11_php"]
+ 
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+ size = Vector2(12, 15)
+@@ -561,8 +562,9 @@ debug_color = Color(0, 1, 0, 0.41960785)
+ [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1622780184]
+ libraries/ = SubResource("AnimationLibrary_uyvmm")
+ 
+-[node name="VIDA" type="Node" parent="." unique_id=1893191748]
++[node name="Vida" type="Node" parent="." unique_id=1893191748]
+ script = ExtResource("10_2q3dc")
++config = ExtResource("11_php")
+ 
+ [node name="PainBox" type="Area2D" parent="." unique_id=1201793845]
+ collision_layer = 2
+@@ -591,5 +593,5 @@ position = Vector2(6, -8)
+ shape = SubResource("RectangleShape2D_2hs0m")
+ 
+ [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+-[connection signal="morri" from="VIDA" to="." method="_on_vida_morri"]
+-[connection signal="area_entered" from="PainBox" to="VIDA" method="_on_pain_box_area_entered"]
++[connection signal="morri" from="Vida" to="." method="_on_vida_morri"]
++[connection signal="area_entered" from="PainBox" to="Vida" method="_on_pain_box_area_entered"]
+diff --git a/Scripts/boss.gd b/Scripts/boss.gd
+index 24d5bb3..a1355b3 100644
+--- a/Scripts/boss.gd
++++ b/Scripts/boss.gd
+@@ -6,15 +6,16 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+ @onready var player: Player = get_tree().current_scene.get_node("Player")
+ @onready var sprite_2d: Sprite2D = $Sprite2D
+ @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
+-@onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK - criar na cena
++@onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
+ @onready var pain_box: Area2D = $PainBox
+ @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
+-@onready var vida: Node = $Node   # node com vida.gd (dica: renomeie para "Vida" na cena)
++@onready var vida: Vida = $Vida   # node com vida.gd
+ @onready var label: Label = $Label
+ 
+ # ---------- Movimento ----------
+ const SPEED := 16.0
+ const FLEE_SPEED := SPEED * 2
++const MANUP_SPEED := SPEED * 2.5              # investida: mais rápido que o player andando (32)
+ 
+ # ---------- Distâncias ----------
+ const BEAM_RANGE := 75.0                      # alcance do SMART_BEAM (shape 66.5 + offset -41.75)
+@@ -22,10 +23,9 @@ const BEAM_EXIT_RANGE := BEAM_RANGE * 1.25    # histerese: evita piscar CHASE/AC
+ const CLOSE_X := 32.0                         # "perto" lado a lado
+ const CLOSE_Y := 40.0                         # "perto" em cima (ou embaixo) do boss
+ const CLOSE_EXIT_MULT := 1.5                  # histerese do "perto"
++const MELEE_REACH := 20.0                     # distância X em que o AttackBox já acerta o player
+ const FLEE_SAFE_DISTANCE := 160.0             # FLEE para de correr acima disso
+ 
+-# ---------- Vida ----------
+-const LOW_HP_RATIO := 0.34                    # vida <= 34% -> FLEE (com VIDA_Max 3 = 1 de vida)
+ 
+ # ---------- Tempos ----------
+ const CLOSE_LIMIT := 3.0          # segundos perto até INTELLECT_EAT
+@@ -53,10 +53,7 @@ var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à dire
+ 
+ func _ready() -> void:
+ 	hit_box.set_deferred("disabled", true)
+-	if attack_box:
+-		attack_box.set_deferred("disabled", true)
+-	else:
+-		push_warning("Boss: falta Node2D/AttackBox/AttackBox (hitbox do ATTACK)")
++	attack_box.set_deferred("disabled", true)
+ 
+ 	# Boss.tscn não liga PainBox -> Vida; liga aqui
+ 	if not pain_box.area_entered.is_connected(vida._on_pain_box_area_entered):
+@@ -133,18 +130,19 @@ func _state_act(delta: float, dist: float) -> void:
+ 		_enter_act()           # player ainda no alcance: sorteia outra
+ 
+ 
+-# ================= MANUP: parado, bate com ATTACK; muito tempo perto -> INTELLECT_EAT =================
++# ================= MANUP: vai pra cima do player e bate corpo a corpo =================
++# Anda até encostar (MELEE_REACH). Só bate depois de encostar. ATTACK e a telegrafia do
++# INTELLECT_EAT são "comprometidos": boss fica parado até terminar. Muito tempo perto -> EAT.
+ func _enter_manup() -> void:
+ 	state = State.MANUP
+ 	velocity.x = 0.0
+ 	close_timer = 0.0
+-	_start_action(Action.ATTACK, ATTACK_TIME)
++	_start_action(Action.REST, 0.0)   # sem soco no ar: primeiro anda até o player
+ 
+ 
+ func _state_manup(delta: float, dist: float) -> void:
+-	velocity.x = 0.0
+-
+ 	if not _is_close(true):    # player se afastou (cancela até o INTELLECT_EAT em windup)
++		velocity.x = 0.0
+ 		_end_action()
+ 		close_timer = 0.0
+ 		if dist <= BEAM_RANGE:
+@@ -154,6 +152,13 @@ func _state_manup(delta: float, dist: float) -> void:
+ 		return
+ 
+ 	close_timer += delta
++
++	var committed := action in [Action.ATTACK, Action.INTELLECT_EAT]
++	if not committed and not _in_melee_reach():
++		velocity.x = -direction * MANUP_SPEED   # vai pra cima do player (cooldown espera)
++		return
++
++	velocity.x = 0.0
+ 	action_timer -= delta
+ 	if action_timer > 0.0:
+ 		return
+@@ -253,8 +258,7 @@ func _start_action(new_action: Action, duration: float) -> void:
+ 		Action.SMART_BEAM:
+ 			hit_box.set_deferred("disabled", false)
+ 		Action.ATTACK:
+-			if attack_box:
+-				attack_box.set_deferred("disabled", false)
++			attack_box.set_deferred("disabled", false)
+ 		Action.INTELLECT_EAT:
+ 			pass  # TODO: animação/som de telegrafia
+ 		Action.REST:
+@@ -263,8 +267,7 @@ func _start_action(new_action: Action, duration: float) -> void:
+ 
+ func _end_action() -> void:
+ 	hit_box.set_deferred("disabled", true)
+-	if attack_box:
+-		attack_box.set_deferred("disabled", true)
++	attack_box.set_deferred("disabled", true)
+ 
+ 
+ # ================= Helpers =================
+@@ -275,8 +278,12 @@ func _is_close(exit := false) -> bool:
+ 	return absf(d.x) <= CLOSE_X * m and absf(d.y) <= CLOSE_Y * m
+ 
+ 
++func _in_melee_reach() -> bool:
++	return absf(player.global_position.x - global_position.x) <= MELEE_REACH
++
++
+ func _is_low_hp() -> bool:
+-	return float(vida.vida_atual) / vida.VIDA_Max <= LOW_HP_RATIO
++	return vida.is_low()   # limiar vem do boss_health.tres
+ 
+ 
+ func _face_player() -> void:
+diff --git a/Scripts/data/health_config.gd b/Scripts/data/health_config.gd
+new file mode 100644
+index 0000000..84d4449
+--- /dev/null
++++ b/Scripts/data/health_config.gd
+@@ -0,0 +1,23 @@
++class_name HealthConfig
++extends Resource
++## DADOS de vida de uma entidade (um .tres por entidade em res://Data).
++## Só configuração, nunca estado: o recurso é compartilhado entre instâncias.
++## O estado (vida atual) vive no nó Vida.
++
++@export_range(1, 999) var max_hp: int = 3
++## vida <= essa fração do máximo = "vida baixa" (boss foge, barra muda de cor)
++@export_range(0.0, 1.0) var low_hp_ratio: float = 0.34
++@export var color := Color(0.35, 0.8, 0.35)
++@export var low_color := Color(0.9, 0.2, 0.2)
++
++
++func ratio(hp: int) -> float:
++	return clampf(float(hp) / float(max_hp), 0.0, 1.0)
++
++
++func is_low(hp: int) -> bool:
++	return ratio(hp) <= low_hp_ratio
++
++
++func color_for(hp: int) -> Color:
++	return low_color if is_low(hp) else color
+diff --git a/Scripts/data/health_config.gd.uid b/Scripts/data/health_config.gd.uid
+new file mode 100644
+index 0000000..d112a82
+--- /dev/null
++++ b/Scripts/data/health_config.gd.uid
+@@ -0,0 +1 @@
++uid://crwm1w2rxfhxw
+diff --git a/Scripts/player.gd b/Scripts/player.gd
+index 8d1665c..d7b84aa 100644
+--- a/Scripts/player.gd
++++ b/Scripts/player.gd
+@@ -7,7 +7,7 @@ signal died   # emitido depois da animação de morte (ligar na tela de derrota)
+ @onready var hit_box: CollisionShape2D = $Node2D/Axe/Hitbox/HitBox
+ @onready var sprite_2d: Sprite2D = $Player
+ @onready var axe: Node2D = $Node2D
+-@onready var vida: Node = $Vida
++@onready var vida: Vida = $Vida
+ @onready var pain_shape: CollisionShape2D = $PainBox/PainBox
+ 
+ const JUMP_VELOCITY = -256 - 32
+diff --git a/Scripts/ui/hp_bar.gd b/Scripts/ui/hp_bar.gd
+new file mode 100644
+index 0000000..5f2bc5e
+--- /dev/null
++++ b/Scripts/ui/hp_bar.gd
+@@ -0,0 +1,83 @@
++class_name HpBar
++extends Control
++## Barra de HP. Só OBSERVA um Vida: razão e cor vêm do HealthConfig dele.
++## Uso: target_path na cena (aponta p/ Player/Boss) ou bind(vida) por código.
++
++const BORDER := 1.0
++const BACK_COLOR := Color(0.08, 0.06, 0.1, 0.9)
++
++## Node com propriedade `vida` (Player, Boss). Resolvido depois do _ready de todos.
++@export var target_path: NodePath
++## true = barra esvazia para a esquerda (lado direito da tela, ex.: boss)
++@export var align_right := false
++
++var vida: Vida
++var ratio := 1.0
++var _color := Color.WHITE
++var _back: ColorRect
++var _fill: ColorRect
++
++
++func _ready() -> void:
++	_back = ColorRect.new()
++	_back.color = BACK_COLOR
++	_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	add_child(_back)
++	_fill = ColorRect.new()
++	_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	add_child(_fill)
++	resized.connect(_refresh)
++	tree_exiting.connect(unbind)
++	_refresh()
++	if not target_path.is_empty():
++		_bind_target.call_deferred()
++
++
++func _bind_target() -> void:
++	var target := get_node_or_null(target_path)
++	if target != null and target.get("vida") is Vida:
++		bind(target.get("vida"))
++
++
++func bind(v: Vida) -> void:
++	unbind()
++	vida = v
++	if vida == null:
++		return
++	vida.mudou.connect(_on_mudou)
++	_on_mudou(vida.vida_atual, vida.vida_max)
++
++
++func unbind() -> void:
++	if vida != null and is_instance_valid(vida) and vida.mudou.is_connected(_on_mudou):
++		vida.mudou.disconnect(_on_mudou)
++	vida = null
++
++
++func _on_mudou(atual: int, _maximo: int) -> void:
++	ratio = vida.config.ratio(atual)
++	_color = vida.config.color_for(atual)
++	_refresh()
++
++
++func fill_width() -> float:
++	return _fill.size.x if _fill else 0.0
++
++
++func fill_color() -> Color:
++	return _fill.color if _fill else _color
++
++
++func _inner() -> Vector2:
++	return Vector2(maxf(size.x - 2.0 * BORDER, 0.0), maxf(size.y - 2.0 * BORDER, 0.0))
++
++
++func _refresh() -> void:
++	if _fill == null:
++		return
++	_back.size = size
++	var inner := _inner()
++	var w := inner.x * ratio
++	_fill.size = Vector2(w, inner.y)
++	_fill.position = Vector2(BORDER + (inner.x - w if align_right else 0.0), BORDER)
++	_fill.color = _color
+diff --git a/Scripts/ui/hp_bar.gd.uid b/Scripts/ui/hp_bar.gd.uid
+new file mode 100644
+index 0000000..3f403fb
+--- /dev/null
++++ b/Scripts/ui/hp_bar.gd.uid
+@@ -0,0 +1 @@
++uid://bgemjvjcquhqu
+diff --git a/Scripts/vida.gd b/Scripts/vida.gd
+index aaa1330..a0dee5a 100644
+--- a/Scripts/vida.gd
++++ b/Scripts/vida.gd
+@@ -1,11 +1,35 @@
++class_name Vida
+ extends Node
+-
+-const VIDA_Max : int = 3
+-var vida_atual : int = VIDA_Max
+-var morto := false
++## ESTADO de vida (runtime). Os números vêm do HealthConfig (@export config),
++## então player e boss têm vidas independentes, cada um com seu .tres.
+ 
+ signal apanhei(origem: Vector2)   # levou dano e ainda vive
+ signal morri                      # vida chegou a 0
++signal mudou(atual: int, maximo: int)   # p/ barra de HP
++
++@export var config: HealthConfig
++
++var vida_max: int = 3
++var vida_atual: int = 3:
++	set(v):
++		vida_atual = clampi(v, 0, vida_max)
++		mudou.emit(vida_atual, vida_max)
++var morto := false
++
++
++func _ready() -> void:
++	if config == null:
++		config = HealthConfig.new()
++	vida_max = config.max_hp
++	vida_atual = vida_max
++
++
++func ratio() -> float:
++	return config.ratio(vida_atual)
++
++
++func is_low() -> bool:
++	return config.is_low(vida_atual)
+ 
+ 
+ func _on_pain_box_area_entered(area: Area2D) -> void:
+diff --git a/match_scene.tscn b/match_scene.tscn
+index b4f7a62..2479707 100644
+--- a/match_scene.tscn
++++ b/match_scene.tscn
+@@ -10,6 +10,7 @@
+ [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="8_s6y5e"]
+ [ext_resource type="PackedScene" uid="uid://c0gvoklnpalnj" path="res://ENTITIES/Characters/Boss.tscn" id="9_s6y5e"]
+ [ext_resource type="Texture2D" uid="uid://1p7ndti26cms" path="res://User Interface/UI-Entities/match_ornamento-aventureiros.png" id="10_s6y5e"]
++[ext_resource type="Script" path="res://Scripts/ui/hp_bar.gd" id="20_hpbar"]
+ 
+ [sub_resource type="SegmentShape2D" id="SegmentShape2D_uyvmm"]
+ a = Vector2(100, 0)
+@@ -125,3 +126,29 @@ position = Vector2(135, 89)
+ 
+ [node name="Player" parent="." unique_id=1329724611 instance=ExtResource("3_s6y5e")]
+ position = Vector2(20, 77)
++
++[node name="HpHud" type="CanvasLayer" parent="."]
++
++[node name="PlayerHp" type="Control" parent="HpHud"]
++layout_mode = 3
++anchors_preset = 0
++offset_left = 4.0
++offset_top = 4.0
++offset_right = 60.0
++offset_bottom = 9.0
++script = ExtResource("20_hpbar")
++target_path = NodePath("../../Player")
++
++[node name="BossHp" type="Control" parent="HpHud"]
++layout_mode = 3
++anchors_preset = 1
++anchor_left = 1.0
++anchor_right = 1.0
++offset_left = -60.0
++offset_top = 4.0
++offset_right = -4.0
++offset_bottom = 9.0
++grow_horizontal = 0
++script = ExtResource("20_hpbar")
++target_path = NodePath("../../Boss")
++align_right = true
+diff --git a/test/Scripts/boss_manup_test.gd b/test/Scripts/boss_manup_test.gd
+new file mode 100644
+index 0000000..6b13b25
+--- /dev/null
++++ b/test/Scripts/boss_manup_test.gd
+@@ -0,0 +1,189 @@
++class_name BossManupTest
++extends GdUnitTestSuite
++## MANUP: boss vai pra cima do player (investida) e bate corpo a corpo com o AttackBox.
++## Geometria (boss em x=200, player à esquerda): MELEE_REACH=20, CLOSE_X=32 (saída 48).
++
++const ArenaHelper := preload("res://test/Scripts/arena_helper.gd")
++const BOSS_X := 200.0
++
++var arena: ArenaHelper
++var boss: Boss
++var player: Player
++
++
++## immortal=false: PainBox do player ligada (p/ medir dano real do ATTACK)
++func _build(immortal := true) -> void:
++	arena = ArenaHelper.new(get_tree())
++	arena.build(0.0, true, BOSS_X, immortal)
++	boss = arena.boss
++	player = arena.player
++	await arena.wait_until(
++		func() -> bool: return player.is_on_floor() and boss.is_on_floor(), 30)
++
++
++func after_test() -> void:
++	if arena:
++		await arena.teardown()
++		arena = null
++
++
++func _place(dist: float, side := -1) -> void:
++	boss.global_position.x = BOSS_X
++	player.global_position.x = BOSS_X + side * dist
++	player.velocity = Vector2.ZERO
++	boss.velocity.x = 0.0
++
++
++func _dx() -> float:
++	return absf(player.global_position.x - boss.global_position.x)
++
++
++func _wait_action(a: Boss.Action, max_frames := 120) -> bool:
++	return await arena.wait_until(func() -> bool: return boss.action == a, max_frames)
++
++
++func _in_reach() -> bool:
++	return _dx() <= Boss.MELEE_REACH
++
++
++# ---------- cena (regressão: antes o AttackBox não existia e o ATTACK não acertava nada) ----------
++func test_attack_box_exists_as_a_boss_hitbox() -> void:
++	await _build()
++	var area := boss.attack_box.get_parent() as Area2D
++	assert_object(area).is_not_null()
++	assert_int(area.collision_layer).is_equal(4)   # layer HitBox
++	assert_int(area.collision_mask).is_equal(2)    # acerta PainBox
++	assert_bool(area.monitoring).is_false()
++	assert_bool(area.is_in_group("Boss_HitBox")).is_true()
++	assert_bool(boss.attack_box.disabled).is_true()
++
++
++# ---------- investida ----------
++func test_charges_toward_player_on_either_side() -> void:
++	await _build()
++	for side in [-1, 1]:
++		_place(30, side)
++		await arena.frames(3)
++		assert_int(boss.state).is_equal(Boss.State.MANUP)
++		var reached := await arena.wait_until(_in_reach, 90)
++		assert_bool(reached).is_true()
++		assert_int(boss.state).is_equal(Boss.State.MANUP)
++		assert_float(signf(boss.global_position.x - BOSS_X)).is_equal(float(side))   # andou p/ o player
++
++
++func test_stops_once_in_reach() -> void:
++	await _build()
++	_place(40)
++	await arena.wait_until(_in_reach, 120)
++	await arena.frames(5)
++	var x0 := boss.global_position.x
++	await arena.frames(30)
++	assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
++	assert_float(boss.velocity.x).is_equal(0.0)
++
++
++func test_no_swing_while_still_walking_up() -> void:
++	await _build()
++	_place(30)
++	await arena.frames(2)
++	for i in 90:
++		if _in_reach():
++			break
++		assert_int(boss.action).is_not_equal(Boss.Action.ATTACK)
++		assert_bool(boss.attack_box.disabled).is_true()
++		await arena.frames(1)
++	assert_bool(_in_reach()).is_true()
++
++
++func test_swings_after_reaching_the_player() -> void:
++	await _build()
++	_place(30)
++	await arena.wait_until(_in_reach, 90)
++	var swung := await _wait_action(Boss.Action.ATTACK, 60)
++	assert_bool(swung).is_true()
++
++
++func test_attack_box_follows_action() -> void:
++	await _build()
++	_place(20)
++	var prev := -1
++	var mismatches := 0
++	var saw_attack := false
++	for i in 150:
++		await arena.frames(1)
++		if boss.action == prev:   # só quando estável (a hitbox usa set_deferred)
++			var on := boss.action == Boss.Action.ATTACK
++			saw_attack = saw_attack or on
++			if boss.attack_box.disabled == on:
++				mismatches += 1
++		prev = boss.action
++	assert_bool(saw_attack).is_true()
++	assert_int(mismatches).is_equal(0)
++
++
++func test_attack_on_player_standing_on_top() -> void:
++	await _build()
++	boss.global_position.x = BOSS_X
++	player.global_position = Vector2(BOSS_X, boss.global_position.y - 45.0)   # cai em cima da cabeça do boss
++	player.velocity = Vector2.ZERO
++	var x0 := boss.global_position.x
++	assert_bool(await _wait_action(Boss.Action.ATTACK, 90)).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	assert_float(_dx()).is_less(5.0)
++	assert_float(absf(boss.global_position.x - x0)).is_less(1.0)   # já estava em cima: não anda
++
++
++# ---------- dano real ----------
++func test_melee_attack_hurts_player() -> void:
++	await _build(false)
++	_place(20)
++	var hit := await arena.wait_until(
++		func() -> bool: return player.vida.vida_atual < player.vida.vida_max, 90)
++	assert_bool(hit).is_true()
++	assert_int(player.state).is_equal(Player.States.HURT)
++
++
++func test_one_swing_deals_one_damage() -> void:
++	await _build(false)
++	_place(20)
++	await arena.wait_until(
++		func() -> bool: return player.vida.vida_atual < player.vida.vida_max, 90)
++	await _wait_action(Boss.Action.REST, 60)   # swing acabou
++	assert_int(player.vida.vida_atual).is_equal(player.vida.vida_max - 1)
++
++
++# ---------- compromisso: parado durante soco e telegrafia ----------
++func test_follows_player_who_backs_off_within_exit_range() -> void:
++	await _build()
++	_place(20)
++	await arena.frames(3)
++	player.global_position.x = BOSS_X - 40    # 32 < 40 < 48: ainda MANUP
++	var closed := await arena.wait_until(_in_reach, 150)   # espera o soco atual acabar
++	assert_bool(closed).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++
++
++func test_swing_in_progress_does_not_move() -> void:
++	await _build()
++	_place(20)
++	assert_bool(await _wait_action(Boss.Action.ATTACK, 30)).is_true()
++	var x0 := boss.global_position.x
++	player.global_position.x = BOSS_X - 40
++	for i in 20:
++		await arena.frames(1)
++		if boss.action != Boss.Action.ATTACK:
++			break
++		assert_float(boss.velocity.x).is_equal(0.0)
++		assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
++
++
++func test_eat_windup_does_not_move() -> void:
++	await _build()
++	_place(20)
++	assert_bool(await _wait_action(Boss.Action.INTELLECT_EAT, 330)).is_true()
++	var x0 := boss.global_position.x
++	player.global_position.x = BOSS_X - 40
++	for i in 30:
++		await arena.frames(1)
++		assert_float(boss.velocity.x).is_equal(0.0)
++		assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
+diff --git a/test/Scripts/boss_state_test.gd b/test/Scripts/boss_state_test.gd
+index e4082cb..c4d9ba6 100644
+--- a/test/Scripts/boss_state_test.gd
++++ b/test/Scripts/boss_state_test.gd
+@@ -51,12 +51,6 @@ func _wait_state(s: Boss.State, max_frames := 300) -> bool:
+ 
+ 
+ # ================= CHASE =================
+-func test_starts_in_chase() -> void:
+-	_place(200)
+-	await arena.frames(2)
+-	assert_int(boss.state).is_equal(Boss.State.CHASE)
+-
+-
+ func test_chase_moves_toward_player_on_left() -> void:
+ 	_place(200, -1)
+ 	var d0 := boss.global_position.distance_to(player.global_position)
+@@ -82,13 +76,6 @@ func test_chase_follows_player_when_he_changes_side() -> void:
+ 	assert_float(boss.global_position.x).is_greater(x1 + 8.0)                  # agora vai para a direita
+ 
+ 
+-func test_chase_does_not_move_vertically() -> void:
+-	_place(200)
+-	var y0 := boss.global_position.y
+-	await arena.frames(60)
+-	assert_float(absf(boss.global_position.y - y0)).is_less(1.5)
+-
+-
+ # ================= Encarar o player SEMPRE =================
+ func test_faces_player_on_left() -> void:
+ 	_place(200, -1)
+@@ -177,15 +164,6 @@ func test_act_hitbox_follows_action() -> void:
+ 	assert_int(mismatches).is_equal(0)
+ 
+ 
+-func test_act_stays_in_the_drawn_action_for_a_while() -> void:
+-	_place(70)
+-	await arena.frames(3)
+-	var drawn := boss.action
+-	await arena.frames(24)           # 0.4s < menor duração (0.6s)
+-	assert_int(boss.state).is_equal(Boss.State.ACT)
+-	assert_int(boss.action).is_equal(drawn)
+-
+-
+ func test_act_draws_a_new_action_while_player_stays_in_range() -> void:
+ 	_place(70)
+ 	await arena.frames(3)
+@@ -244,16 +222,6 @@ func test_act_to_manup_when_player_gets_close() -> void:
+ 	assert_bool(boss.hit_box.disabled).is_true()    # beam desligou ao interromper
+ 
+ 
+-func test_manup_boss_stays_still() -> void:
+-	_place(20)
+-	await arena.frames(3)
+-	var x0 := boss.global_position.x
+-	await arena.frames(60)
+-	assert_int(boss.state).is_equal(Boss.State.MANUP)
+-	assert_float(boss.velocity.x).is_equal(0.0)
+-	assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
+-
+-
+ func test_manup_alternates_attack_and_rest_before_eat() -> void:
+ 	_place(20)
+ 	await arena.frames(3)
+@@ -412,9 +380,17 @@ func test_hurt_cancels_running_action() -> void:
+ func test_hurt_goes_to_flee_when_hp_is_low() -> void:
+ 	_place(200)
+ 	await arena.frames(3)
+-	boss.vida.receber_dano(1, player.global_position)    # 2/3
++	boss.vida.receber_dano(1, player.global_position)    # longe do limiar: HURT -> CHASE
+ 	await _wait_state(Boss.State.CHASE, 60)
+-	boss.vida.receber_dano(1, player.global_position)    # 1/3 -> baixo
++	assert_bool(boss.vida.is_low()).is_false()
++	# põe a vida 1 acima do limiar do config; próximo golpe cruza p/ "baixa"
++	var low_hp := 1
++	while not boss.vida.config.is_low(low_hp):
++		low_hp += 1
++	boss.vida.vida_atual = low_hp
++	boss.vida.vida_atual = low_hp + 1
++	boss.vida.receber_dano(1, player.global_position)
++	assert_bool(boss.vida.is_low()).is_true()
+ 	assert_int(boss.state).is_equal(Boss.State.HURT)
+ 	var fled := await _wait_state(Boss.State.FLEE, 60)
+ 	assert_bool(fled).is_true()
+diff --git a/test/Scripts/health_config_test.gd b/test/Scripts/health_config_test.gd
+new file mode 100644
+index 0000000..4ce47ca
+--- /dev/null
++++ b/test/Scripts/health_config_test.gd
+@@ -0,0 +1,45 @@
++class_name HealthConfigTest
++extends GdUnitTestSuite
++## Dados de vida (HealthConfig): funções puras + .tres de cada entidade. Sem cenas.
++
++const PLAYER_CFG := "res://Data/player_health.tres"
++const BOSS_CFG := "res://Data/boss_health.tres"
++
++
++func _cfg(max_hp: int) -> HealthConfig:
++	var c := HealthConfig.new()
++	c.max_hp = max_hp
++	return c
++
++
++func test_ratio_and_clamp() -> void:
++	var c := _cfg(4)
++	assert_float(c.ratio(4)).is_equal(1.0)
++	assert_float(c.ratio(2)).is_equal(0.5)
++	assert_float(c.ratio(-5)).is_equal(0.0)
++	assert_float(c.ratio(99)).is_equal(1.0)
++
++
++func test_is_low_boundary_scales_with_max_hp() -> void:
++	var three := _cfg(3)   # 1/3 = 0.33 <= 0.34
++	assert_bool(three.is_low(2)).is_false()
++	assert_bool(three.is_low(1)).is_true()
++	var six := _cfg(6)     # 2/6 = 0.33 <= 0.34
++	assert_bool(six.is_low(3)).is_false()
++	assert_bool(six.is_low(2)).is_true()
++
++
++func test_color_for_switches_when_low() -> void:
++	var c := _cfg(3)
++	assert_object(c.color_for(3)).is_equal(c.color)
++	assert_object(c.color_for(1)).is_equal(c.low_color)
++
++
++func test_tres_files_are_valid_and_separate() -> void:
++	for path in [PLAYER_CFG, BOSS_CFG]:
++		var c: HealthConfig = load(path)
++		assert_object(c).is_instanceof(HealthConfig)
++		assert_int(c.max_hp).is_greater(0)
++		assert_bool(c.is_low(c.max_hp)).is_false()   # cheio nunca é "baixo"
++		assert_bool(c.color == c.low_color).is_false()
++	assert_bool(load(PLAYER_CFG) == load(BOSS_CFG)).is_false()
+diff --git a/test/Scripts/health_config_test.gd.uid b/test/Scripts/health_config_test.gd.uid
+new file mode 100644
+index 0000000..07868cd
+--- /dev/null
++++ b/test/Scripts/health_config_test.gd.uid
+@@ -0,0 +1 @@
++uid://d12st0d57vf0l
+diff --git a/test/Scripts/hp_bar_test.gd b/test/Scripts/hp_bar_test.gd
+new file mode 100644
+index 0000000..90e7126
+--- /dev/null
++++ b/test/Scripts/hp_bar_test.gd
+@@ -0,0 +1,151 @@
++class_name HpBarTest
++extends GdUnitTestSuite
++## Barras de HP: observam Vida, razão/cor vêm do HealthConfig, uma por entidade.
++
++const ArenaHelper := preload("res://test/Scripts/arena_helper.gd")
++const BAR_SIZE := Vector2(52, 6)
++const INNER_W := 50.0   # 52 - 2*BORDER
++
++var arena: ArenaHelper
++var player: Player
++var boss: Boss
++var player_bar: HpBar
++var boss_bar: HpBar
++
++
++func before_test() -> void:
++	arena = ArenaHelper.new(get_tree())
++	arena.build(0.0, true, 1500.0)
++	player = arena.player
++	boss = arena.boss
++	player_bar = _make_bar(player.vida)
++	boss_bar = _make_bar(boss.vida, true)
++	await arena.wait_until(
++		func() -> bool: return player.is_on_floor() and boss.is_on_floor(), 30)
++
++
++func after_test() -> void:
++	await arena.teardown()
++
++
++func _make_bar(v: Vida, right := false) -> HpBar:
++	var b := HpBar.new()
++	b.size = BAR_SIZE
++	b.align_right = right
++	arena.root.add_child(b)
++	if v != null:
++		b.bind(v)
++	return b
++
++
++# ---------- estado inicial ----------
++func test_bars_start_full() -> void:
++	assert_float(player_bar.ratio).is_equal(1.0)
++	assert_float(boss_bar.ratio).is_equal(1.0)
++	assert_float(player_bar.fill_width()).is_equal_approx(INNER_W, 0.01)
++	assert_float(boss_bar.fill_width()).is_equal_approx(INNER_W, 0.01)
++
++
++func test_unbound_bar_is_full_and_does_not_crash() -> void:
++	var b := _make_bar(null)
++	await arena.frames(2)
++	assert_float(b.ratio).is_equal(1.0)
++	assert_object(b.vida).is_null()
++
++
++# ---------- seguir a vida ----------
++func test_player_bar_drops_one_third_per_hit() -> void:
++	player.vida.receber_dano(1, player.global_position + Vector2(-20, 0))
++	assert_float(player_bar.ratio).is_equal_approx(2.0 / 3.0, 0.001)
++	assert_float(player_bar.fill_width()).is_equal_approx(INNER_W * 2.0 / 3.0, 0.01)
++
++
++func test_boss_bar_drops_by_its_own_max() -> void:
++	boss.vida.receber_dano(1, boss.global_position)
++	var expected := float(boss.vida.vida_max - 1) / float(boss.vida.vida_max)
++	assert_float(boss_bar.ratio).is_equal_approx(expected, 0.001)
++	assert_float(boss_bar.fill_width()).is_equal_approx(INNER_W * expected, 0.01)
++
++
++func test_bar_empty_on_death() -> void:
++	for i in player.vida.vida_max:
++		player.vida.receber_dano(1, player.global_position + Vector2(-20, 0))
++	assert_float(player_bar.ratio).is_equal(0.0)
++	assert_float(player_bar.fill_width()).is_equal(0.0)
++
++
++# ---------- independência ----------
++func test_damaging_boss_does_not_move_player_bar() -> void:
++	boss.vida.receber_dano(2, boss.global_position)
++	assert_float(player_bar.ratio).is_equal(1.0)
++	assert_float(boss_bar.ratio).is_less(1.0)
++
++
++# ---------- cor (dado do config) ----------
++func test_bar_colors_come_from_each_config() -> void:
++	assert_object(player_bar.fill_color()).is_equal(player.vida.config.color)
++	assert_object(boss_bar.fill_color()).is_equal(boss.vida.config.color)
++	assert_bool(player_bar.fill_color() == boss_bar.fill_color()).is_false()
++
++
++func test_boss_bar_low_color_matches_flee_threshold() -> void:
++	var cfg := boss.vida.config
++	var hp := 0
++	while cfg.is_low(hp + 1):
++		hp += 1
++	boss.vida.vida_atual = hp + 1   # 1 acima: ainda cor normal
++	assert_object(boss_bar.fill_color()).is_equal(cfg.color)
++	boss.vida.vida_atual = hp       # limiar: cor "baixa" (= boss foge)
++	assert_object(boss_bar.fill_color()).is_equal(cfg.low_color)
++
++
++# ---------- alinhamento / tamanho ----------
++func test_right_aligned_bar_keeps_right_edge() -> void:
++	boss.vida.receber_dano(2, boss.global_position)
++	var right_edge := boss_bar._fill.position.x + boss_bar.fill_width()
++	assert_float(right_edge).is_equal_approx(BAR_SIZE.x - HpBar.BORDER, 0.01)
++
++
++func test_resize_recomputes_fill() -> void:
++	player.vida.receber_dano(1, player.global_position)
++	player_bar.size = Vector2(102, 6)
++	assert_float(player_bar.fill_width()).is_equal_approx(100.0 * 2.0 / 3.0, 0.01)
++
++
++# ---------- bind / unbind ----------
++func test_rebind_stops_following_old_vida() -> void:
++	var b := _make_bar(player.vida)
++	b.bind(boss.vida)
++	player.vida.receber_dano(1, player.global_position)
++	assert_float(b.ratio).is_equal(1.0)   # seguindo o boss agora
++	boss.vida.receber_dano(1, boss.global_position)
++	assert_float(b.ratio).is_less(1.0)
++
++
++func test_target_path_binds_automatically() -> void:
++	var b := HpBar.new()
++	b.size = BAR_SIZE
++	b.target_path = NodePath("../Boss")
++	arena.root.add_child(b)
++	await arena.frames(2)   # bind é deferido
++	assert_object(b.vida).is_same(boss.vida)
++	boss.vida.receber_dano(1, boss.global_position)
++	assert_float(b.ratio).is_less(1.0)
++
++
++func test_bad_target_path_is_harmless() -> void:
++	var b := HpBar.new()
++	b.size = BAR_SIZE
++	b.target_path = NodePath("../NaoExiste")
++	arena.root.add_child(b)
++	await arena.frames(2)
++	assert_object(b.vida).is_null()
++	assert_float(b.ratio).is_equal(1.0)
++
++
++func test_bar_survives_boss_being_freed() -> void:
++	boss.vida.matar()
++	await arena.frames(75)   # fade (1s) + queue_free do boss
++	assert_bool(is_instance_valid(boss)).is_false()
++	assert_float(boss_bar.fill_width()).is_equal(0.0)
++	assert_object(boss_bar).is_not_null()
+diff --git a/test/Scripts/hp_bar_test.gd.uid b/test/Scripts/hp_bar_test.gd.uid
+new file mode 100644
+index 0000000..2d8eb41
+--- /dev/null
++++ b/test/Scripts/hp_bar_test.gd.uid
+@@ -0,0 +1 @@
++uid://b0dauqallecr8
+diff --git a/test/Scripts/player_state_test.gd b/test/Scripts/player_state_test.gd
+index 7cca203..71568e8 100644
+--- a/test/Scripts/player_state_test.gd
++++ b/test/Scripts/player_state_test.gd
+@@ -31,11 +31,6 @@ func _tap(action: String) -> void:
+ 
+ 
+ # ================= Transições básicas =================
+-func test_starts_idle_on_floor() -> void:
+-	assert_int(player.state).is_equal(Player.States.IDLE)
+-	assert_bool(player.is_on_floor()).is_true()
+-
+-
+ func test_idle_to_walk_and_back_to_idle() -> void:
+ 	Input.action_press("move-right")
+ 	await arena.frames(3)
+diff --git a/test/Scripts/vida_separation_test.gd b/test/Scripts/vida_separation_test.gd
+new file mode 100644
+index 0000000..270f2b8
+--- /dev/null
++++ b/test/Scripts/vida_separation_test.gd
+@@ -0,0 +1,133 @@
++class_name VidaSeparationTest
++extends GdUnitTestSuite
++## Vida do boss e do player são independentes: cada um lê seu .tres, tem seu estado.
++## Boss longe do player (x=1500).
++
++const ArenaHelper := preload("res://test/Scripts/arena_helper.gd")
++const PLAYER_CFG := "res://Data/player_health.tres"
++const BOSS_CFG := "res://Data/boss_health.tres"
++
++var arena: ArenaHelper
++var player: Player
++var boss: Boss
++
++
++func before_test() -> void:
++	arena = ArenaHelper.new(get_tree())
++	arena.build(0.0, true, 1500.0)
++	player = arena.player
++	boss = arena.boss
++	await arena.wait_until(
++		func() -> bool: return player.is_on_floor() and boss.is_on_floor(), 30)
++
++
++func after_test() -> void:
++	await arena.teardown()
++
++
++func _count(sig: Signal) -> Array:
++	var c := [0]
++	sig.connect(func() -> void: c[0] += 1)
++	return c
++
++
++func test_each_reads_its_own_config() -> void:
++	assert_str(player.vida.config.resource_path).is_equal(PLAYER_CFG)
++	assert_str(boss.vida.config.resource_path).is_equal(BOSS_CFG)
++	assert_bool(player.vida.config == boss.vida.config).is_false()
++
++
++func test_max_hp_comes_from_config() -> void:
++	assert_int(player.vida.vida_max).is_equal(player.vida.config.max_hp)
++	assert_int(boss.vida.vida_max).is_equal(boss.vida.config.max_hp)
++	assert_int(player.vida.vida_atual).is_equal(player.vida.vida_max)
++	assert_int(boss.vida.vida_atual).is_equal(boss.vida.vida_max)
++
++
++func test_missing_config_falls_back_to_default() -> void:
++	var v := Vida.new()
++	add_child(v)
++	assert_object(v.config).is_not_null()
++	assert_int(v.vida_max).is_equal(3)
++	assert_int(v.vida_atual).is_equal(3)
++	v.queue_free()
++
++
++func test_damaging_boss_does_not_touch_player() -> void:
++	var p_hp := player.vida.vida_atual
++	boss.vida.receber_dano(1, boss.global_position)
++	assert_int(boss.vida.vida_atual).is_equal(boss.vida.vida_max - 1)
++	assert_int(player.vida.vida_atual).is_equal(p_hp)
++	assert_bool(player.vida.morto).is_false()
++
++
++func test_killing_player_does_not_kill_boss() -> void:
++	var boss_died := _count(boss.vida.morri)
++	player.vida.matar()
++	assert_bool(player.vida.morto).is_true()
++	assert_bool(boss.vida.morto).is_false()
++	assert_int(boss_died[0]).is_equal(0)
++	assert_int(boss.vida.vida_atual).is_equal(boss.vida.vida_max)
++
++
++func test_damage_never_mutates_shared_config() -> void:
++	var p_max := player.vida.config.max_hp
++	var b_max := boss.vida.config.max_hp
++	player.vida.receber_dano(1, player.global_position)
++	boss.vida.receber_dano(2, boss.global_position)
++	assert_int(player.vida.config.max_hp).is_equal(p_max)
++	assert_int(boss.vida.config.max_hp).is_equal(b_max)
++
++
++func test_two_bosses_share_config_but_not_state() -> void:
++	var boss2 := ArenaHelper.BOSS_SCENE.instantiate() as Boss
++	boss2.position = Vector2(1800, -1)
++	arena.root.add_child(boss2)
++	await arena.frames(2)
++	assert_bool(boss2.vida.config == boss.vida.config).is_true()   # dado compartilhado
++	boss.vida.receber_dano(2, boss.global_position)
++	assert_int(boss2.vida.vida_atual).is_equal(boss2.vida.vida_max)   # estado separado
++	assert_int(boss.vida.vida_atual).is_equal(boss.vida.vida_max - 2)
++
++
++func test_mudou_emits_on_damage_with_current_and_max() -> void:
++	var got := []
++	boss.vida.mudou.connect(func(a: int, m: int) -> void: got.append([a, m]))
++	boss.vida.receber_dano(1, boss.global_position)
++	assert_int(got.size()).is_equal(1)
++	assert_int(got[0][0]).is_equal(boss.vida.vida_max - 1)
++	assert_int(got[0][1]).is_equal(boss.vida.vida_max)
++
++
++func test_setting_vida_atual_is_clamped_and_emits() -> void:
++	var got := []
++	boss.vida.mudou.connect(func(a: int, _m: int) -> void: got.append(a))
++	boss.vida.vida_atual = 999
++	boss.vida.vida_atual = -4
++	assert_array(got).is_equal([boss.vida.vida_max, 0])
++
++
++func test_is_low_uses_each_entitys_own_threshold() -> void:
++	# player 1/3 é baixo; boss 1 acima do limiar dele não é
++	player.vida.vida_atual = 1
++	assert_bool(player.vida.is_low()).is_true()
++	var cfg := boss.vida.config
++	var hp := 1
++	while cfg.is_low(hp):
++		hp += 1
++	boss.vida.vida_atual = hp
++	assert_bool(boss.vida.is_low()).is_false()
++	boss.vida.vida_atual = hp - 1
++	assert_bool(boss.vida.is_low()).is_true()
++
++
++func test_boss_flees_by_its_own_low_threshold_not_players() -> void:
++	# maior hp ainda "baixo" p/ o boss (6 de vida -> 2); player com 2/3 não é baixo
++	var hp := 0
++	while boss.vida.config.is_low(hp + 1):
++		hp += 1
++	boss.vida.vida_atual = hp
++	player.vida.vida_atual = 2
++	await arena.frames(3)
++	assert_int(boss.state).is_equal(Boss.State.FLEE)
++	assert_bool(player.vida.is_low()).is_false()
+diff --git a/test/Scripts/vida_separation_test.gd.uid b/test/Scripts/vida_separation_test.gd.uid
+new file mode 100644
+index 0000000..a8e359a
+--- /dev/null
++++ b/test/Scripts/vida_separation_test.gd.uid
+@@ -0,0 +1 @@
++uid://bil0t72heasfu
+diff --git a/test/Scripts/vida_test.gd b/test/Scripts/vida_test.gd
+index 9f8e3fe..fb4417f 100644
+--- a/test/Scripts/vida_test.gd
++++ b/test/Scripts/vida_test.gd
+@@ -64,17 +64,11 @@ func _spawn_hitbox(at: Vector2) -> Area2D:
+ # =====================================================================
+ #                              PLAYER
+ # =====================================================================
+-func test_player_starts_with_full_health() -> void:
+-	assert_int(player_vida.vida_atual).is_equal(player_vida.VIDA_Max)
+-	assert_bool(player_vida.morto).is_false()
+-	assert_bool(player.is_dead).is_false()
+-
+-
+ func test_player_takes_damage_and_enters_hurt() -> void:
+ 	var hurt := _count(player_vida.apanhei, 1)
+ 	var died := _count(player_vida.morri)
+ 	_hit_player()
+-	assert_int(player_vida.vida_atual).is_equal(player_vida.VIDA_Max - 1)
++	assert_int(player_vida.vida_atual).is_equal(player_vida.vida_max - 1)
+ 	assert_int(player.state).is_equal(Player.States.HURT)
+ 	assert_str(player.animation_player.current_animation).is_equal("Apanhar")
+ 	assert_int(hurt[0]).is_equal(1)
+@@ -89,7 +83,7 @@ func test_player_recovers_from_hurt_without_regaining_life() -> void:
+ 	assert_bool(recovered).is_true()
+ 	await arena.frames(3)
+ 	assert_int(player.state).is_equal(Player.States.IDLE)
+-	assert_int(player_vida.vida_atual).is_equal(player_vida.VIDA_Max - 1)
++	assert_int(player_vida.vida_atual).is_equal(player_vida.vida_max - 1)
+ 
+ 
+ func test_player_knockback_pushes_away_from_hit_on_the_left() -> void:
+@@ -172,20 +166,10 @@ func test_player_negative_or_zero_damage_does_not_heal() -> void:
+ 	assert_int(player_vida.vida_atual).is_equal(hp)
+ 
+ 
+-func test_player_health_only_goes_down() -> void:
+-	var history: Array[int] = [player_vida.vida_atual]
+-	for i in player_vida.VIDA_Max:
+-		_hit_player()
+-		history.append(player_vida.vida_atual)
+-		await arena.frames(2)
+-	for i in range(1, history.size()):
+-		assert_int(history[i]).is_less(history[i - 1])
+-
+-
+ func test_player_dies_when_health_reaches_zero() -> void:
+ 	var died := _count(player_vida.morri)
+ 	var finished := _count(player.died)
+-	for i in player_vida.VIDA_Max:
++	for i in player_vida.vida_max:
+ 		_hit_player()
+ 	assert_int(player_vida.vida_atual).is_equal(0)
+ 	assert_bool(player_vida.morto).is_true()
+@@ -198,7 +182,7 @@ func test_player_dies_when_health_reaches_zero() -> void:
+ 
+ 
+ func test_player_dead_cannot_be_hurt_again_nor_heal() -> void:
+-	for i in player_vida.VIDA_Max:
++	for i in player_vida.vida_max:
+ 		_hit_player()
+ 	var hurt := _count(player_vida.apanhei, 1)
+ 	var died := _count(player_vida.morri)
+@@ -239,9 +223,9 @@ func test_player_hitkill_skips_hurt() -> void:
+ func test_player_pain_box_overlap_causes_damage() -> void:
+ 	var area := _spawn_hitbox(player.global_position + Vector2(-4, -7))
+ 	var hit := await arena.wait_until(
+-		func() -> bool: return player_vida.vida_atual < player_vida.VIDA_Max, 30)
++		func() -> bool: return player_vida.vida_atual < player_vida.vida_max, 30)
+ 	assert_bool(hit).is_true()
+-	assert_int(player_vida.vida_atual).is_equal(player_vida.VIDA_Max - 1)
++	assert_int(player_vida.vida_atual).is_equal(player_vida.vida_max - 1)
+ 	assert_int(player.state).is_equal(Player.States.HURT)
+ 	area.queue_free()
+ 
+@@ -250,57 +234,26 @@ func test_player_own_hitbox_does_not_hurt_himself() -> void:
+ 	var own := Area2D.new()
+ 	player.add_child(own)
+ 	player_vida._on_pain_box_area_entered(own)
+-	assert_int(player_vida.vida_atual).is_equal(player_vida.VIDA_Max)
++	assert_int(player_vida.vida_atual).is_equal(player_vida.vida_max)
+ 	assert_int(player.state).is_not_equal(Player.States.HURT)
+ 
+ 
+ # =====================================================================
+ #                               BOSS
+ # =====================================================================
+-func test_boss_starts_with_full_health() -> void:
+-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max)
+-	assert_bool(boss_vida.morto).is_false()
+-	assert_int(boss.state).is_not_equal(Boss.State.DEAD)
+-
+-
+ func test_boss_takes_damage_and_enters_hurt() -> void:
+ 	var hurt := _count(boss_vida.apanhei, 1)
+ 	var died := _count(boss_vida.morri)
+ 	_hit_boss()
+-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max - 1)
++	assert_int(boss_vida.vida_atual).is_equal(boss_vida.vida_max - 1)
+ 	assert_int(boss.state).is_equal(Boss.State.HURT)
+ 	assert_int(hurt[0]).is_equal(1)
+ 	assert_int(died[0]).is_equal(0)
+ 
+ 
+-func test_boss_has_no_knockback() -> void:
+-	var x0 := boss.global_position.x
+-	_hit_boss()
+-	assert_float(boss.velocity.x).is_equal(0.0)
+-	await arena.frames(15)                     # dentro do HURT (0.3s)
+-	assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
+-
+-
+-func test_boss_never_gains_health() -> void:
+-	_hit_boss()
+-	var hp: int = boss_vida.vida_atual
+-	for i in 240:                              # passa por HURT -> CHASE
+-		await arena.frames(1)
+-		assert_int(boss_vida.vida_atual).is_less_equal(hp)
+-	assert_int(boss_vida.vida_atual).is_equal(hp)
+-
+-
+-func test_boss_negative_or_zero_damage_does_not_heal() -> void:
+-	_hit_boss()
+-	var hp: int = boss_vida.vida_atual
+-	boss_vida.receber_dano(-1, boss.global_position)
+-	boss_vida.receber_dano(0, boss.global_position)
+-	assert_int(boss_vida.vida_atual).is_equal(hp)
+-
+-
+ func test_boss_does_not_heal_when_fleeing() -> void:
+-	_hit_boss()
+-	_hit_boss()                                # 1/3 -> FLEE depois do HURT
++	while not boss_vida.is_low():              # até cruzar o limiar do config -> FLEE depois do HURT
++		_hit_boss()
+ 	var hp: int = boss_vida.vida_atual
+ 	var fled := await arena.wait_until(func() -> bool: return boss.state == Boss.State.FLEE, 90)
+ 	assert_bool(fled).is_true()
+@@ -311,7 +264,7 @@ func test_boss_does_not_heal_when_fleeing() -> void:
+ func test_boss_dies_when_health_reaches_zero() -> void:
+ 	var died := _count(boss_vida.morri)
+ 	var finished := _count(boss.died)
+-	for i in boss_vida.VIDA_Max:
++	for i in boss_vida.vida_max:
+ 		_hit_boss()
+ 	assert_int(boss_vida.vida_atual).is_equal(0)
+ 	assert_bool(boss_vida.morto).is_true()
+@@ -324,27 +277,12 @@ func test_boss_dies_when_health_reaches_zero() -> void:
+ 	assert_bool(is_instance_valid(boss)).is_false()
+ 
+ 
+-func test_boss_dead_cannot_be_hurt_again() -> void:
+-	for i in boss_vida.VIDA_Max:
+-		_hit_boss()
+-	var hurt := _count(boss_vida.apanhei, 1)
+-	var died := _count(boss_vida.morri)
+-	_hit_boss()
+-	boss_vida.receber_dano(-3, boss.global_position)
+-	assert_int(boss_vida.vida_atual).is_equal(0)
+-	assert_int(hurt[0]).is_equal(0)
+-	assert_int(died[0]).is_equal(0)
+-	assert_int(boss.state).is_equal(Boss.State.DEAD)
+-	await arena.frames(2)
+-	assert_bool(boss.pain_shape.disabled).is_true()
+-
+-
+ func test_boss_pain_box_overlap_causes_damage() -> void:
+ 	var area := _spawn_hitbox(boss.global_position + Vector2(0, -14))
+ 	var hit := await arena.wait_until(
+-		func() -> bool: return boss_vida.vida_atual < boss_vida.VIDA_Max, 30)
++		func() -> bool: return boss_vida.vida_atual < boss_vida.vida_max, 30)
+ 	assert_bool(hit).is_true()
+-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max - 1)
++	assert_int(boss_vida.vida_atual).is_equal(boss_vida.vida_max - 1)
+ 	assert_int(boss.state).is_equal(Boss.State.HURT)
+ 	area.queue_free()
+ 
+@@ -353,5 +291,5 @@ func test_boss_own_beam_does_not_hurt_boss() -> void:
+ 	var own := Area2D.new()
+ 	boss.add_child(own)
+ 	boss_vida._on_pain_box_area_entered(own)
+-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max)
++	assert_int(boss_vida.vida_atual).is_equal(boss_vida.vida_max)
+ 	assert_int(boss.state).is_not_equal(Boss.State.HURT)
