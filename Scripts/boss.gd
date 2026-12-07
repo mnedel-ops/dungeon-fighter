@@ -54,6 +54,7 @@ var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à dire
 
 
 func _ready() -> void:
+	vida.vida_atual = vida.vida_atual * 3
 	hit_box.set_deferred("disabled", true)
 	attack_box.set_deferred("disabled", true)
 
