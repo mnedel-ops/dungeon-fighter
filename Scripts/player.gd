@@ -10,7 +10,7 @@ signal died   # emitido depois da animação de morte (ligar na tela de derrota)
 @onready var vida: Node = $Vida
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox
 
-const JUMP_VELOCITY = -256 - 32
+const JUMP_VELOCITY = -256 - 64
 const SPEED = 32.0
 
 const DASH_DISTANCE := 48.0
@@ -207,7 +207,7 @@ func _on_vida_morri() -> void:
 	_cancel_actions()
 	pain_shape.set_deferred("disabled", true)  # não leva mais dano
 
-	animation_player.play("Morrer")  # obs.: "Morrer" está vazia no player.tscn; fade abaixo cobre
+	animation_player.play("Player_Morre")  # obs.: "Morrer" está vazia no player.tscn; fade abaixo cobre
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(sprite_2d, "modulate:a", 0.0, DEATH_FADE_TIME)
 	tween.tween_property(axe, "modulate:a", 0.0, DEATH_FADE_TIME)

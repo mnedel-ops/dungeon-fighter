@@ -299,8 +299,9 @@ func test_boss_negative_or_zero_damage_does_not_heal() -> void:
 
 
 func test_boss_does_not_heal_when_fleeing() -> void:
-	_hit_boss()
-	_hit_boss()                                # 1/3 -> FLEE depois do HURT
+	# deixa o boss 1 golpe acima do limite de FLEE (independe do VIDA_Max)
+	boss_vida.vida_atual = floori(boss_vida.VIDA_Max * Boss.LOW_HP_RATIO) + 1
+	_hit_boss()                                # vira "vida baixa" -> FLEE depois do HURT
 	var hp: int = boss_vida.vida_atual
 	var fled := await arena.wait_until(func() -> bool: return boss.state == Boss.State.FLEE, 90)
 	assert_bool(fled).is_true()

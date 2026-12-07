@@ -412,9 +412,11 @@ func test_hurt_cancels_running_action() -> void:
 func test_hurt_goes_to_flee_when_hp_is_low() -> void:
 	_place(200)
 	await arena.frames(3)
-	boss.vida.receber_dano(1, player.global_position)    # 2/3
+	var low := floori(boss.vida.VIDA_Max * Boss.LOW_HP_RATIO)   # maior vida que já é "baixa"
+	boss.vida.vida_atual = low + 2                       # 1 golpe -> low+1 (ainda não é baixa)
+	boss.vida.receber_dano(1, player.global_position)
 	await _wait_state(Boss.State.CHASE, 60)
-	boss.vida.receber_dano(1, player.global_position)    # 1/3 -> baixo
+	boss.vida.receber_dano(1, player.global_position)    # -> low: baixa
 	assert_int(boss.state).is_equal(Boss.State.HURT)
 	var fled := await _wait_state(Boss.State.FLEE, 60)
 	assert_bool(fled).is_true()

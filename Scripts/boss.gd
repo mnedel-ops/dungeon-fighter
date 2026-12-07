@@ -12,6 +12,8 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 @onready var vida: Node = $Vida   # node com vida.gd
 @onready var label: Label = $Label
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 # ---------- Movimento ----------
 const SPEED := 16.0
 const FLEE_SPEED := SPEED * 2
@@ -101,6 +103,7 @@ func _state_chase(dist: float) -> void:
 	elif dist <= BEAM_RANGE:
 		_enter_act()
 	else:
+		animation_player.play("BossAnim/Walk")
 		velocity.x = -direction * SPEED
 
 
@@ -137,6 +140,7 @@ func _state_act(delta: float, dist: float) -> void:
 # Anda até encostar (MELEE_REACH). Só bate depois de encostar. ATTACK e a telegrafia do
 # INTELLECT_EAT são "comprometidos": boss fica parado até terminar. Muito tempo perto -> EAT.
 func _enter_manup() -> void:
+	animation_player.play("BossAnim/Manup")
 	state = State.MANUP
 	velocity.x = 0.0
 	close_timer = 0.0
@@ -197,6 +201,7 @@ func _enter_flee() -> void:
 	_end_action()
 	action = Action.REST
 	state = State.FLEE
+	animation_player.play("BossAnim/Flee")
 
 
 func _state_flee(dist: float) -> void:
@@ -245,7 +250,7 @@ func _on_vida_morri() -> void:
 	velocity.x = 0.0
 	pain_shape.set_deferred("disabled", true)  # não leva mais dano
 	label.text = "DEAD"
-
+	animation_player.play("BossAnim/Die")
 	var tween := create_tween()
 	tween.tween_property(sprite_2d, "modulate:a", 0.0, DEATH_FADE_TIME)
 	await tween.finished
@@ -260,10 +265,12 @@ func _start_action(new_action: Action, duration: float) -> void:
 	match new_action:
 		Action.SMART_BEAM:
 			hit_box.set_deferred("disabled", false)
+			animation_player.play("BossAnim/SmartBeam")
 		Action.ATTACK:
 			attack_box.set_deferred("disabled", false)
+			animation_player.play("BossAnim/Atk")
 		Action.INTELLECT_EAT:
-			pass  # TODO: animação/som de telegrafia
+			animation_player.play("BossAnim/Devour")
 		Action.REST:
 			pass
 
@@ -271,6 +278,7 @@ func _start_action(new_action: Action, duration: float) -> void:
 func _end_action() -> void:
 	hit_box.set_deferred("disabled", true)
 	attack_box.set_deferred("disabled", true)
+	animation_player.play("BossAnim/Idle")
 
 
 # ================= Helpers =================
