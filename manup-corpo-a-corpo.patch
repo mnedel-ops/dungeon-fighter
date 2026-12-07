@@ -1,0 +1,372 @@
+diff --git a/ENTITIES/Characters/Boss.tscn b/ENTITIES/Characters/Boss.tscn
+index 8a8c4fc..af5a516 100644
+--- a/ENTITIES/Characters/Boss.tscn
++++ b/ENTITIES/Characters/Boss.tscn
+@@ -13,6 +13,9 @@ size = Vector2(10, 29)
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_w2gxc"]
+ size = Vector2(66.5, 16)
+ 
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_atk"]
++size = Vector2(24, 36)
++
+ [node name="Boss" type="CharacterBody2D" unique_id=1050520266]
+ script = ExtResource("1_w2gxc")
+ 
+@@ -47,6 +50,17 @@ position = Vector2(-41.75, 2)
+ shape = SubResource("RectangleShape2D_w2gxc")
+ debug_color = Color(0, 1, 0, 0.41960785)
+ 
++[node name="AttackBox" type="Area2D" parent="Node2D" groups=["Boss_HitBox"]]
++collision_layer = 4
++collision_mask = 2
++monitoring = false
++
++[node name="AttackBox" type="CollisionShape2D" parent="Node2D/AttackBox"]
++position = Vector2(-14, -18)
++shape = SubResource("RectangleShape2D_atk")
++disabled = true
++debug_color = Color(1, 0.4, 0, 0.42)
++
+ [node name="Label" type="Label" parent="." unique_id=1175854603]
+ offset_left = -20.0
+ offset_top = -48.0
+diff --git a/Scripts/boss.gd b/Scripts/boss.gd
+index 825e897..e6afcbe 100644
+--- a/Scripts/boss.gd
++++ b/Scripts/boss.gd
+@@ -6,7 +6,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+ @onready var player: Player = get_tree().current_scene.get_node("Player")
+ @onready var sprite_2d: Sprite2D = $Sprite2D
+ @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
+-@onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK - criar na cena
++@onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
+ @onready var pain_box: Area2D = $PainBox
+ @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
+ @onready var vida: Node = $Vida   # node com vida.gd
+@@ -15,6 +15,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+ # ---------- Movimento ----------
+ const SPEED := 16.0
+ const FLEE_SPEED := SPEED * 2
++const MANUP_SPEED := SPEED * 2.5              # investida: mais rápido que o player andando (32)
+ 
+ # ---------- Distâncias ----------
+ const BEAM_RANGE := 75.0                      # alcance do SMART_BEAM (shape 66.5 + offset -41.75)
+@@ -22,6 +23,7 @@ const BEAM_EXIT_RANGE := BEAM_RANGE * 1.25    # histerese: evita piscar CHASE/AC
+ const CLOSE_X := 32.0                         # "perto" lado a lado
+ const CLOSE_Y := 40.0                         # "perto" em cima (ou embaixo) do boss
+ const CLOSE_EXIT_MULT := 1.5                  # histerese do "perto"
++const MELEE_REACH := 20.0                     # distância X em que o AttackBox já acerta o player
+ const FLEE_SAFE_DISTANCE := 160.0             # FLEE para de correr acima disso
+ 
+ # ---------- Vida ----------
+@@ -53,10 +55,7 @@ var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à dire
+ 
+ func _ready() -> void:
+ 	hit_box.set_deferred("disabled", true)
+-	if attack_box:
+-		attack_box.set_deferred("disabled", true)
+-	else:
+-		push_warning("Boss: falta Node2D/AttackBox/AttackBox (hitbox do ATTACK)")
++	attack_box.set_deferred("disabled", true)
+ 
+ 	# Boss.tscn não liga PainBox -> Vida; liga aqui
+ 	if not pain_box.area_entered.is_connected(vida._on_pain_box_area_entered):
+@@ -133,18 +132,19 @@ func _state_act(delta: float, dist: float) -> void:
+ 		_enter_act()           # player ainda no alcance: sorteia outra
+ 
+ 
+-# ================= MANUP: parado, bate com ATTACK; muito tempo perto -> INTELLECT_EAT =================
++# ================= MANUP: vai pra cima do player e bate corpo a corpo =================
++# Anda até encostar (MELEE_REACH). Só bate depois de encostar. ATTACK e a telegrafia do
++# INTELLECT_EAT são "comprometidos": boss fica parado até terminar. Muito tempo perto -> EAT.
+ func _enter_manup() -> void:
+ 	state = State.MANUP
+ 	velocity.x = 0.0
+ 	close_timer = 0.0
+-	_start_action(Action.ATTACK, ATTACK_TIME)
++	_start_action(Action.REST, 0.0)   # sem soco no ar: primeiro anda até o player
+ 
+ 
+ func _state_manup(delta: float, dist: float) -> void:
+-	velocity.x = 0.0
+-
+ 	if not _is_close(true):    # player se afastou (cancela até o INTELLECT_EAT em windup)
++		velocity.x = 0.0
+ 		_end_action()
+ 		close_timer = 0.0
+ 		if dist <= BEAM_RANGE:
+@@ -154,6 +154,13 @@ func _state_manup(delta: float, dist: float) -> void:
+ 		return
+ 
+ 	close_timer += delta
++
++	var committed := action in [Action.ATTACK, Action.INTELLECT_EAT]
++	if not committed and not _in_melee_reach():
++		velocity.x = -direction * MANUP_SPEED   # vai pra cima do player (cooldown espera)
++		return
++
++	velocity.x = 0.0
+ 	action_timer -= delta
+ 	if action_timer > 0.0:
+ 		return
+@@ -253,8 +260,7 @@ func _start_action(new_action: Action, duration: float) -> void:
+ 		Action.SMART_BEAM:
+ 			hit_box.set_deferred("disabled", false)
+ 		Action.ATTACK:
+-			if attack_box:
+-				attack_box.set_deferred("disabled", false)
++			attack_box.set_deferred("disabled", false)
+ 		Action.INTELLECT_EAT:
+ 			pass  # TODO: animação/som de telegrafia
+ 		Action.REST:
+@@ -263,8 +269,7 @@ func _start_action(new_action: Action, duration: float) -> void:
+ 
+ func _end_action() -> void:
+ 	hit_box.set_deferred("disabled", true)
+-	if attack_box:
+-		attack_box.set_deferred("disabled", true)
++	attack_box.set_deferred("disabled", true)
+ 
+ 
+ # ================= Helpers =================
+@@ -275,6 +280,10 @@ func _is_close(exit := false) -> bool:
+ 	return absf(d.x) <= CLOSE_X * m and absf(d.y) <= CLOSE_Y * m
+ 
+ 
++func _in_melee_reach() -> bool:
++	return absf(player.global_position.x - global_position.x) <= MELEE_REACH
++
++
+ func _is_low_hp() -> bool:
+ 	return float(vida.vida_atual) / vida.VIDA_Max <= LOW_HP_RATIO
+ 
+diff --git a/test/Scripts/boss_manup_test.gd b/test/Scripts/boss_manup_test.gd
+new file mode 100644
+index 0000000..7949bf7
+--- /dev/null
++++ b/test/Scripts/boss_manup_test.gd
+@@ -0,0 +1,224 @@
++class_name BossManupTest
++extends GdUnitTestSuite
++## MANUP: boss vai pra cima do player (investida) e bate corpo a corpo com o AttackBox.
++## Geometria (boss em x=200, player à esquerda): MELEE_REACH=20, CLOSE_X=32 (saída 48).
++
++const ArenaHelper := preload("res://test/Scripts/arena_helper.gd")
++const BOSS_X := 200.0
++
++var arena: ArenaHelper
++var boss: Boss
++var player: Player
++
++
++## immortal=false: PainBox do player ligada (p/ medir dano real do ATTACK)
++func _build(immortal := true) -> void:
++	arena = ArenaHelper.new(get_tree())
++	arena.build(0.0, true, BOSS_X, immortal)
++	boss = arena.boss
++	player = arena.player
++	await arena.wait_until(
++		func() -> bool: return player.is_on_floor() and boss.is_on_floor(), 30)
++
++
++func after_test() -> void:
++	if arena:
++		await arena.teardown()
++		arena = null
++
++
++func _place(dist: float, side := -1) -> void:
++	boss.global_position.x = BOSS_X
++	player.global_position.x = BOSS_X + side * dist
++	player.velocity = Vector2.ZERO
++	boss.velocity.x = 0.0
++
++
++func _dx() -> float:
++	return absf(player.global_position.x - boss.global_position.x)
++
++
++func _wait_action(a: Boss.Action, max_frames := 120) -> bool:
++	return await arena.wait_until(func() -> bool: return boss.action == a, max_frames)
++
++
++func _in_reach() -> bool:
++	return _dx() <= Boss.MELEE_REACH
++
++
++# ---------- cena (regressão: antes o AttackBox não existia e o ATTACK não acertava nada) ----------
++func test_attack_box_exists_as_a_boss_hitbox() -> void:
++	await _build()
++	var area := boss.attack_box.get_parent() as Area2D
++	assert_object(area).is_not_null()
++	assert_int(area.collision_layer).is_equal(4)   # layer HitBox
++	assert_int(area.collision_mask).is_equal(2)    # acerta PainBox
++	assert_bool(area.monitoring).is_false()
++	assert_bool(area.is_in_group("Boss_HitBox")).is_true()
++	assert_bool(boss.attack_box.disabled).is_true()
++
++
++# ---------- investida ----------
++func test_charges_toward_player_on_either_side() -> void:
++	await _build()
++	for side in [-1, 1]:
++		_place(30, side)
++		await arena.frames(3)
++		assert_int(boss.state).is_equal(Boss.State.MANUP)
++		var reached := await arena.wait_until(_in_reach, 90)
++		assert_bool(reached).is_true()
++		assert_int(boss.state).is_equal(Boss.State.MANUP)
++		assert_float(signf(boss.global_position.x - BOSS_X)).is_equal(float(side))   # andou p/ o player
++
++
++func test_charge_is_faster_than_chase_speed() -> void:
++	await _build()
++	_place(30)
++	await arena.frames(3)
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	assert_float(absf(boss.velocity.x)).is_equal(Boss.MANUP_SPEED)
++	assert_float(Boss.MANUP_SPEED).is_greater(Boss.SPEED)
++
++
++func test_stops_once_in_reach() -> void:
++	await _build()
++	_place(30)
++	assert_bool(await arena.wait_until(_in_reach, 120)).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	await arena.frames(5)
++	var x0 := boss.global_position.x
++	await arena.frames(30)
++	assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
++	assert_float(boss.velocity.x).is_equal(0.0)
++
++
++func test_no_swing_while_still_walking_up() -> void:
++	await _build()
++	_place(30)
++	await arena.frames(2)
++	for i in 90:
++		if _in_reach():
++			break
++		assert_int(boss.action).is_not_equal(Boss.Action.ATTACK)
++		assert_bool(boss.attack_box.disabled).is_true()
++		await arena.frames(1)
++	assert_bool(_in_reach()).is_true()
++
++
++func test_swings_after_reaching_the_player() -> void:
++	await _build()
++	_place(30)
++	await arena.wait_until(_in_reach, 90)
++	var swung := await _wait_action(Boss.Action.ATTACK, 60)
++	assert_bool(swung).is_true()
++
++
++func test_attack_box_follows_action() -> void:
++	await _build()
++	_place(20)
++	var prev := -1
++	var mismatches := 0
++	var saw_attack := false
++	for i in 150:
++		await arena.frames(1)
++		if boss.action == prev:   # só quando estável (a hitbox usa set_deferred)
++			var on := boss.action == Boss.Action.ATTACK
++			saw_attack = saw_attack or on
++			if boss.attack_box.disabled == on:
++				mismatches += 1
++		prev = boss.action
++	assert_bool(saw_attack).is_true()
++	assert_int(mismatches).is_equal(0)
++
++
++func test_attack_on_player_standing_on_top() -> void:
++	await _build()
++	boss.global_position.x = BOSS_X
++	player.global_position = Vector2(BOSS_X, boss.global_position.y - 45.0)   # em cima da cabeça do boss
++	player.velocity = Vector2.ZERO
++	var x0 := boss.global_position.x
++	assert_bool(await _wait_action(Boss.Action.ATTACK, 90)).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	assert_float(_dx()).is_less(5.0)
++	assert_float(absf(boss.global_position.x - x0)).is_less(1.0)   # já estava em cima: não anda
++
++
++# ---------- dano real ----------
++func test_melee_attack_hurts_player() -> void:
++	await _build(false)
++	_place(20)
++	var hit := await arena.wait_until(
++		func() -> bool: return player.vida.vida_atual < player.vida.VIDA_Max, 90)
++	assert_bool(hit).is_true()
++	assert_int(player.state).is_equal(Player.States.HURT)
++
++
++func test_charge_then_hit_from_far_in_manup_range() -> void:
++	# fluxo completo: player a 30px ("perto", fora do alcance) -> boss anda, bate, machuca.
++	# Confere que o dano veio do ATTACK em MANUP (e não do beam).
++	await _build(false)
++	_place(30)
++	assert_bool(_in_reach()).is_false()
++	var hit := await arena.wait_until(
++		func() -> bool: return player.vida.vida_atual < player.vida.VIDA_Max, 150)
++	assert_bool(hit).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	assert_int(boss.action).is_equal(Boss.Action.ATTACK)
++
++
++func test_one_swing_deals_one_damage() -> void:
++	await _build(false)
++	_place(20)
++	await arena.wait_until(
++		func() -> bool: return player.vida.vida_atual < player.vida.VIDA_Max, 90)
++	await _wait_action(Boss.Action.REST, 60)   # swing acabou
++	assert_int(player.vida.vida_atual).is_equal(player.vida.VIDA_Max - 1)
++
++
++# ---------- compromisso: parado durante soco e telegrafia ----------
++func test_follows_player_who_backs_off_within_exit_range() -> void:
++	await _build()
++	_place(20)
++	await arena.frames(3)
++	player.global_position.x = BOSS_X - 40    # 32 < 40 < 48: ainda MANUP
++	var closed := await arena.wait_until(_in_reach, 150)   # espera o soco atual acabar
++	assert_bool(closed).is_true()
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++
++
++func test_swing_in_progress_does_not_move() -> void:
++	await _build()
++	_place(20)
++	assert_bool(await _wait_action(Boss.Action.ATTACK, 30)).is_true()
++	var x0 := boss.global_position.x
++	player.global_position.x = BOSS_X - 40
++	for i in 20:
++		await arena.frames(1)
++		if boss.action != Boss.Action.ATTACK:
++			break
++		assert_float(boss.velocity.x).is_equal(0.0)
++		assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
++
++
++func test_eat_windup_does_not_move() -> void:
++	await _build()
++	_place(20)
++	assert_bool(await _wait_action(Boss.Action.INTELLECT_EAT, 330)).is_true()
++	var x0 := boss.global_position.x
++	player.global_position.x = BOSS_X - 40
++	for i in 30:
++		await arena.frames(1)
++		assert_float(boss.velocity.x).is_equal(0.0)
++		assert_float(absf(boss.global_position.x - x0)).is_less(0.5)
++
++
++# ---------- saída do MANUP ----------
++func test_stops_charging_when_player_leaves() -> void:
++	await _build()
++	_place(30)
++	await arena.frames(3)
++	assert_int(boss.state).is_equal(Boss.State.MANUP)
++	player.global_position.x = BOSS_X - 150      # fugiu
++	await arena.frames(3)
++	assert_int(boss.state).is_equal(Boss.State.CHASE)
++	assert_bool(boss.attack_box.disabled).is_true()

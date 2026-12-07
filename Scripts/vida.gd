@@ -1,6 +1,7 @@
 extends Node
+class_name Vida_Componente
 
-const VIDA_Max : int = 3
+const VIDA_Max : int = 16
 var vida_atual : int = VIDA_Max
 var morto := false
 

@@ -6,7 +6,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 @onready var player: Player = get_tree().current_scene.get_node("Player")
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
-@onready var attack_box: CollisionShape2D = get_node_or_null("Node2D/AttackBox/AttackBox") # ATTACK - criar na cena
+@onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
 @onready var pain_box: Area2D = $PainBox
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
 @onready var vida: Node = $Vida   # node com vida.gd
@@ -15,6 +15,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 # ---------- Movimento ----------
 const SPEED := 16.0
 const FLEE_SPEED := SPEED * 2
+const MANUP_SPEED := SPEED * 2.5              # investida: mais rápido que o player andando (32)
 
 # ---------- Distâncias ----------
 const BEAM_RANGE := 75.0                      # alcance do SMART_BEAM (shape 66.5 + offset -41.75)
@@ -22,6 +23,7 @@ const BEAM_EXIT_RANGE := BEAM_RANGE * 1.25    # histerese: evita piscar CHASE/AC
 const CLOSE_X := 32.0                         # "perto" lado a lado
 const CLOSE_Y := 40.0                         # "perto" em cima (ou embaixo) do boss
 const CLOSE_EXIT_MULT := 1.5                  # histerese do "perto"
+const MELEE_REACH := 20.0                     # distância X em que o AttackBox já acerta o player
 const FLEE_SAFE_DISTANCE := 160.0             # FLEE para de correr acima disso
 
 # ---------- Vida ----------
@@ -53,10 +55,7 @@ var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à dire
 
 func _ready() -> void:
 	hit_box.set_deferred("disabled", true)
-	if attack_box:
-		attack_box.set_deferred("disabled", true)
-	else:
-		push_warning("Boss: falta Node2D/AttackBox/AttackBox (hitbox do ATTACK)")
+	attack_box.set_deferred("disabled", true)
 
 	# Boss.tscn não liga PainBox -> Vida; liga aqui
 	if not pain_box.area_entered.is_connected(vida._on_pain_box_area_entered):
@@ -133,18 +132,19 @@ func _state_act(delta: float, dist: float) -> void:
 		_enter_act()           # player ainda no alcance: sorteia outra
 
 
-# ================= MANUP: parado, bate com ATTACK; muito tempo perto -> INTELLECT_EAT =================
+# ================= MANUP: vai pra cima do player e bate corpo a corpo =================
+# Anda até encostar (MELEE_REACH). Só bate depois de encostar. ATTACK e a telegrafia do
+# INTELLECT_EAT são "comprometidos": boss fica parado até terminar. Muito tempo perto -> EAT.
 func _enter_manup() -> void:
 	state = State.MANUP
 	velocity.x = 0.0
 	close_timer = 0.0
-	_start_action(Action.ATTACK, ATTACK_TIME)
+	_start_action(Action.REST, 0.0)   # sem soco no ar: primeiro anda até o player
 
 
 func _state_manup(delta: float, dist: float) -> void:
-	velocity.x = 0.0
-
 	if not _is_close(true):    # player se afastou (cancela até o INTELLECT_EAT em windup)
+		velocity.x = 0.0
 		_end_action()
 		close_timer = 0.0
 		if dist <= BEAM_RANGE:
@@ -154,6 +154,13 @@ func _state_manup(delta: float, dist: float) -> void:
 		return
 
 	close_timer += delta
+
+	var committed := action in [Action.ATTACK, Action.INTELLECT_EAT]
+	if not committed and not _in_melee_reach():
+		velocity.x = -direction * MANUP_SPEED   # vai pra cima do player (cooldown espera)
+		return
+
+	velocity.x = 0.0
 	action_timer -= delta
 	if action_timer > 0.0:
 		return
@@ -253,8 +260,7 @@ func _start_action(new_action: Action, duration: float) -> void:
 		Action.SMART_BEAM:
 			hit_box.set_deferred("disabled", false)
 		Action.ATTACK:
-			if attack_box:
-				attack_box.set_deferred("disabled", false)
+			attack_box.set_deferred("disabled", false)
 		Action.INTELLECT_EAT:
 			pass  # TODO: animação/som de telegrafia
 		Action.REST:
@@ -263,8 +269,7 @@ func _start_action(new_action: Action, duration: float) -> void:
 
 func _end_action() -> void:
 	hit_box.set_deferred("disabled", true)
-	if attack_box:
-		attack_box.set_deferred("disabled", true)
+	attack_box.set_deferred("disabled", true)
 
 
 # ================= Helpers =================
@@ -273,6 +278,10 @@ func _is_close(exit := false) -> bool:
 	var m := CLOSE_EXIT_MULT if exit else 1.0
 	var d := player.global_position - global_position
 	return absf(d.x) <= CLOSE_X * m and absf(d.y) <= CLOSE_Y * m
+
+
+func _in_melee_reach() -> bool:
+	return absf(player.global_position.x - global_position.x) <= MELEE_REACH
 
 
 func _is_low_hp() -> bool:

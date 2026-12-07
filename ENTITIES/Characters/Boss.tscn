@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://pgl7epe8vh38" path="res://Scripts/boss.gd" id="1_w2gxc"]
 [ext_resource type="Texture2D" uid="uid://bthp46tehq606" path="res://ENTITIES/Characters/Files/Boss.png" id="2_rw1wl"]
 [ext_resource type="Script" uid="uid://7obkq38o2abv" path="res://Scripts/vida.gd" id="3_rw1wl"]
+[ext_resource type="AnimationLibrary" uid="uid://bn24nqbeq667a" path="res://ENTITIES/Characters/BossAnim.res" id="4_0sucw"]
+[ext_resource type="Texture2D" uid="uid://brnrn4svttpbi" path="res://ENTITIES/Characters/Files/Boss_SmartBeam.png" id="5_0pglp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sesgp"]
 size = Vector2(17, 29)
@@ -11,7 +13,66 @@ size = Vector2(17, 29)
 size = Vector2(10, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w2gxc"]
-size = Vector2(66.5, 16)
+size = Vector2(66.5, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atk"]
+size = Vector2(24, 36)
+
+[sub_resource type="Animation" id="Animation_0pglp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Beam:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_rw1wl")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ce4m1"]
+_data = {
+&"RESET": SubResource("Animation_0pglp")
+}
 
 [node name="Boss" type="CharacterBody2D" unique_id=1050520266]
 script = ExtResource("1_w2gxc")
@@ -43,9 +104,20 @@ collision_mask = 2
 monitoring = false
 
 [node name="HitBox" type="CollisionShape2D" parent="Node2D/HitBox" unique_id=688450588]
-position = Vector2(-41.75, 2)
+position = Vector2(-41.75, -4)
 shape = SubResource("RectangleShape2D_w2gxc")
 debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="AttackBox" type="Area2D" parent="Node2D" unique_id=211279104 groups=["Boss_HitBox"]]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+
+[node name="AttackBox" type="CollisionShape2D" parent="Node2D/AttackBox" unique_id=2142227801]
+position = Vector2(-14, -18)
+shape = SubResource("RectangleShape2D_atk")
+disabled = true
+debug_color = Color(1, 0.4, 0, 0.42)
 
 [node name="Label" type="Label" parent="." unique_id=1175854603]
 offset_left = -20.0
@@ -56,3 +128,14 @@ text = "aaa"
 
 [node name="Vida" type="Node" parent="." unique_id=1367407758]
 script = ExtResource("3_rw1wl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1890165636]
+libraries/ = SubResource("AnimationLibrary_ce4m1")
+libraries/BossAnim = ExtResource("4_0sucw")
+
+[node name="Beam" type="Sprite2D" parent="." unique_id=1498299197]
+visible = false
+position = Vector2(-41, -14)
+texture = ExtResource("5_0pglp")
+region_enabled = true
+region_rect = Rect2(-37, 0, 69, 32)
