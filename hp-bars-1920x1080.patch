@@ -1,0 +1,181 @@
+diff --git a/ENTITIES/Characters/Boss.tscn b/ENTITIES/Characters/Boss.tscn
+index 6368b1a..4d61b50 100644
+--- a/ENTITIES/Characters/Boss.tscn
++++ b/ENTITIES/Characters/Boss.tscn
+@@ -124,6 +124,7 @@ offset_left = -20.0
+ offset_top = -48.0
+ offset_right = 20.0
+ offset_bottom = -25.0
++visible = false
+ text = "aaa"
+ 
+ [node name="Vida" type="Node" parent="." unique_id=1367407758]
+diff --git a/Scripts/boss.gd b/Scripts/boss.gd
+index f52fda4..48f8d30 100644
+--- a/Scripts/boss.gd
++++ b/Scripts/boss.gd
+@@ -9,7 +9,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+ @onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
+ @onready var pain_box: Area2D = $PainBox
+ @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
+-@onready var vida: Node = $Vida   # node com vida.gd
++@onready var vida: Vida_Componente = $Vida   # node com vida.gd
+ @onready var label: Label = $Label
+ 
+ @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@@ -83,7 +83,7 @@ func _find_player() -> Player:
+ 
+ 
+ func _ready() -> void:
+-	vida.vida_atual = vida.vida_atual * 3
++	vida.definir_maximo(vida.VIDA_Max * 3)   # boss tem 3x a vida; barra acompanha
+ 	hit_box.set_deferred("disabled", true)
+ 	attack_box.set_deferred("disabled", true)
+ 
+diff --git a/Scripts/player.gd b/Scripts/player.gd
+index 224fc6a..2acb49a 100644
+--- a/Scripts/player.gd
++++ b/Scripts/player.gd
+@@ -10,9 +10,6 @@ signal apanhei
+ @onready var axe: Node2D = $Node2D
+ @onready var vida:Vida_Componente= $Vida
+ 
+-var vida_maxima :int= vida.VIDA_Max
+-var vida_atual :int = vida_maxima
+-
+ @onready var pain_shape: CollisionShape2D = $PainBox/PainBox
+ 
+ const JUMP_VELOCITY = -256 - 64
+@@ -43,7 +40,6 @@ var sentido := 1
+ 
+ 
+ func _ready() -> void:
+-	print(vida_atual)
+ 	hit_box.set_deferred("disabled", true)
+ 	vida.apanhei.connect(_on_vida_apanhei)
+ 	# vida.morri -> _on_vida_morri e PainBox -> Vida já estão ligados no player.tscn
+diff --git a/Scripts/vida.gd b/Scripts/vida.gd
+index c6e466e..a0090d5 100644
+--- a/Scripts/vida.gd
++++ b/Scripts/vida.gd
+@@ -3,10 +3,12 @@ class_name Vida_Componente
+ 
+ const VIDA_Max : int = 16
+ var vida_atual : int = VIDA_Max
++var vida_maxima : int = VIDA_Max   # barra de HP usa esse valor (boss multiplica em definir_maximo)
+ var morto := false
+ 
+ signal apanhei(origem: Vector2)   # levou dano e ainda vive
+ signal morri                      # vida chegou a 0
++signal vida_mudou(atual: int, maxima: int)   # qualquer mudança de vida -> HUD
+ 
+ 
+ func _on_pain_box_area_entered(area: Area2D) -> void:
+@@ -20,6 +22,7 @@ func receber_dano(qtd: int, origem: Vector2) -> void:
+ 	if morto or qtd <= 0:   # dano negativo/zero nunca cura
+ 		return
+ 	vida_atual = maxi(vida_atual - qtd, 0)
++	vida_mudou.emit(vida_atual, vida_maxima)
+ 	if vida_atual <= 0:
+ 		morto = true
+ 		morri.emit()
+@@ -33,4 +36,12 @@ func matar() -> void:
+ 		return
+ 	vida_atual = 0
+ 	morto = true
++	vida_mudou.emit(vida_atual, vida_maxima)
+ 	morri.emit()
++
++
++# Troca o máximo e enche a vida (boss usa em _ready)
++func definir_maximo(novo_max: int) -> void:
++	vida_maxima = novo_max
++	vida_atual = novo_max
++	vida_mudou.emit(vida_atual, vida_maxima)
+diff --git a/User Interface/UI-Scripts/hud_hp_player.gd b/User Interface/UI-Scripts/hud_hp_player.gd
+index ab635cf..0e7db60 100644
+--- a/User Interface/UI-Scripts/hud_hp_player.gd	
++++ b/User Interface/UI-Scripts/hud_hp_player.gd	
+@@ -1,15 +1,18 @@
+ extends ProgressBar
++## Barra de HP ligada a um componente Vida. Serve pro player e pro boss:
++## aponte `vida` pro node Vida do personagem. A barra só LÊ; quem muda a vida é o componente.
++
++@export var vida: Vida_Componente
+ 
+-@export var player_ref : Player
+ 
+-# Called when the node enters the scene tree for the first time.
+ func _ready() -> void:
+-	value = 100
+-	player_ref.apanhei.connect(update)
+-
+-# Called every frame. 'delta' is the elapsed time since the previous frame.
+-func update() -> void:
+-	player_ref.vida_atual = player_ref.vida_atual - 1
+-	print(player_ref.vida_atual)
+-	value = (player_ref.vida_atual/ player_ref.vida_maxima) * 100
+-	print(value)
++	if vida == null:
++		push_warning("%s: 'vida' não definido" % name)
++		return
++	vida.vida_mudou.connect(_atualizar)
++	_atualizar(vida.vida_atual, vida.vida_maxima)
++
++
++func _atualizar(atual: int, maxima: int) -> void:
++	max_value = maxima
++	value = atual
+diff --git a/match_scene.tscn b/match_scene.tscn
+index b84f298..fa4aa4a 100644
+--- a/match_scene.tscn
++++ b/match_scene.tscn
+@@ -50,29 +50,35 @@ position = Vector2(135, 89)
+ [node name="Player" parent="." unique_id=1329724611 instance=ExtResource("3_s6y5e")]
+ position = Vector2(20, 77)
+ 
++[node name="Camera2D" type="Camera2D" parent="." unique_id=1930482716]
++position = Vector2(73.386, 36.571)
++zoom = Vector2(10, 10)
++
+ [node name="HUD" type="CanvasLayer" parent="." unique_id=787921539]
+-scale = Vector2(0.4, 0.4)
+-transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
+ 
+-[node name="HP_Player" type="ProgressBar" parent="HUD" unique_id=342827847 node_paths=PackedStringArray("player_ref")]
+-offset_right = 177.49998
+-offset_bottom = 27.0
+-size_flags_vertical = 1
++[node name="HP_Player" type="ProgressBar" parent="HUD" unique_id=342827847 node_paths=PackedStringArray("vida")]
++offset_left = 60.0
++offset_top = 40.0
++offset_right = 660.0
++offset_bottom = 80.0
+ step = 1.0
+ value = 100.0
+-rounded = true
+-fill_mode = 1
++show_percentage = false
+ script = ExtResource("5_7yec8")
+-player_ref = NodePath("../../Player")
++vida = NodePath("../../Player/Vida")
+ 
+-[node name="HP_Boss" type="ProgressBar" parent="HUD" unique_id=2068112791]
++[node name="HP_Boss" type="ProgressBar" parent="HUD" unique_id=2068112791 node_paths=PackedStringArray("vida")]
+ anchors_preset = 1
+ anchor_left = 1.0
+ anchor_right = 1.0
+-offset_left = -1700.0
+-offset_right = -1531.0
+-offset_bottom = 27.0
++offset_left = -660.0
++offset_top = 40.0
++offset_right = -60.0
++offset_bottom = 80.0
+ grow_horizontal = 0
+ step = 1.0
+ value = 100.0
+ fill_mode = 1
++show_percentage = false
++script = ExtResource("5_7yec8")
++vida = NodePath("../../Boss/Vida")

@@ -9,7 +9,7 @@ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 @onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
 @onready var pain_box: Area2D = $PainBox
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox2
-@onready var vida: Node = $Vida   # node com vida.gd
+@onready var vida: Vida_Componente = $Vida   # node com vida.gd
 @onready var label: Label = $Label
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -83,7 +83,7 @@ func _find_player() -> Player:
 
 
 func _ready() -> void:
-	vida.vida_atual = vida.vida_atual * 3
+	vida.definir_maximo(vida.VIDA_Max * 3)   # boss tem 3x a vida; barra acompanha
 	hit_box.set_deferred("disabled", true)
 	attack_box.set_deferred("disabled", true)
 

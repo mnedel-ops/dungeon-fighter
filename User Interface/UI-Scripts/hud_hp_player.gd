@@ -1,15 +1,18 @@
 extends ProgressBar
+## Barra de HP ligada a um componente Vida. Serve pro player e pro boss:
+## aponte `vida` pro node Vida do personagem. A barra só LÊ; quem muda a vida é o componente.
 
-@export var player_ref : Player
+@export var vida: Vida_Componente
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	value = 100
-	player_ref.apanhei.connect(update)
+	if vida == null:
+		push_warning("%s: 'vida' não definido" % name)
+		return
+	vida.vida_mudou.connect(_atualizar)
+	_atualizar(vida.vida_atual, vida.vida_maxima)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func update() -> void:
-	player_ref.vida_atual = player_ref.vida_atual - 1
-	print(player_ref.vida_atual)
-	value = (player_ref.vida_atual/ player_ref.vida_maxima) * 100
-	print(value)
+
+func _atualizar(atual: int, maxima: int) -> void:
+	max_value = maxima
+	value = atual

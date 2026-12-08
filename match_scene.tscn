@@ -50,29 +50,35 @@ position = Vector2(135, 89)
 [node name="Player" parent="." unique_id=1329724611 instance=ExtResource("3_s6y5e")]
 position = Vector2(20, 77)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=787921539]
-scale = Vector2(0.4, 0.4)
-transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1930482716]
+position = Vector2(73.386, 36.571)
+zoom = Vector2(10, 10)
 
-[node name="HP_Player" type="ProgressBar" parent="HUD" unique_id=342827847 node_paths=PackedStringArray("player_ref")]
-offset_right = 177.49998
-offset_bottom = 27.0
-size_flags_vertical = 1
+[node name="HUD" type="CanvasLayer" parent="." unique_id=787921539]
+
+[node name="HP_Player" type="ProgressBar" parent="HUD" unique_id=342827847 node_paths=PackedStringArray("vida")]
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 660.0
+offset_bottom = 80.0
 step = 1.0
 value = 100.0
-rounded = true
-fill_mode = 1
+show_percentage = false
 script = ExtResource("5_7yec8")
-player_ref = NodePath("../../Player")
+vida = NodePath("../../Player/Vida")
 
-[node name="HP_Boss" type="ProgressBar" parent="HUD" unique_id=2068112791]
+[node name="HP_Boss" type="ProgressBar" parent="HUD" unique_id=2068112791 node_paths=PackedStringArray("vida")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1700.0
-offset_right = -1531.0
-offset_bottom = 27.0
+offset_left = -660.0
+offset_top = 40.0
+offset_right = -60.0
+offset_bottom = 80.0
 grow_horizontal = 0
 step = 1.0
 value = 100.0
 fill_mode = 1
+show_percentage = false
+script = ExtResource("5_7yec8")
+vida = NodePath("../../Boss/Vida")

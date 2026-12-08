@@ -10,9 +10,6 @@ signal apanhei
 @onready var axe: Node2D = $Node2D
 @onready var vida:Vida_Componente= $Vida
 
-var vida_maxima :int= vida.VIDA_Max
-var vida_atual :int = vida_maxima
-
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox
 
 const JUMP_VELOCITY = -256 - 64
@@ -43,7 +40,6 @@ var sentido := 1
 
 
 func _ready() -> void:
-	print(vida_atual)
 	hit_box.set_deferred("disabled", true)
 	vida.apanhei.connect(_on_vida_apanhei)
 	# vida.morri -> _on_vida_morri e PainBox -> Vida já estão ligados no player.tscn
