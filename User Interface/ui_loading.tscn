@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2s8uscire4xp"]
 
 [ext_resource type="Script" path="res://User Interface/UI-Scripts/ui_loading.gd" id="1_load"]
-[ext_resource type="Texture2D" uid="uid://cllu203gyolhn" path="res://ENTITIES/mainmenu.jpg" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cllu203gyolhn" path="res://Entities/mainmenu.jpg" id="2_bg"]
 [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="3_theme"]
 [ext_resource type="Texture2D" uid="uid://qgxsmalaka5l" path="res://User Interface/UI-Entities/ornament-borda.png" id="4_borda"]
 
