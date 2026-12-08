@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dep8g7151s0fh"
+
+[deps]
+
+files=["res://dungeon-fighter-casos-de-teste-qase.title.translation", "res://dungeon-fighter-casos-de-teste-qase.suite.translation", "res://dungeon-fighter-casos-de-teste-qase.description.translation", "res://dungeon-fighter-casos-de-teste-qase.preconditions.translation", "res://dungeon-fighter-casos-de-teste-qase.steps.translation", "res://dungeon-fighter-casos-de-teste-qase.expected.translation", "res://dungeon-fighter-casos-de-teste-qase.priority.translation", "res://dungeon-fighter-casos-de-teste-qase.severity.translation", "res://dungeon-fighter-casos-de-teste-qase.type.translation", "res://dungeon-fighter-casos-de-teste-qase.behavior.translation", "res://dungeon-fighter-casos-de-teste-qase.automation.translation", "res://dungeon-fighter-casos-de-teste-qase.status.translation", "res://dungeon-fighter-casos-de-teste-qase.tags.translation"]
+
+source_file="res://dungeon-fighter-casos-de-teste-qase.csv"
+dest_files=["res://dungeon-fighter-casos-de-teste-qase.title.translation", "res://dungeon-fighter-casos-de-teste-qase.suite.translation", "res://dungeon-fighter-casos-de-teste-qase.description.translation", "res://dungeon-fighter-casos-de-teste-qase.preconditions.translation", "res://dungeon-fighter-casos-de-teste-qase.steps.translation", "res://dungeon-fighter-casos-de-teste-qase.expected.translation", "res://dungeon-fighter-casos-de-teste-qase.priority.translation", "res://dungeon-fighter-casos-de-teste-qase.severity.translation", "res://dungeon-fighter-casos-de-teste-qase.type.translation", "res://dungeon-fighter-casos-de-teste-qase.behavior.translation", "res://dungeon-fighter-casos-de-teste-qase.automation.translation", "res://dungeon-fighter-casos-de-teste-qase.status.translation", "res://dungeon-fighter-casos-de-teste-qase.tags.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

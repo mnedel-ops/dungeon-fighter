@@ -1,0 +1,939 @@
+diff --git a/Scripts/boss.gd b/Scripts/boss.gd
+index 7904030..f52fda4 100644
+--- a/Scripts/boss.gd
++++ b/Scripts/boss.gd
+@@ -3,7 +3,7 @@ class_name Boss
+ 
+ signal died   # emitido depois do fade de morte (ligar na tela de vitória)
+ 
+-@onready var player: Player = get_tree().current_scene.get_node("Player")
++@onready var player: Player = _find_player()
+ @onready var sprite_2d: Sprite2D = $Sprite2D
+ @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
+ @onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
+@@ -74,6 +74,14 @@ var dark_tween: Tween
+ var dark_on := false
+ 
+ 
++# Player da partida: irmão do boss. Usa current_scene; se ainda não setado, o parent.
++func _find_player() -> Player:
++	var scene := get_tree().current_scene
++	if scene and scene.has_node("Player"):
++		return scene.get_node("Player")
++	return get_parent().get_node_or_null("Player")
++
++
+ func _ready() -> void:
+ 	vida.vida_atual = vida.vida_atual * 3
+ 	hit_box.set_deferred("disabled", true)
+diff --git a/Scripts/game_flow.gd b/Scripts/game_flow.gd
+new file mode 100644
+index 0000000..5994fc3
+--- /dev/null
++++ b/Scripts/game_flow.gd
+@@ -0,0 +1,49 @@
++extends RefCounted
++class_name GameFlow
++## Fluxo do jogo (sem seletor de fase/personagem):
++##   Start -> Menu principal -> [Play] -> Loading -> Partida -> Vitória | Derrota
++##
++## Toda troca de cena passa por GameFlow.change_to(). Nos testes dá pra trocar o
++## "trocador" (set_scene_changer) e checar para onde o jogo iria, sem trocar de cena de verdade.
++
++const START := "res://User Interface/ui_playmenu.tscn"
++const MENU := "res://User Interface/ui_menu.tscn"
++const SETTINGS := "res://User Interface/ui_settings.tscn"
++const CREDITS := "res://User Interface/ui_credits.tscn"
++const LOADING := "res://User Interface/ui_loading.tscn"
++const MATCH := "res://match_scene.tscn"
++const VICTORY := "res://User Interface/screen_victory.tscn"
++const DEFEAT := "res://User Interface/screen_defeat.tscn"
++
++## Cena que a tela de loading carrega em seguida
++static var next_scene_path: String = MATCH
++
++static var _scene_changer: Callable = Callable()
++
++
++## Troca de cena (ou chama o trocador de teste, se houver)
++static func change_to(tree: SceneTree, path: String) -> void:
++	if _scene_changer.is_valid():
++		_scene_changer.call(path)
++		return
++	tree.change_scene_to_file(path)
++
++
++## Passa pela tela de loading antes de ir para `path` (padrão: partida)
++static func load_then_go(tree: SceneTree, path: String = MATCH) -> void:
++	next_scene_path = path
++	change_to(tree, LOADING)
++
++
++## Tela final conforme o resultado da partida
++static func outcome_scene(player_won: bool) -> String:
++	return VICTORY if player_won else DEFEAT
++
++
++static func set_scene_changer(changer: Callable) -> void:
++	_scene_changer = changer
++
++
++static func reset() -> void:
++	_scene_changer = Callable()
++	next_scene_path = MATCH
+diff --git a/Scripts/game_flow.gd.uid b/Scripts/game_flow.gd.uid
+new file mode 100644
+index 0000000..8656f5f
+--- /dev/null
++++ b/Scripts/game_flow.gd.uid
+@@ -0,0 +1 @@
++uid://dfptdptlwbd3a
+diff --git a/Scripts/match_controller.gd b/Scripts/match_controller.gd
+new file mode 100644
+index 0000000..0af1417
+--- /dev/null
++++ b/Scripts/match_controller.gd
+@@ -0,0 +1,29 @@
++extends Node2D
++## Raiz da partida: decide o fim. Player morreu -> derrota. Boss morreu -> vitória.
++## `Player.died` / `Boss.died` saem depois do fade de morte.
++
++var finished := false
++
++@onready var player: Player = $Player
++@onready var boss: Boss = $Boss
++
++
++func _ready() -> void:
++	player.died.connect(_on_player_died)
++	boss.died.connect(_on_boss_died)
++
++
++func _on_player_died() -> void:
++	_finish(false)
++
++
++func _on_boss_died() -> void:
++	_finish(true)
++
++
++# Só o primeiro fim vale (os dois morrerem juntos não troca de cena duas vezes)
++func _finish(player_won: bool) -> void:
++	if finished:
++		return
++	finished = true
++	GameFlow.change_to(get_tree(), GameFlow.outcome_scene(player_won))
+diff --git a/Scripts/match_controller.gd.uid b/Scripts/match_controller.gd.uid
+new file mode 100644
+index 0000000..4e81314
+--- /dev/null
++++ b/Scripts/match_controller.gd.uid
+@@ -0,0 +1 @@
++uid://cq3q3cwius7va
+diff --git a/User Interface/UI-Scripts/screen_end.gd b/User Interface/UI-Scripts/screen_end.gd
+new file mode 100644
+index 0000000..8139ab2
+--- /dev/null
++++ b/User Interface/UI-Scripts/screen_end.gd	
+@@ -0,0 +1,18 @@
++extends Control
++## Tela de vitória / derrota. Fight again -> loading -> partida. Main menu -> menu.
++
++@export var replay : Button
++@export var menu_button : Button
++
++
++func _ready() -> void:
++	replay.pressed.connect(_on_pressed_replay)
++	menu_button.pressed.connect(_on_pressed_menu)
++
++
++func _on_pressed_replay() -> void:
++	GameFlow.load_then_go(get_tree(), GameFlow.MATCH)
++
++
++func _on_pressed_menu() -> void:
++	GameFlow.change_to(get_tree(), GameFlow.MENU)
+diff --git a/User Interface/UI-Scripts/screen_end.gd.uid b/User Interface/UI-Scripts/screen_end.gd.uid
+new file mode 100644
+index 0000000..ba6110c
+--- /dev/null
++++ b/User Interface/UI-Scripts/screen_end.gd.uid	
+@@ -0,0 +1 @@
++uid://c1qey0eq75yvw
+diff --git a/User Interface/UI-Scripts/ui_loading.gd b/User Interface/UI-Scripts/ui_loading.gd
+new file mode 100644
+index 0000000..87daded
+--- /dev/null
++++ b/User Interface/UI-Scripts/ui_loading.gd	
+@@ -0,0 +1,51 @@
++extends Control
++## Tela de loading: carrega GameFlow.next_scene_path em thread e entra na cena.
++## Fica no mínimo MIN_TIME na tela (senão pisca); se a cena não carrega, volta ao menu.
++
++const MIN_TIME := 0.6
++
++@export var progress_bar : ProgressBar
++
++var target_path: String = ""
++var elapsed := 0.0
++var finished := false
++
++
++func _ready() -> void:
++	target_path = GameFlow.next_scene_path
++	if target_path.is_empty():
++		target_path = GameFlow.MATCH
++	progress_bar.value = 0.0
++	var err := ResourceLoader.load_threaded_request(target_path)
++	if err != OK:
++		push_warning("Loading: não consegui pedir %s (erro %d)" % [target_path, err])
++		_fail()
++
++
++func _process(delta: float) -> void:
++	if finished:
++		return
++	elapsed += delta
++	var progress: Array = []
++	var status := ResourceLoader.load_threaded_get_status(target_path, progress)
++	match status:
++		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
++			if not progress.is_empty():
++				progress_bar.value = maxf(progress_bar.value, progress[0] * 100.0)
++		ResourceLoader.THREAD_LOAD_LOADED:
++			progress_bar.value = 100.0
++			if elapsed >= MIN_TIME:
++				_enter()
++		_:  # FAILED / INVALID_RESOURCE
++			_fail()
++
++
++func _enter() -> void:
++	finished = true
++	GameFlow.change_to(get_tree(), target_path)
++
++
++func _fail() -> void:
++	finished = true
++	push_warning("Loading: falhou ao carregar %s" % target_path)
++	GameFlow.change_to(get_tree(), GameFlow.MENU)
+diff --git a/User Interface/UI-Scripts/ui_loading.gd.uid b/User Interface/UI-Scripts/ui_loading.gd.uid
+new file mode 100644
+index 0000000..a2a2e3a
+--- /dev/null
++++ b/User Interface/UI-Scripts/ui_loading.gd.uid	
+@@ -0,0 +1 @@
++uid://87nsh3jfx2c
+diff --git a/User Interface/UI-Scripts/ui_menu.gd b/User Interface/UI-Scripts/ui_menu.gd
+index 94bb116..b9fd64a 100644
+--- a/User Interface/UI-Scripts/ui_menu.gd	
++++ b/User Interface/UI-Scripts/ui_menu.gd	
+@@ -1,31 +1,30 @@
+ extends Control
++## Menu principal: Play -> loading -> partida (sem seletor de personagem/fase)
+ 
+-@export var versus : Button
+-@export var versus_scene : PackedScene
+-
++@export var play : Button
+ @export var settings : Button
+-var settings_scene : PackedScene = load("res://User Interface/ui_settings.tscn")
+-
+ @export var credits : Button
+-@export var credits_scene : PackedScene
+-
+ @export var exit : Button
+ 
++
+ func _ready() -> void:
+-	versus.pressed.connect(_on_pressed_versus)
++	play.pressed.connect(_on_pressed_play)
+ 	settings.pressed.connect(_on_pressed_settings)
+ 	credits.pressed.connect(_on_pressed_credits)
+ 	exit.pressed.connect(_on_pressed_exit)
+-	
+ 
+-func _on_pressed_versus() -> void:
+-	get_tree().change_scene_to_packed(versus_scene)
++
++func _on_pressed_play() -> void:
++	GameFlow.load_then_go(get_tree(), GameFlow.MATCH)
++
+ 
+ func _on_pressed_settings() -> void:
+-	get_tree().change_scene_to_packed(settings_scene)
++	GameFlow.change_to(get_tree(), GameFlow.SETTINGS)
++
+ 
+ func _on_pressed_credits() -> void:
+-	get_tree().change_scene_to_packed(credits_scene)
++	GameFlow.change_to(get_tree(), GameFlow.CREDITS)
++
+ 
+ func _on_pressed_exit() -> void:
+ 	get_tree().quit()
+diff --git a/User Interface/UI-Scripts/ui_playmenu.gd b/User Interface/UI-Scripts/ui_playmenu.gd
+index 7b74cc6..38f41ba 100644
+--- a/User Interface/UI-Scripts/ui_playmenu.gd	
++++ b/User Interface/UI-Scripts/ui_playmenu.gd	
+@@ -1,11 +1,12 @@
+ extends Control
++## Tela START -> menu principal
+ 
+ @export var botao : Button
+-@onready var menu : PackedScene = load("res://User Interface/ui_menu.tscn")
+ 
+-# Called when the node enters the scene tree for the first time.
++
+ func _ready() -> void:
+ 	botao.pressed.connect(_on_pressed)
+ 
+-func _on_pressed():
+-	get_tree().change_scene_to_packed(menu)
++
++func _on_pressed() -> void:
++	GameFlow.change_to(get_tree(), GameFlow.MENU)
+diff --git a/User Interface/screen_defeat.tscn b/User Interface/screen_defeat.tscn
+index 9d721a8..ccfec8a 100644
+--- a/User Interface/screen_defeat.tscn	
++++ b/User Interface/screen_defeat.tscn	
+@@ -1,5 +1,6 @@
+ [gd_scene format=3 uid="uid://ck2rb2usochx2"]
+ 
++[ext_resource type="Script" path="res://User Interface/UI-Scripts/screen_end.gd" id="0_end"]
+ [ext_resource type="Texture2D" uid="uid://b03w43jcsxua2" path="res://User Interface/UI-Entities/ScreenDefeat.png" id="1_qqlht"]
+ [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="2_qqlht"]
+ [ext_resource type="Theme" uid="uid://bu3hr3wo6f382" path="res://User Interface/UI-Entities/Theme-Title.tres" id="3_yim6x"]
+@@ -9,13 +10,16 @@
+ base_font = ExtResource("4_qqlht")
+ spacing_glyph = 15
+ 
+-[node name="ScreenDefeat" type="Control" unique_id=1970529978]
++[node name="ScreenDefeat" type="Control" unique_id=1970529978 node_paths=PackedStringArray("replay", "menu_button")]
+ layout_mode = 3
+ anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+ grow_horizontal = 2
+ grow_vertical = 2
++script = ExtResource("0_end")
++replay = NodePath("replay")
++menu_button = NodePath("trocar")
+ 
+ [node name="Background" type="ColorRect" parent="." unique_id=853167159]
+ layout_mode = 0
+@@ -57,7 +61,7 @@ offset_right = 205.5
+ offset_bottom = 450.0
+ grow_horizontal = 2
+ theme = ExtResource("2_qqlht")
+-text = "Pick new henchman!"
++text = "Main menu"
+ 
+ [node name="defeat" type="Label" parent="." unique_id=936528972]
+ layout_mode = 1
+diff --git a/User Interface/screen_victory.tscn b/User Interface/screen_victory.tscn
+index 0953030..5df2b3f 100644
+--- a/User Interface/screen_victory.tscn	
++++ b/User Interface/screen_victory.tscn	
+@@ -1,16 +1,20 @@
+ [gd_scene format=3 uid="uid://bs85i5skx8joo"]
+ 
++[ext_resource type="Script" path="res://User Interface/UI-Scripts/screen_end.gd" id="0_end"]
+ [ext_resource type="Texture2D" uid="uid://bugn2swp6y4i7" path="res://User Interface/UI-Entities/ScreenVictory.png" id="1_twryn"]
+ [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="2_gvr0y"]
+ [ext_resource type="Theme" uid="uid://bu3hr3wo6f382" path="res://User Interface/UI-Entities/Theme-Title.tres" id="3_gx5lp"]
+ 
+-[node name="ScreenVictory" type="Control" unique_id=1757651442]
++[node name="ScreenVictory" type="Control" unique_id=1757651442 node_paths=PackedStringArray("replay", "menu_button")]
+ layout_mode = 3
+ anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+ grow_horizontal = 2
+ grow_vertical = 2
++script = ExtResource("0_end")
++replay = NodePath("replay")
++menu_button = NodePath("trocar")
+ 
+ [node name="Background" type="ColorRect" parent="." unique_id=1838369224]
+ layout_mode = 0
+@@ -52,7 +56,7 @@ offset_right = 205.5
+ offset_bottom = 470.0
+ grow_horizontal = 2
+ theme = ExtResource("2_gvr0y")
+-text = "Pick new henchman!"
++text = "Main menu"
+ 
+ [node name="victory" type="Label" parent="." unique_id=1920424704]
+ layout_mode = 1
+diff --git a/User Interface/ui_loading.tscn b/User Interface/ui_loading.tscn
+new file mode 100644
+index 0000000..f74abd8
+--- /dev/null
++++ b/User Interface/ui_loading.tscn	
+@@ -0,0 +1,63 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://User Interface/UI-Scripts/ui_loading.gd" id="1_load"]
++[ext_resource type="Texture2D" uid="uid://cllu203gyolhn" path="res://ENTITIES/mainmenu.jpg" id="2_bg"]
++[ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="3_theme"]
++[ext_resource type="Texture2D" uid="uid://qgxsmalaka5l" path="res://User Interface/UI-Entities/ornament-borda.png" id="4_borda"]
++
++[node name="UI_Loading" type="Control" unique_id=1000000001 node_paths=PackedStringArray("progress_bar")]
++layout_mode = 3
++anchors_preset = 15
++anchor_right = 1.0
++anchor_bottom = 1.0
++grow_horizontal = 2
++grow_vertical = 2
++script = ExtResource("1_load")
++progress_bar = NodePath("Center/VBox/ProgressBar")
++
++[node name="Background" type="TextureRect" parent="." unique_id=1000000002]
++layout_mode = 0
++offset_right = 1920.0
++offset_bottom = 1080.0
++texture = ExtResource("2_bg")
++expand_mode = 1
++
++[node name="Shade" type="ColorRect" parent="." unique_id=1000000003]
++layout_mode = 1
++anchors_preset = 15
++anchor_right = 1.0
++anchor_bottom = 1.0
++grow_horizontal = 2
++grow_vertical = 2
++color = Color(0, 0, 0, 0.7)
++
++[node name="Borda" type="TextureRect" parent="." unique_id=1000000004]
++layout_mode = 0
++offset_right = 1920.0
++offset_bottom = 1080.0
++texture = ExtResource("4_borda")
++expand_mode = 1
++
++[node name="Center" type="CenterContainer" parent="." unique_id=1000000005]
++layout_mode = 1
++anchors_preset = 15
++anchor_right = 1.0
++anchor_bottom = 1.0
++grow_horizontal = 2
++grow_vertical = 2
++
++[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1000000006]
++custom_minimum_size = Vector2(800, 0)
++layout_mode = 2
++theme_override_constants/separation = 32
++
++[node name="Label" type="Label" parent="Center/VBox" unique_id=1000000007]
++layout_mode = 2
++theme = ExtResource("3_theme")
++text = "Loading..."
++horizontal_alignment = 1
++
++[node name="ProgressBar" type="ProgressBar" parent="Center/VBox" unique_id=1000000008]
++custom_minimum_size = Vector2(0, 32)
++layout_mode = 2
++show_percentage = false
+diff --git a/User Interface/ui_menu.tscn b/User Interface/ui_menu.tscn
+index 4f432a7..45594d4 100644
+--- a/User Interface/ui_menu.tscn	
++++ b/User Interface/ui_menu.tscn	
+@@ -1,8 +1,6 @@
+ [gd_scene format=3 uid="uid://bvkfm78t071x7"]
+ 
+ [ext_resource type="Script" uid="uid://dbrfy8x443n6a" path="res://User Interface/UI-Scripts/ui_menu.gd" id="1_b0qhq"]
+-[ext_resource type="PackedScene" uid="uid://cxs7iqpl7u83a" path="res://User Interface/ui_character.tscn" id="2_dwkrl"]
+-[ext_resource type="PackedScene" uid="uid://60pbhsnxv7kt" path="res://User Interface/ui_credits.tscn" id="3_gd13u"]
+ [ext_resource type="Texture2D" uid="uid://bacbd6llg3oii" path="res://ENTITIES/menu.jpg" id="4_y7xuv"]
+ [ext_resource type="Shader" uid="uid://4ylplu8m3rad" path="res://User Interface/UI-Entities/ui_blur.gdshader" id="5_b0qhq"]
+ [ext_resource type="Texture2D" uid="uid://cwra4wnnj1hvt" path="res://User Interface/UI-Entities/ornamento-mapa-menu.png" id="6_b0qhq"]
+@@ -17,7 +15,7 @@
+ shader = ExtResource("5_b0qhq")
+ shader_parameter/blur_amount = 2.0
+ 
+-[node name="menu" type="Control" unique_id=2030663330 node_paths=PackedStringArray("versus", "settings", "credits", "exit")]
++[node name="menu" type="Control" unique_id=2030663330 node_paths=PackedStringArray("play", "settings", "credits", "exit")]
+ layout_mode = 3
+ anchors_preset = 15
+ anchor_right = 1.0
+@@ -25,11 +23,9 @@ anchor_bottom = 1.0
+ grow_horizontal = 2
+ grow_vertical = 2
+ script = ExtResource("1_b0qhq")
+-versus = NodePath("MarginContainer/buttons/versus")
+-versus_scene = ExtResource("2_dwkrl")
++play = NodePath("MarginContainer/buttons/play")
+ settings = NodePath("MarginContainer/buttons/settings")
+ credits = NodePath("MarginContainer/buttons/credits")
+-credits_scene = ExtResource("3_gd13u")
+ exit = NodePath("MarginContainer/buttons/exit")
+ 
+ [node name="Background" type="TextureRect" parent="." unique_id=1047854859]
+@@ -131,11 +127,11 @@ text = "Dungeon
+  Fighter"
+ horizontal_alignment = 1
+ 
+-[node name="versus" type="Button" parent="MarginContainer/buttons" unique_id=1204828278]
++[node name="play" type="Button" parent="MarginContainer/buttons" unique_id=1204828278]
+ layout_mode = 2
+ theme = ExtResource("11_pf8ag")
+ theme_override_fonts/font = ExtResource("12_dwmwr")
+-text = "Versus"
++text = "Play"
+ 
+ [node name="settings" type="Button" parent="MarginContainer/buttons" unique_id=31043756]
+ layout_mode = 2
+diff --git a/match_scene.tscn b/match_scene.tscn
+index b4f7a62..02e46dd 100644
+--- a/match_scene.tscn
++++ b/match_scene.tscn
+@@ -1,5 +1,6 @@
+ [gd_scene format=3 uid="uid://dmlcuqoji6kfa"]
+ 
++[ext_resource type="Script" path="res://Scripts/match_controller.gd" id="0_ctrl"]
+ [ext_resource type="Texture2D" uid="uid://dnwlcexdqbdnq" path="res://Entities/arena-smith.jpg" id="1_3owkx"]
+ [ext_resource type="PackedScene" uid="uid://dvlrba2dfr4ls" path="res://ENTITIES/Characters/player.tscn" id="3_s6y5e"]
+ [ext_resource type="Texture2D" uid="uid://brh5j26vi7wh4" path="res://User Interface/UI-Entities/MathScene_ornament.png" id="4_myr3d"]
+@@ -19,6 +20,7 @@ b = Vector2(-100, 0)
+ distance = 7.4166603
+ 
+ [node name="match-scene" type="Node2D" unique_id=2070016054]
++script = ExtResource("0_ctrl")
+ 
+ [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1321452896]
+ visible = false
+diff --git a/project.godot b/project.godot
+index 169d9a7..d4935da 100644
+--- a/project.godot
++++ b/project.godot
+@@ -11,7 +11,7 @@ config_version=5
+ [application]
+ 
+ config/name="DungeonFighter"
+-run/main_scene="uid://dmlcuqoji6kfa"
++run/main_scene="res://User Interface/ui_playmenu.tscn"
+ config/features=PackedStringArray("4.6", "GL Compatibility")
+ 
+ [display]
+diff --git a/test/Scripts/flow_helper.gd b/test/Scripts/flow_helper.gd
+new file mode 100644
+index 0000000..9f70069
+--- /dev/null
++++ b/test/Scripts/flow_helper.gd
+@@ -0,0 +1,39 @@
++extends RefCounted
++## Ajuda dos testes de fluxo: grava as trocas de cena em vez de trocar de verdade.
++## (Não termina em _test.gd, então o GdUnit não trata como suíte.)
++
++var tree: SceneTree
++var changes: Array[String] = []
++
++
++func _init(p_tree: SceneTree) -> void:
++	tree = p_tree
++	GameFlow.reset()
++	GameFlow.set_scene_changer(func(path: String) -> void: changes.append(path))
++
++
++func clear() -> void:
++	changes.clear()
++
++
++func last() -> String:
++	return "" if changes.is_empty() else changes[-1]
++
++
++## espera (tempo real) até haver `n` trocas de cena. Retorna se chegou.
++func wait_changes(n := 1, timeout_ms := 6000) -> bool:
++	var t0 := Time.get_ticks_msec()
++	while changes.size() < n and Time.get_ticks_msec() - t0 < timeout_ms:
++		await tree.process_frame
++	return changes.size() >= n
++
++
++## espera um tempo real (para checar que NADA mais acontece)
++func wait_ms(ms: int) -> void:
++	var t0 := Time.get_ticks_msec()
++	while Time.get_ticks_msec() - t0 < ms:
++		await tree.process_frame
++
++
++func done() -> void:
++	GameFlow.reset()
+diff --git a/test/Scripts/flow_helper.gd.uid b/test/Scripts/flow_helper.gd.uid
+new file mode 100644
+index 0000000..118580e
+--- /dev/null
++++ b/test/Scripts/flow_helper.gd.uid
+@@ -0,0 +1 @@
++uid://2gbsyu3wng0h
+diff --git a/test/Scripts/game_flow_test.gd b/test/Scripts/game_flow_test.gd
+new file mode 100644
+index 0000000..535ab74
+--- /dev/null
++++ b/test/Scripts/game_flow_test.gd
+@@ -0,0 +1,66 @@
++class_name GameFlowTest
++extends GdUnitTestSuite
++## GameFlow: caminhos, resultado da partida, trocador de cena e main scene.
++## Fluxo: Start -> Menu -> Play -> Loading -> Partida -> Vitória/Derrota (sem seletor de fase).
++
++const FlowHelper := preload("res://test/Scripts/flow_helper.gd")
++
++var flow: FlowHelper
++
++
++func before_test() -> void:
++	flow = FlowHelper.new(get_tree())
++
++
++func after_test() -> void:
++	flow.done()
++
++
++func test_all_flow_scenes_exist() -> void:
++	for path in [GameFlow.START, GameFlow.MENU, GameFlow.SETTINGS, GameFlow.CREDITS,
++			GameFlow.LOADING, GameFlow.MATCH, GameFlow.VICTORY, GameFlow.DEFEAT]:
++		assert_bool(ResourceLoader.exists(path)).override_failure_message("falta cena: " + path).is_true()
++
++
++func test_main_scene_is_start_screen() -> void:
++	var main: String = ProjectSettings.get_setting("application/run/main_scene")
++	if main.begins_with("uid://"):   # o editor pode regravar como uid
++		main = ResourceUID.get_id_path(ResourceUID.text_to_id(main))
++	assert_str(main).is_equal(GameFlow.START)
++
++
++func test_outcome_scene_victory_and_defeat() -> void:
++	assert_str(GameFlow.outcome_scene(true)).is_equal(GameFlow.VICTORY)
++	assert_str(GameFlow.outcome_scene(false)).is_equal(GameFlow.DEFEAT)
++
++
++func test_change_to_uses_scene_changer() -> void:
++	GameFlow.change_to(get_tree(), GameFlow.MENU)
++	assert_array(flow.changes).is_equal([GameFlow.MENU])
++
++
++func test_load_then_go_passes_through_loading_screen() -> void:
++	GameFlow.load_then_go(get_tree(), GameFlow.MATCH)
++	assert_array(flow.changes).is_equal([GameFlow.LOADING])
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++func test_load_then_go_defaults_to_match() -> void:
++	GameFlow.load_then_go(get_tree())
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++func test_reset_restores_defaults() -> void:
++	GameFlow.next_scene_path = "res://outra.tscn"
++	GameFlow.reset()
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++## seletor de personagem/fase fora do caminho: nenhuma cena do fluxo depende deles
++func test_selectors_are_out_of_the_flow() -> void:
++	for path in [GameFlow.START, GameFlow.MENU, GameFlow.LOADING, GameFlow.MATCH,
++			GameFlow.VICTORY, GameFlow.DEFEAT]:
++		for dep in ResourceLoader.get_dependencies(path):
++			assert_bool(dep.contains("ui_character")).override_failure_message("%s -> %s" % [path, dep]).is_false()
++			assert_bool(dep.contains("ui_arena")).override_failure_message("%s -> %s" % [path, dep]).is_false()
++			assert_bool(dep.contains("ui_versus")).override_failure_message("%s -> %s" % [path, dep]).is_false()
+diff --git a/test/Scripts/game_flow_test.gd.uid b/test/Scripts/game_flow_test.gd.uid
+new file mode 100644
+index 0000000..a7fc291
+--- /dev/null
++++ b/test/Scripts/game_flow_test.gd.uid
+@@ -0,0 +1 @@
++uid://dfaib0dn80c8j
+diff --git a/test/Scripts/match_flow_test.gd b/test/Scripts/match_flow_test.gd
+new file mode 100644
+index 0000000..3c20cb5
+--- /dev/null
++++ b/test/Scripts/match_flow_test.gd
+@@ -0,0 +1,125 @@
++class_name MatchFlowTest
++extends GdUnitTestSuite
++## Fim da partida: player morre -> derrota; boss morre -> vitória; só o primeiro fim vale.
++## Fluxo completo Start -> ... -> tela final.
++
++const FlowHelper := preload("res://test/Scripts/flow_helper.gd")
++
++var flow: FlowHelper
++var match_root: Node
++var killed := false
++
++
++func before_test() -> void:
++	flow = FlowHelper.new(get_tree())
++	killed = false
++	match_root = null
++
++
++func after_test() -> void:
++	if killed:
++		await flow.wait_ms(1300)   # deixa os fades de morte (0.8s / 1.0s) acabarem
++	if is_instance_valid(match_root):
++		match_root.queue_free()
++		await get_tree().process_frame
++	flow.done()
++
++
++## Boss faz get_tree().current_scene.get_node("Player"): a partida precisa ser current_scene
++func _start_match() -> void:
++	match_root = load(GameFlow.MATCH).instantiate()
++	get_tree().root.add_child(match_root)
++	get_tree().current_scene = match_root
++	await get_tree().physics_frame
++
++
++func _kill_player() -> void:
++	killed = true
++	match_root.get_node("Player").vida.matar()
++
++
++func _kill_boss() -> void:
++	killed = true
++	match_root.get_node("Boss").vida.matar()
++
++
++func test_match_scene_has_controller() -> void:
++	await _start_match()
++	assert_bool(match_root is Node2D).is_true()
++	assert_str(match_root.get_script().resource_path).is_equal("res://Scripts/match_controller.gd")
++	assert_bool(match_root.finished).is_false()
++
++
++func test_nothing_happens_while_both_alive() -> void:
++	await _start_match()
++	await flow.wait_ms(500)
++	assert_array(flow.changes).is_empty()
++
++
++func test_player_dies_goes_to_defeat_screen() -> void:
++	await _start_match()
++	_kill_player()
++	assert_array(flow.changes).is_empty()            # só depois do fade de morte
++	var ok: bool = await flow.wait_changes(1)
++	assert_bool(ok).is_true()
++	assert_array(flow.changes).is_equal([GameFlow.DEFEAT])
++
++
++func test_boss_dies_goes_to_victory_screen() -> void:
++	await _start_match()
++	_kill_boss()
++	assert_array(flow.changes).is_empty()
++	var ok: bool = await flow.wait_changes(1)
++	assert_bool(ok).is_true()
++	assert_array(flow.changes).is_equal([GameFlow.VICTORY])
++
++
++func test_only_first_ending_counts() -> void:
++	await _start_match()
++	_kill_boss()
++	_kill_player()                                   # fade do player (0.8s) acaba antes do boss (1.0s)
++	await flow.wait_changes(1)
++	await flow.wait_ms(1500)                         # boss também termina de morrer
++	assert_array(flow.changes).is_equal([GameFlow.DEFEAT])
++	assert_bool(match_root.finished).is_true()
++
++
++# ---------------- fluxo completo ----------------
++func _enter(path: String) -> Node:
++	var node: Node = auto_free(load(path).instantiate())
++	add_child(node)
++	return node
++
++
++func test_full_flow_victory() -> void:
++	# Start
++	var start := _enter(GameFlow.START)
++	start.botao.pressed.emit()
++	assert_str(flow.last()).is_equal(GameFlow.MENU)
++	# Menu -> Play
++	var menu := _enter(flow.last())
++	menu.play.pressed.emit()
++	assert_str(flow.last()).is_equal(GameFlow.LOADING)
++	# Loading -> Partida
++	var loading := _enter(flow.last())
++	await flow.wait_changes(3)
++	assert_str(flow.last()).is_equal(GameFlow.MATCH)
++	loading.queue_free()
++	# Partida -> boss morre -> Vitória
++	await _start_match()
++	_kill_boss()
++	await flow.wait_changes(4)
++	assert_array(flow.changes).is_equal(
++		[GameFlow.MENU, GameFlow.LOADING, GameFlow.MATCH, GameFlow.VICTORY])
++
++
++func test_full_flow_defeat_then_replay() -> void:
++	GameFlow.load_then_go(get_tree())                # Menu -> Play
++	await _start_match()
++	_kill_player()                                   # Partida -> Derrota
++	await flow.wait_changes(2)
++	assert_str(flow.last()).is_equal(GameFlow.DEFEAT)
++	var screen := _enter(flow.last())
++	screen.replay.pressed.emit()                     # Fight again! -> Loading -> Partida
++	assert_str(flow.last()).is_equal(GameFlow.LOADING)
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
+diff --git a/test/Scripts/match_flow_test.gd.uid b/test/Scripts/match_flow_test.gd.uid
+new file mode 100644
+index 0000000..dff736b
+--- /dev/null
++++ b/test/Scripts/match_flow_test.gd.uid
+@@ -0,0 +1 @@
++uid://5ptbx4v5lvjw
+diff --git a/test/Scripts/ui_flow_test.gd b/test/Scripts/ui_flow_test.gd
+new file mode 100644
+index 0000000..e1d4e7d
+--- /dev/null
++++ b/test/Scripts/ui_flow_test.gd
+@@ -0,0 +1,138 @@
++class_name UiFlowTest
++extends GdUnitTestSuite
++## Telas do fluxo: Start, Menu (Play), Loading, Vitória, Derrota.
++
++const FlowHelper := preload("res://test/Scripts/flow_helper.gd")
++
++var flow: FlowHelper
++
++
++func before_test() -> void:
++	flow = FlowHelper.new(get_tree())
++
++
++func after_test() -> void:
++	flow.done()
++
++
++func _open(path: String) -> Node:
++	var node: Node = auto_free(load(path).instantiate())
++	add_child(node)
++	return node
++
++
++# ---------------- Start ----------------
++func test_start_goes_to_main_menu() -> void:
++	var start := _open(GameFlow.START)
++	start.botao.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.MENU])
++
++
++# ---------------- Menu principal ----------------
++func test_menu_play_goes_to_loading_then_match() -> void:
++	var menu := _open(GameFlow.MENU)
++	menu.play.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.LOADING])
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++func test_menu_play_button_says_play() -> void:
++	var menu := _open(GameFlow.MENU)
++	assert_str(menu.play.text).is_equal("Play")
++
++
++func test_menu_has_no_versus_button() -> void:
++	var menu := _open(GameFlow.MENU)
++	assert_object(menu.find_child("versus", true, false)).is_null()
++
++
++func test_menu_settings_and_credits_still_work() -> void:
++	var menu := _open(GameFlow.MENU)
++	menu.settings.pressed.emit()
++	menu.credits.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.SETTINGS, GameFlow.CREDITS])
++
++
++# ---------------- Loading ----------------
++func test_loading_enters_match_when_loaded() -> void:
++	GameFlow.next_scene_path = GameFlow.MATCH
++	var loading := _open(GameFlow.LOADING)
++	var ok: bool = await flow.wait_changes(1)
++	assert_bool(ok).is_true()
++	assert_array(flow.changes).is_equal([GameFlow.MATCH])
++	assert_float(loading.progress_bar.value).is_equal(100.0)
++
++
++func test_loading_stays_on_screen_for_min_time() -> void:
++	var loading := _open(GameFlow.LOADING)
++	await flow.wait_ms(int(loading.MIN_TIME * 1000.0 * 0.4))
++	assert_array(flow.changes).is_empty()
++	await flow.wait_changes(1)
++	assert_float(loading.elapsed).is_greater_equal(loading.MIN_TIME)
++
++
++func test_loading_enters_only_once() -> void:
++	_open(GameFlow.LOADING)
++	await flow.wait_changes(1)
++	await flow.wait_ms(300)
++	assert_array(flow.changes).is_equal([GameFlow.MATCH])
++
++
++func test_loading_empty_path_falls_back_to_match() -> void:
++	GameFlow.next_scene_path = ""
++	var loading := _open(GameFlow.LOADING)
++	assert_str(loading.target_path).is_equal(GameFlow.MATCH)
++	await flow.wait_changes(1)
++	assert_array(flow.changes).is_equal([GameFlow.MATCH])
++
++
++func test_loading_invalid_scene_returns_to_menu() -> void:
++	GameFlow.next_scene_path = "res://nao_existe.tscn"
++	_open(GameFlow.LOADING)
++	var ok: bool = await flow.wait_changes(1)
++	assert_bool(ok).is_true()
++	assert_array(flow.changes).is_equal([GameFlow.MENU])
++
++
++# ---------------- Tela de vitória ----------------
++func test_victory_screen_shows_glory() -> void:
++	var screen := _open(GameFlow.VICTORY)
++	assert_str(screen.get_node("victory").text).is_equal("Glory!")
++
++
++func test_victory_replay_goes_through_loading() -> void:
++	var screen := _open(GameFlow.VICTORY)
++	screen.replay.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.LOADING])
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++func test_victory_menu_button_goes_to_menu() -> void:
++	var screen := _open(GameFlow.VICTORY)
++	screen.menu_button.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.MENU])
++
++
++# ---------------- Tela de derrota ----------------
++func test_defeat_screen_shows_shame() -> void:
++	var screen := _open(GameFlow.DEFEAT)
++	assert_str(screen.get_node("defeat").text).is_equal("Shame!")
++
++
++func test_defeat_replay_goes_through_loading() -> void:
++	var screen := _open(GameFlow.DEFEAT)
++	screen.replay.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.LOADING])
++	assert_str(GameFlow.next_scene_path).is_equal(GameFlow.MATCH)
++
++
++func test_defeat_menu_button_goes_to_menu() -> void:
++	var screen := _open(GameFlow.DEFEAT)
++	screen.menu_button.pressed.emit()
++	assert_array(flow.changes).is_equal([GameFlow.MENU])
++
++
++func test_end_screens_have_no_pick_henchman_button() -> void:
++	for path in [GameFlow.VICTORY, GameFlow.DEFEAT]:
++		var screen := _open(path)
++		assert_str(screen.menu_button.text).is_equal("Main menu")
+diff --git a/test/Scripts/ui_flow_test.gd.uid b/test/Scripts/ui_flow_test.gd.uid
+new file mode 100644
+index 0000000..655e6d4
+--- /dev/null
++++ b/test/Scripts/ui_flow_test.gd.uid
+@@ -0,0 +1 @@
++uid://dwa1f754ibamt

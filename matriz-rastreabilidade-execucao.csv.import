@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bghcxqujswe5i"
+
+[deps]
+
+files=["res://matriz-rastreabilidade-execucao.User Story.translation", "res://matriz-rastreabilidade-execucao.AC.translation", "res://matriz-rastreabilidade-execucao.Critério.translation", "res://matriz-rastreabilidade-execucao.Resultado (Passou/Falhou/Bloqueado).translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.Risco previsto na análise de código.translation"]
+
+source_file="res://matriz-rastreabilidade-execucao.csv"
+dest_files=["res://matriz-rastreabilidade-execucao.User Story.translation", "res://matriz-rastreabilidade-execucao.AC.translation", "res://matriz-rastreabilidade-execucao.Critério.translation", "res://matriz-rastreabilidade-execucao.Resultado (Passou/Falhou/Bloqueado).translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.en.translation", "res://matriz-rastreabilidade-execucao.Risco previsto na análise de código.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

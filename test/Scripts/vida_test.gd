@@ -258,7 +258,7 @@ func test_player_own_hitbox_does_not_hurt_himself() -> void:
 #                               BOSS
 # =====================================================================
 func test_boss_starts_with_full_health() -> void:
-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max)
+	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max*3)
 	assert_bool(boss_vida.morto).is_false()
 	assert_int(boss.state).is_not_equal(Boss.State.DEAD)
 
@@ -267,7 +267,7 @@ func test_boss_takes_damage_and_enters_hurt() -> void:
 	var hurt := _count(boss_vida.apanhei, 1)
 	var died := _count(boss_vida.morri)
 	_hit_boss()
-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max - 1)
+	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max*3 - 1)
 	assert_int(boss.state).is_equal(Boss.State.HURT)
 	assert_int(hurt[0]).is_equal(1)
 	assert_int(died[0]).is_equal(0)
@@ -312,7 +312,7 @@ func test_boss_does_not_heal_when_fleeing() -> void:
 func test_boss_dies_when_health_reaches_zero() -> void:
 	var died := _count(boss_vida.morri)
 	var finished := _count(boss.died)
-	for i in boss_vida.VIDA_Max:
+	for i in boss_vida.VIDA_Max*3:
 		_hit_boss()
 	assert_int(boss_vida.vida_atual).is_equal(0)
 	assert_bool(boss_vida.morto).is_true()
@@ -326,7 +326,7 @@ func test_boss_dies_when_health_reaches_zero() -> void:
 
 
 func test_boss_dead_cannot_be_hurt_again() -> void:
-	for i in boss_vida.VIDA_Max:
+	for i in boss_vida.VIDA_Max*3:
 		_hit_boss()
 	var hurt := _count(boss_vida.apanhei, 1)
 	var died := _count(boss_vida.morri)
@@ -343,9 +343,9 @@ func test_boss_dead_cannot_be_hurt_again() -> void:
 func test_boss_pain_box_overlap_causes_damage() -> void:
 	var area := _spawn_hitbox(boss.global_position + Vector2(0, -14))
 	var hit := await arena.wait_until(
-		func() -> bool: return boss_vida.vida_atual < boss_vida.VIDA_Max, 30)
+		func() -> bool: return boss_vida.vida_atual < boss_vida.VIDA_Max*3, 30)
 	assert_bool(hit).is_true()
-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max - 1)
+	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max*3 - 1)
 	assert_int(boss.state).is_equal(Boss.State.HURT)
 	area.queue_free()
 
