@@ -2,12 +2,17 @@ extends CharacterBody2D
 class_name Player
 
 signal died   # emitido depois da animação de morte (ligar na tela de derrota)
+signal apanhei
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hit_box: CollisionShape2D = $Node2D/Axe/Hitbox/HitBox
 @onready var sprite_2d: Sprite2D = $Player
 @onready var axe: Node2D = $Node2D
-@onready var vida: Node = $Vida
+@onready var vida:Vida_Componente= $Vida
+
+var vida_maxima :int= vida.VIDA_Max
+var vida_atual :int = vida_maxima
+
 @onready var pain_shape: CollisionShape2D = $PainBox/PainBox
 
 const JUMP_VELOCITY = -256 - 64
@@ -38,6 +43,7 @@ var sentido := 1
 
 
 func _ready() -> void:
+	print(vida_atual)
 	hit_box.set_deferred("disabled", true)
 	vida.apanhei.connect(_on_vida_apanhei)
 	# vida.morri -> _on_vida_morri e PainBox -> Vida já estão ligados no player.tscn
@@ -183,6 +189,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 # ---------- APANHAR (só o player sofre knockback) ----------
 func _on_vida_apanhei(origem: Vector2) -> void:
+	apanhei.emit()
 	if is_dead:
 		return
 	_cancel_actions()
@@ -196,7 +203,6 @@ func _on_vida_apanhei(origem: Vector2) -> void:
 	velocity = Vector2(dir * KNOCKBACK_SPEED, KNOCKBACK_HOP)
 
 	animation_player.play("Apanhar")
-
 
 # ---------- MORRER ----------
 func _on_vida_morri() -> void:

@@ -3,14 +3,8 @@
 [ext_resource type="Script" path="res://Scripts/match_controller.gd" id="0_ctrl"]
 [ext_resource type="Texture2D" uid="uid://dnwlcexdqbdnq" path="res://Entities/arena-smith.jpg" id="1_3owkx"]
 [ext_resource type="PackedScene" uid="uid://dvlrba2dfr4ls" path="res://ENTITIES/Characters/player.tscn" id="3_s6y5e"]
-[ext_resource type="Texture2D" uid="uid://brh5j26vi7wh4" path="res://User Interface/UI-Entities/MathScene_ornament.png" id="4_myr3d"]
-[ext_resource type="FontFile" uid="uid://rgcxnyhxwesj" path="res://User Interface/UI-Entities/Font/lady-radical-2-font/LadyRadical2Regular-0yAz.ttf" id="4_snp58"]
-[ext_resource type="Texture2D" uid="uid://bygaa1obmf01r" path="res://User Interface/UI-Entities/MatchScene_ornament-damage.png" id="5_6hlag"]
-[ext_resource type="Texture2D" uid="uid://cm84bv5xgxlx0" path="res://User Interface/UI-Entities/ornamento-arena-relogio.png" id="7_myr3d"]
-[ext_resource type="Texture2D" uid="uid://ct3vsth7bpvof" path="res://User Interface/UI-Entities/PH-characterportrait.jpg" id="7_osqcl"]
-[ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="8_s6y5e"]
+[ext_resource type="Script" uid="uid://dla5c6repbxtt" path="res://User Interface/UI-Scripts/hud_hp_player.gd" id="5_7yec8"]
 [ext_resource type="PackedScene" uid="uid://c0gvoklnpalnj" path="res://ENTITIES/Characters/Boss.tscn" id="9_s6y5e"]
-[ext_resource type="Texture2D" uid="uid://1p7ndti26cms" path="res://User Interface/UI-Entities/match_ornamento-aventureiros.png" id="10_s6y5e"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_uyvmm"]
 a = Vector2(100, 0)
@@ -21,82 +15,6 @@ distance = 7.4166603
 
 [node name="match-scene" type="Node2D" unique_id=2070016054]
 script = ExtResource("0_ctrl")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1321452896]
-visible = false
-
-[node name="OrnamentosLaterais" type="TextureRect" parent="CanvasLayer" unique_id=1161251755]
-offset_right = 714.0
-offset_bottom = 1080.0
-texture = ExtResource("4_myr3d")
-
-[node name="OrnamentosLaterais2" type="TextureRect" parent="CanvasLayer" unique_id=1157171964]
-offset_left = 1203.0
-offset_top = 1.0
-offset_right = 1917.0
-offset_bottom = 1081.0
-texture = ExtResource("5_6hlag")
-flip_h = true
-
-[node name="Label2" type="Label" parent="CanvasLayer" unique_id=69650905]
-offset_right = 153.0
-offset_bottom = 29.0
-theme_override_fonts/font = ExtResource("4_snp58")
-text = "Testando texto"
-
-[node name="Tempo" type="TextureRect" parent="CanvasLayer" unique_id=821658897]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -167.0
-offset_top = -17.0
-offset_right = 170.05908
-offset_bottom = 167.0
-grow_horizontal = 2
-texture = ExtResource("7_myr3d")
-expand_mode = 1
-
-[node name="Label" type="Label" parent="CanvasLayer/Tempo" unique_id=964285466]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -17.529541
-offset_top = 62.0
-offset_right = 22.470459
-offset_bottom = 133.0
-grow_horizontal = 2
-theme = ExtResource("8_s6y5e")
-text = "21"
-
-[node name="RetratoP1" type="TextureRect" parent="CanvasLayer" unique_id=1154103566]
-offset_left = 34.0
-offset_top = 28.0
-offset_right = 208.0
-offset_bottom = 196.0
-texture = ExtResource("7_osqcl")
-expand_mode = 1
-
-[node name="RetratoP2" type="TextureRect" parent="CanvasLayer" unique_id=326182896]
-offset_left = 1708.0
-offset_top = 28.0
-offset_right = 1882.0
-offset_bottom = 196.0
-texture = ExtResource("7_osqcl")
-expand_mode = 1
-flip_h = true
-
-[node name="MatchOrnamentoAventureiros" type="TextureRect" parent="CanvasLayer" unique_id=1506273568]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -175.0
-offset_top = 886.0
-offset_right = 140.90796
-offset_bottom = 1079.0
-grow_horizontal = 2
-texture = ExtResource("10_s6y5e")
-expand_mode = 1
 
 [node name="Stage" type="Node2D" parent="." unique_id=1411811862]
 position = Vector2(94.18611, 80.770836)
@@ -110,6 +28,10 @@ texture = ExtResource("1_3owkx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stage/Smith" unique_id=830310694]
 position = Vector2(-5, 10)
+shape = SubResource("SegmentShape2D_uyvmm")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Stage/Smith" unique_id=1050052750]
+position = Vector2(-21.186111, -95.770836)
 shape = SubResource("SegmentShape2D_uyvmm")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Stage/Smith" unique_id=470391487]
@@ -127,3 +49,30 @@ position = Vector2(135, 89)
 
 [node name="Player" parent="." unique_id=1329724611 instance=ExtResource("3_s6y5e")]
 position = Vector2(20, 77)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=787921539]
+scale = Vector2(0.4, 0.4)
+transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
+
+[node name="HP_Player" type="ProgressBar" parent="HUD" unique_id=342827847 node_paths=PackedStringArray("player_ref")]
+offset_right = 177.49998
+offset_bottom = 27.0
+size_flags_vertical = 1
+step = 1.0
+value = 100.0
+rounded = true
+fill_mode = 1
+script = ExtResource("5_7yec8")
+player_ref = NodePath("../../Player")
+
+[node name="HP_Boss" type="ProgressBar" parent="HUD" unique_id=2068112791]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1700.0
+offset_right = -1531.0
+offset_bottom = 27.0
+grow_horizontal = 0
+step = 1.0
+value = 100.0
+fill_mode = 1
