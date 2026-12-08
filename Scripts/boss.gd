@@ -32,14 +32,28 @@ const FLEE_SAFE_DISTANCE := 160.0             # FLEE para de correr acima disso
 const LOW_HP_RATIO := 0.34                    # vida <= 34% -> FLEE (com VIDA_Max 3 = 1 de vida)
 
 # ---------- Tempos ----------
-const CLOSE_LIMIT := 3.0          # segundos perto até INTELLECT_EAT
-const EAT_WINDUP := 1.0           # telegrafia do hitkill (player pode escapar)
+const CLOSE_LIMIT := 2.0          # segundos colado no boss até INTELLECT_EAT
+const EAT_WINDUP := 3.0           # tempo escurecendo antes do hitkill (player pode escapar)
 const ATTACK_TIME := 0.4          # hitbox do ATTACK ligada
 const ATTACK_COOLDOWN := 0.6      # pausa entre ATTACKs
 const MID_REST_TIME := Vector2(0.6, 1.2)
 const BEAM_TIME := Vector2(1.5, 2.0)
 const HURT_TIME := 0.3            # boss fica atordoado (sem knockback)
 const DEATH_FADE_TIME := 1.0
+
+# ---------- Devorar intelecto: escuridão (tudo escuro, menos os olhos do boss) ----------
+const DARK_MAX_ALPHA := 0.94      # escuridão no fim do windup
+const DARK_FADE_OUT := 0.3        # clareia depois do golpe / se for cancelado
+const DARK_HALF_SIZE := 1500.0    # metade do lado do retângulo escuro (cobre a arena)
+const EYES_SHADER := """
+shader_type canvas_item;
+// mostra só os pixels brancos do sprite (os olhos), o resto fica transparente
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float white = step(0.85, min(c.r, min(c.g, c.b)));
+	COLOR = vec4(1.0, 1.0, 1.0, c.a * white);
+}
+"""
 
 enum State { CHASE, ACT, MANUP, FLEE, HURT, DEAD }
 enum Action { REST, ATTACK, INTELLECT_EAT, SMART_BEAM }
@@ -54,6 +68,11 @@ var close_timer := 0.0
 var hurt_timer := 0.0
 var direction: int = 1  # 1 = player à esquerda (sprite original), -1 = à direita
 
+var darkness: Polygon2D   # cobre a arena de preto (criado em _build_darkness)
+var eyes: Sprite2D        # cópia do sprite do boss que só mostra os olhos, acima da escuridão
+var dark_tween: Tween
+var dark_on := false
+
 
 func _ready() -> void:
 	vida.vida_atual = vida.vida_atual * 3
@@ -65,6 +84,19 @@ func _ready() -> void:
 		pain_box.area_entered.connect(vida._on_pain_box_area_entered)
 	vida.apanhei.connect(_on_vida_apanhei)
 	vida.morri.connect(_on_vida_morri)
+	_build_darkness()
+
+
+func _process(_delta: float) -> void:
+	# os olhos copiam textura/frame do sprite -> as animações (Devour etc.) continuam valendo
+	if dark_on or darkness.visible:
+		darkness.global_position = global_position
+		eyes.texture = sprite_2d.texture
+		eyes.hframes = sprite_2d.hframes
+		eyes.vframes = sprite_2d.vframes
+		eyes.frame = sprite_2d.frame
+		eyes.position = sprite_2d.position
+		eyes.offset = sprite_2d.offset
 
 
 func _physics_process(delta: float) -> void:
@@ -159,6 +191,12 @@ func _state_manup(delta: float, dist: float) -> void:
 		return
 
 	close_timer += delta
+
+	# 2s colado no boss -> começa a escurecer (cooldown/andar não atrasa; ATTACK em curso termina antes)
+	if action == Action.REST and close_timer >= CLOSE_LIMIT:
+		velocity.x = 0.0
+		_start_action(Action.INTELLECT_EAT, EAT_WINDUP)
+		return
 
 	var committed := action in [Action.ATTACK, Action.INTELLECT_EAT]
 	if not committed and not _in_melee_reach():
@@ -271,6 +309,7 @@ func _start_action(new_action: Action, duration: float) -> void:
 			animation_player.play("BossAnim/Atk")
 		Action.INTELLECT_EAT:
 			animation_player.play("BossAnim/Devour")
+			_start_darkness(duration)
 		Action.REST:
 			pass
 
@@ -279,6 +318,56 @@ func _end_action() -> void:
 	hit_box.set_deferred("disabled", true)
 	attack_box.set_deferred("disabled", true)
 	animation_player.play("BossAnim/Idle")
+	_stop_darkness()
+
+
+# ================= Escuridão do INTELLECT_EAT =================
+func _build_darkness() -> void:
+	darkness = Polygon2D.new()
+	darkness.top_level = true            # não herda o espelhamento do boss
+	darkness.z_index = 100
+	darkness.z_as_relative = false
+	var h := DARK_HALF_SIZE
+	darkness.polygon = PackedVector2Array([Vector2(-h, -h), Vector2(h, -h), Vector2(h, h), Vector2(-h, h)])
+	darkness.color = Color(0.0, 0.0, 0.0, 0.0)
+	darkness.visible = false
+	add_child(darkness)
+
+	eyes = Sprite2D.new()                # filho do boss: herda posição e espelhamento
+	eyes.z_index = 101                   # acima da escuridão
+	eyes.z_as_relative = false
+	eyes.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var shader := Shader.new()
+	shader.code = EYES_SHADER
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	eyes.material = mat
+	eyes.visible = false
+	add_child(eyes)
+
+
+func _start_darkness(duration: float) -> void:
+	if dark_tween:
+		dark_tween.kill()
+	dark_on = true
+	darkness.visible = true
+	eyes.visible = true
+	darkness.color.a = 0.0
+	dark_tween = create_tween()
+	dark_tween.tween_property(darkness, "color:a", DARK_MAX_ALPHA, duration)   # escurece aos poucos
+
+
+func _stop_darkness() -> void:
+	if not dark_on:
+		return
+	dark_on = false
+	if dark_tween:
+		dark_tween.kill()
+	dark_tween = create_tween()
+	dark_tween.tween_property(darkness, "color:a", 0.0, DARK_FADE_OUT)
+	dark_tween.tween_callback(func() -> void:
+		darkness.visible = false
+		eyes.visible = false)
 
 
 # ================= Helpers =================

@@ -258,7 +258,7 @@ func test_manup_alternates_attack_and_rest_before_eat() -> void:
 	_place(20)
 	await arena.frames(3)
 	var seen := {}
-	for i in 150:   # 2.5s (< CLOSE_LIMIT 3s)
+	for i in 100:   # 1.67s (< CLOSE_LIMIT 2s)
 		await arena.frames(1)
 		seen[boss.action] = true
 	assert_bool(seen.has(Boss.Action.ATTACK)).is_true()
@@ -300,10 +300,10 @@ func test_intellect_eat_comes_only_after_long_time_close_and_kills() -> void:
 		func() -> bool: return boss.action == Boss.Action.INTELLECT_EAT, 330)
 	assert_bool(started).is_true()
 	var elapsed := Engine.get_physics_frames() - t0
-	assert_int(elapsed).is_greater_equal(170)          # ~3s perto antes de comer
+	assert_int(elapsed).is_greater_equal(110)          # ~2s colado antes de comer
 
 	assert_bool(player.is_dead).is_false()             # ainda em telegrafia
-	var killed := await arena.wait_until(func() -> bool: return player.is_dead, 120)
+	var killed := await arena.wait_until(func() -> bool: return player.is_dead, 220)   # windup 3s
 	assert_bool(killed).is_true()
 	assert_int(player.state).is_equal(Player.States.DEAD)
 
