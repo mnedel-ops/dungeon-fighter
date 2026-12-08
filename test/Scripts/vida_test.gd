@@ -354,5 +354,5 @@ func test_boss_own_beam_does_not_hurt_boss() -> void:
 	var own := Area2D.new()
 	boss.add_child(own)
 	boss_vida._on_pain_box_area_entered(own)
-	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max)
+	assert_int(boss_vida.vida_atual).is_equal(boss_vida.VIDA_Max*3)
 	assert_int(boss.state).is_not_equal(Boss.State.HURT)
