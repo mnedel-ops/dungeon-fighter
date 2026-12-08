@@ -3,7 +3,7 @@ class_name Boss
 
 signal died   # emitido depois do fade de morte (ligar na tela de vitória)
 
-@onready var player: Player = get_tree().current_scene.get_node("Player")
+@onready var player: Player = _find_player()
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var hit_box: CollisionShape2D = $Node2D/HitBox/HitBox           # SMART_BEAM
 @onready var attack_box: CollisionShape2D = $Node2D/AttackBox/AttackBox   # ATTACK (corpo a corpo)
@@ -72,6 +72,14 @@ var darkness: Polygon2D   # cobre a arena de preto (criado em _build_darkness)
 var eyes: Sprite2D        # cópia do sprite do boss que só mostra os olhos, acima da escuridão
 var dark_tween: Tween
 var dark_on := false
+
+
+# Player da partida: irmão do boss. Usa current_scene; se ainda não setado, o parent.
+func _find_player() -> Player:
+	var scene := get_tree().current_scene
+	if scene and scene.has_node("Player"):
+		return scene.get_node("Player")
+	return get_parent().get_node_or_null("Player")
 
 
 func _ready() -> void:

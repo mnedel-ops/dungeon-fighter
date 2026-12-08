@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://bs85i5skx8joo"]
 
+[ext_resource type="Script" path="res://User Interface/UI-Scripts/screen_end.gd" id="0_end"]
 [ext_resource type="Texture2D" uid="uid://bugn2swp6y4i7" path="res://User Interface/UI-Entities/ScreenVictory.png" id="1_twryn"]
 [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="2_gvr0y"]
 [ext_resource type="Theme" uid="uid://bu3hr3wo6f382" path="res://User Interface/UI-Entities/Theme-Title.tres" id="3_gx5lp"]
 
-[node name="ScreenVictory" type="Control" unique_id=1757651442]
+[node name="ScreenVictory" type="Control" unique_id=1757651442 node_paths=PackedStringArray("replay", "menu_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("0_end")
+replay = NodePath("replay")
+menu_button = NodePath("trocar")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1838369224]
 layout_mode = 0
@@ -52,7 +56,7 @@ offset_right = 205.5
 offset_bottom = 470.0
 grow_horizontal = 2
 theme = ExtResource("2_gvr0y")
-text = "Pick new henchman!"
+text = "Main menu"
 
 [node name="victory" type="Label" parent="." unique_id=1920424704]
 layout_mode = 1

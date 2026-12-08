@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ck2rb2usochx2"]
 
+[ext_resource type="Script" path="res://User Interface/UI-Scripts/screen_end.gd" id="0_end"]
 [ext_resource type="Texture2D" uid="uid://b03w43jcsxua2" path="res://User Interface/UI-Entities/ScreenDefeat.png" id="1_qqlht"]
 [ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="2_qqlht"]
 [ext_resource type="Theme" uid="uid://bu3hr3wo6f382" path="res://User Interface/UI-Entities/Theme-Title.tres" id="3_yim6x"]
@@ -9,13 +10,16 @@
 base_font = ExtResource("4_qqlht")
 spacing_glyph = 15
 
-[node name="ScreenDefeat" type="Control" unique_id=1970529978]
+[node name="ScreenDefeat" type="Control" unique_id=1970529978 node_paths=PackedStringArray("replay", "menu_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("0_end")
+replay = NodePath("replay")
+menu_button = NodePath("trocar")
 
 [node name="Background" type="ColorRect" parent="." unique_id=853167159]
 layout_mode = 0
@@ -57,7 +61,7 @@ offset_right = 205.5
 offset_bottom = 450.0
 grow_horizontal = 2
 theme = ExtResource("2_qqlht")
-text = "Pick new henchman!"
+text = "Main menu"
 
 [node name="defeat" type="Label" parent="." unique_id=936528972]
 layout_mode = 1

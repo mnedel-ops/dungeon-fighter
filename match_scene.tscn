@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dmlcuqoji6kfa"]
 
+[ext_resource type="Script" path="res://Scripts/match_controller.gd" id="0_ctrl"]
 [ext_resource type="Texture2D" uid="uid://dnwlcexdqbdnq" path="res://Entities/arena-smith.jpg" id="1_3owkx"]
 [ext_resource type="PackedScene" uid="uid://dvlrba2dfr4ls" path="res://ENTITIES/Characters/player.tscn" id="3_s6y5e"]
 [ext_resource type="Texture2D" uid="uid://brh5j26vi7wh4" path="res://User Interface/UI-Entities/MathScene_ornament.png" id="4_myr3d"]
@@ -19,6 +20,7 @@ b = Vector2(-100, 0)
 distance = 7.4166603
 
 [node name="match-scene" type="Node2D" unique_id=2070016054]
+script = ExtResource("0_ctrl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1321452896]
 visible = false

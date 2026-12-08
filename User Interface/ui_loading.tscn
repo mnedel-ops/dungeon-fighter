@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://User Interface/UI-Scripts/ui_loading.gd" id="1_load"]
+[ext_resource type="Texture2D" uid="uid://cllu203gyolhn" path="res://ENTITIES/mainmenu.jpg" id="2_bg"]
+[ext_resource type="Theme" uid="uid://dh8hh2086wj7d" path="res://User Interface/UI-Entities/Theme-text.tres" id="3_theme"]
+[ext_resource type="Texture2D" uid="uid://qgxsmalaka5l" path="res://User Interface/UI-Entities/ornament-borda.png" id="4_borda"]
+
+[node name="UI_Loading" type="Control" unique_id=1000000001 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_load")
+progress_bar = NodePath("Center/VBox/ProgressBar")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1000000002]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1000000003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Borda" type="TextureRect" parent="." unique_id=1000000004]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_borda")
+expand_mode = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1000000005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1000000006]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="Center/VBox" unique_id=1000000007]
+layout_mode = 2
+theme = ExtResource("3_theme")
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/VBox" unique_id=1000000008]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+show_percentage = false

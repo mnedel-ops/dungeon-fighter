@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://bvkfm78t071x7"]
 
 [ext_resource type="Script" uid="uid://dbrfy8x443n6a" path="res://User Interface/UI-Scripts/ui_menu.gd" id="1_b0qhq"]
-[ext_resource type="PackedScene" uid="uid://cxs7iqpl7u83a" path="res://User Interface/ui_character.tscn" id="2_dwkrl"]
-[ext_resource type="PackedScene" uid="uid://60pbhsnxv7kt" path="res://User Interface/ui_credits.tscn" id="3_gd13u"]
 [ext_resource type="Texture2D" uid="uid://bacbd6llg3oii" path="res://ENTITIES/menu.jpg" id="4_y7xuv"]
 [ext_resource type="Shader" uid="uid://4ylplu8m3rad" path="res://User Interface/UI-Entities/ui_blur.gdshader" id="5_b0qhq"]
 [ext_resource type="Texture2D" uid="uid://cwra4wnnj1hvt" path="res://User Interface/UI-Entities/ornamento-mapa-menu.png" id="6_b0qhq"]
@@ -17,7 +15,7 @@
 shader = ExtResource("5_b0qhq")
 shader_parameter/blur_amount = 2.0
 
-[node name="menu" type="Control" unique_id=2030663330 node_paths=PackedStringArray("versus", "settings", "credits", "exit")]
+[node name="menu" type="Control" unique_id=2030663330 node_paths=PackedStringArray("play", "settings", "credits", "exit")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,11 +23,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b0qhq")
-versus = NodePath("MarginContainer/buttons/versus")
-versus_scene = ExtResource("2_dwkrl")
+play = NodePath("MarginContainer/buttons/play")
 settings = NodePath("MarginContainer/buttons/settings")
 credits = NodePath("MarginContainer/buttons/credits")
-credits_scene = ExtResource("3_gd13u")
 exit = NodePath("MarginContainer/buttons/exit")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1047854859]
@@ -131,11 +127,11 @@ text = "Dungeon
  Fighter"
 horizontal_alignment = 1
 
-[node name="versus" type="Button" parent="MarginContainer/buttons" unique_id=1204828278]
+[node name="play" type="Button" parent="MarginContainer/buttons" unique_id=1204828278]
 layout_mode = 2
 theme = ExtResource("11_pf8ag")
 theme_override_fonts/font = ExtResource("12_dwmwr")
-text = "Versus"
+text = "Play"
 
 [node name="settings" type="Button" parent="MarginContainer/buttons" unique_id=31043756]
 layout_mode = 2
