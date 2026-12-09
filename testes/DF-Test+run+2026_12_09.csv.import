@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dnfyracp8i1uv"
+
+[deps]
+
+files=["res://testes/DF-Test+run+2026_12_09.title.translation", "res://testes/DF-Test+run+2026_12_09.suite.translation", "res://testes/DF-Test+run+2026_12_09.suite.translation", "res://testes/DF-Test+run+2026_12_09.assignee.translation", "res://testes/DF-Test+run+2026_12_09.time.translation", "res://testes/DF-Test+run+2026_12_09.status.translation", "res://testes/DF-Test+run+2026_12_09.finish.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.comment.translation", "res://testes/DF-Test+run+2026_12_09.en.translation", "res://testes/DF-Test+run+2026_12_09.priority.translation", "res://testes/DF-Test+run+2026_12_09.severity.translation", "res://testes/DF-Test+run+2026_12_09.automation.translation", "res://testes/DF-Test+run+2026_12_09.type.translation", "res://testes/DF-Test+run+2026_12_09.tags.translation", "res://testes/DF-Test+run+2026_12_09.is.translation", "res://testes/DF-Test+run+2026_12_09.en.translation"]
+
+source_file="res://testes/DF-Test+run+2026_12_09.csv"
+dest_files=["res://testes/DF-Test+run+2026_12_09.title.translation", "res://testes/DF-Test+run+2026_12_09.suite.translation", "res://testes/DF-Test+run+2026_12_09.suite.translation", "res://testes/DF-Test+run+2026_12_09.assignee.translation", "res://testes/DF-Test+run+2026_12_09.time.translation", "res://testes/DF-Test+run+2026_12_09.status.translation", "res://testes/DF-Test+run+2026_12_09.finish.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.steps.translation", "res://testes/DF-Test+run+2026_12_09.comment.translation", "res://testes/DF-Test+run+2026_12_09.en.translation", "res://testes/DF-Test+run+2026_12_09.priority.translation", "res://testes/DF-Test+run+2026_12_09.severity.translation", "res://testes/DF-Test+run+2026_12_09.automation.translation", "res://testes/DF-Test+run+2026_12_09.type.translation", "res://testes/DF-Test+run+2026_12_09.tags.translation", "res://testes/DF-Test+run+2026_12_09.is.translation", "res://testes/DF-Test+run+2026_12_09.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

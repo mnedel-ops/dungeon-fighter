@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://by02xwkj1cw4i"
+
+[deps]
+
+files=["res://testes/DF-Test+run+2026_12_09 (1).title.translation", "res://testes/DF-Test+run+2026_12_09 (1).suite.translation", "res://testes/DF-Test+run+2026_12_09 (1).suite.translation", "res://testes/DF-Test+run+2026_12_09 (1).assignee.translation", "res://testes/DF-Test+run+2026_12_09 (1).time.translation", "res://testes/DF-Test+run+2026_12_09 (1).status.translation", "res://testes/DF-Test+run+2026_12_09 (1).finish.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation", "res://testes/DF-Test+run+2026_12_09 (1).priority.translation", "res://testes/DF-Test+run+2026_12_09 (1).severity.translation", "res://testes/DF-Test+run+2026_12_09 (1).automation.translation", "res://testes/DF-Test+run+2026_12_09 (1).type.translation", "res://testes/DF-Test+run+2026_12_09 (1).tags.translation", "res://testes/DF-Test+run+2026_12_09 (1).is.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation"]
+
+source_file="res://testes/DF-Test+run+2026_12_09 (1).csv"
+dest_files=["res://testes/DF-Test+run+2026_12_09 (1).title.translation", "res://testes/DF-Test+run+2026_12_09 (1).suite.translation", "res://testes/DF-Test+run+2026_12_09 (1).suite.translation", "res://testes/DF-Test+run+2026_12_09 (1).assignee.translation", "res://testes/DF-Test+run+2026_12_09 (1).time.translation", "res://testes/DF-Test+run+2026_12_09 (1).status.translation", "res://testes/DF-Test+run+2026_12_09 (1).finish.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).steps.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation", "res://testes/DF-Test+run+2026_12_09 (1).priority.translation", "res://testes/DF-Test+run+2026_12_09 (1).severity.translation", "res://testes/DF-Test+run+2026_12_09 (1).automation.translation", "res://testes/DF-Test+run+2026_12_09 (1).type.translation", "res://testes/DF-Test+run+2026_12_09 (1).tags.translation", "res://testes/DF-Test+run+2026_12_09 (1).is.translation", "res://testes/DF-Test+run+2026_12_09 (1).en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

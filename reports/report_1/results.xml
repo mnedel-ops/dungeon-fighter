@@ -1,199 +1,199 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites id="2026-12-08" name="report_1" tests="94" failures="0" skipped="0" flaky="0" time="0.000">
-	<testsuite id="0" name="boss_state_test" package="test/Scripts" timestamp="2026-12-08T12:45:57" hostname="localhost" tests="39" failures="0" errors="0" skipped="0" flaky="0" time="44.756">
-		<testcase name="test_starts_in_chase" classname="boss_state_test" time="0.087">
+<testsuites id="2026-12-09" name="report_1" tests="94" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="boss_state_test" package="test/Scripts" timestamp="2026-12-09T14:26:30" hostname="localhost" tests="39" failures="0" errors="0" skipped="0" flaky="0" time="45.021">
+		<testcase name="test_starts_in_chase" classname="boss_state_test" time="0.093">
 		</testcase>
 		<testcase name="test_chase_moves_toward_player_on_left" classname="boss_state_test" time="1.089">
 		</testcase>
-		<testcase name="test_chase_moves_toward_player_on_right" classname="boss_state_test" time="1.081">
+		<testcase name="test_chase_moves_toward_player_on_right" classname="boss_state_test" time="1.075">
 		</testcase>
-		<testcase name="test_chase_follows_player_when_he_changes_side" classname="boss_state_test" time="1.578">
+		<testcase name="test_chase_follows_player_when_he_changes_side" classname="boss_state_test" time="1.584">
 		</testcase>
-		<testcase name="test_chase_does_not_move_vertically" classname="boss_state_test" time="1.083">
+		<testcase name="test_chase_does_not_move_vertically" classname="boss_state_test" time="1.081">
 		</testcase>
-		<testcase name="test_faces_player_on_left" classname="boss_state_test" time="0.119">
+		<testcase name="test_faces_player_on_left" classname="boss_state_test" time="0.130">
 		</testcase>
-		<testcase name="test_faces_player_on_right" classname="boss_state_test" time="0.126">
+		<testcase name="test_faces_player_on_right" classname="boss_state_test" time="0.118">
 		</testcase>
-		<testcase name="test_faces_player_when_sides_swap_in_chase" classname="boss_state_test" time="0.185">
+		<testcase name="test_faces_player_when_sides_swap_in_chase" classname="boss_state_test" time="0.183">
 		</testcase>
-		<testcase name="test_faces_player_when_sides_swap_in_act" classname="boss_state_test" time="0.184">
+		<testcase name="test_faces_player_when_sides_swap_in_act" classname="boss_state_test" time="0.179">
 		</testcase>
-		<testcase name="test_faces_player_when_sides_swap_in_manup" classname="boss_state_test" time="0.183">
+		<testcase name="test_faces_player_when_sides_swap_in_manup" classname="boss_state_test" time="0.177">
 		</testcase>
-		<testcase name="test_faces_player_when_sides_swap_in_flee" classname="boss_state_test" time="0.183">
+		<testcase name="test_faces_player_when_sides_swap_in_flee" classname="boss_state_test" time="0.185">
 		</testcase>
 		<testcase name="test_faces_player_while_hurt" classname="boss_state_test" time="0.177">
 		</testcase>
-		<testcase name="test_chase_to_act_when_player_in_beam_range" classname="boss_state_test" time="0.136">
+		<testcase name="test_chase_to_act_when_player_in_beam_range" classname="boss_state_test" time="0.130">
 		</testcase>
-		<testcase name="test_act_hitbox_follows_action" classname="boss_state_test" time="4.132">
+		<testcase name="test_act_hitbox_follows_action" classname="boss_state_test" time="4.145">
 		</testcase>
-		<testcase name="test_act_stays_in_the_drawn_action_for_a_while" classname="boss_state_test" time="0.530">
+		<testcase name="test_act_stays_in_the_drawn_action_for_a_while" classname="boss_state_test" time="0.535">
 		</testcase>
-		<testcase name="test_act_draws_a_new_action_while_player_stays_in_range" classname="boss_state_test" time="5.135">
+		<testcase name="test_act_draws_a_new_action_while_player_stays_in_range" classname="boss_state_test" time="5.130">
 		</testcase>
-		<testcase name="test_act_to_chase_when_player_leaves" classname="boss_state_test" time="1.864">
+		<testcase name="test_act_to_chase_when_player_leaves" classname="boss_state_test" time="2.122">
 		</testcase>
-		<testcase name="test_act_hysteresis_keeps_act_between_range_and_exit" classname="boss_state_test" time="3.457">
+		<testcase name="test_act_hysteresis_keeps_act_between_range_and_exit" classname="boss_state_test" time="3.469">
 		</testcase>
-		<testcase name="test_chase_to_manup_when_player_is_beside" classname="boss_state_test" time="0.115">
+		<testcase name="test_chase_to_manup_when_player_is_beside" classname="boss_state_test" time="0.131">
 		</testcase>
-		<testcase name="test_manup_when_player_is_on_top" classname="boss_state_test" time="0.095">
+		<testcase name="test_manup_when_player_is_on_top" classname="boss_state_test" time="0.084">
 		</testcase>
-		<testcase name="test_act_to_manup_when_player_gets_close" classname="boss_state_test" time="0.241">
+		<testcase name="test_act_to_manup_when_player_gets_close" classname="boss_state_test" time="0.220">
 		</testcase>
-		<testcase name="test_manup_boss_stays_still" classname="boss_state_test" time="1.110">
+		<testcase name="test_manup_boss_stays_still" classname="boss_state_test" time="1.138">
 		</testcase>
-		<testcase name="test_manup_alternates_attack_and_rest_before_eat" classname="boss_state_test" time="1.801">
+		<testcase name="test_manup_alternates_attack_and_rest_before_eat" classname="boss_state_test" time="1.794">
 		</testcase>
-		<testcase name="test_manup_hysteresis_keeps_manup_slightly_away" classname="boss_state_test" time="0.635">
+		<testcase name="test_manup_hysteresis_keeps_manup_slightly_away" classname="boss_state_test" time="0.628">
 		</testcase>
-		<testcase name="test_manup_to_act_when_player_steps_back" classname="boss_state_test" time="0.158">
+		<testcase name="test_manup_to_act_when_player_steps_back" classname="boss_state_test" time="0.165">
 		</testcase>
 		<testcase name="test_manup_to_chase_when_player_runs_away" classname="boss_state_test" time="0.187">
 		</testcase>
-		<testcase name="test_intellect_eat_comes_only_after_long_time_close_and_kills" classname="boss_state_test" time="6.051">
+		<testcase name="test_intellect_eat_comes_only_after_long_time_close_and_kills" classname="boss_state_test" time="6.037">
 		</testcase>
-		<testcase name="test_intellect_eat_can_be_dodged_by_leaving" classname="boss_state_test" time="4.113">
+		<testcase name="test_intellect_eat_can_be_dodged_by_leaving" classname="boss_state_test" time="4.119">
 		</testcase>
-		<testcase name="test_flee_when_low_hp_from_chase" classname="boss_state_test" time="0.111">
+		<testcase name="test_flee_when_low_hp_from_chase" classname="boss_state_test" time="0.129">
 		</testcase>
-		<testcase name="test_flee_interrupts_manup" classname="boss_state_test" time="0.227">
+		<testcase name="test_flee_interrupts_manup" classname="boss_state_test" time="0.218">
 		</testcase>
-		<testcase name="test_flee_runs_away_from_player" classname="boss_state_test" time="1.136">
+		<testcase name="test_flee_runs_away_from_player" classname="boss_state_test" time="1.127">
 		</testcase>
-		<testcase name="test_flee_stops_when_far_enough" classname="boss_state_test" time="0.612">
+		<testcase name="test_flee_stops_when_far_enough" classname="boss_state_test" time="0.632">
 		</testcase>
-		<testcase name="test_flee_is_permanent_and_never_attacks" classname="boss_state_test" time="1.637">
+		<testcase name="test_flee_is_permanent_and_never_attacks" classname="boss_state_test" time="1.635">
 		</testcase>
-		<testcase name="test_hurt_transition_back_to_chase" classname="boss_state_test" time="0.455">
+		<testcase name="test_hurt_transition_back_to_chase" classname="boss_state_test" time="0.445">
 		</testcase>
-		<testcase name="test_hurt_has_no_knockback" classname="boss_state_test" time="0.366">
+		<testcase name="test_hurt_has_no_knockback" classname="boss_state_test" time="0.385">
 		</testcase>
-		<testcase name="test_hurt_cancels_running_action" classname="boss_state_test" time="0.201">
+		<testcase name="test_hurt_cancels_running_action" classname="boss_state_test" time="0.198">
 		</testcase>
-		<testcase name="test_hurt_goes_to_flee_when_hp_is_low" classname="boss_state_test" time="0.762">
+		<testcase name="test_hurt_goes_to_flee_when_hp_is_low" classname="boss_state_test" time="0.764">
 		</testcase>
-		<testcase name="test_boss_stops_when_player_dies" classname="boss_state_test" time="1.588">
+		<testcase name="test_boss_stops_when_player_dies" classname="boss_state_test" time="1.592">
 		</testcase>
 		<testcase name="test_dead_boss_stays_dead_and_still" classname="boss_state_test" time="1.628">
 		</testcase>
 	</testsuite>
-	<testsuite id="1" name="player_state_test" package="test/Scripts" timestamp="2026-12-08T12:46:42" hostname="localhost" tests="12" failures="0" errors="0" skipped="0" flaky="0" time="9.245">
-		<testcase name="test_starts_idle_on_floor" classname="player_state_test" time="0.096">
+	<testsuite id="1" name="player_state_test" package="test/Scripts" timestamp="2026-12-09T14:27:15" hostname="localhost" tests="12" failures="0" errors="0" skipped="0" flaky="0" time="9.246">
+		<testcase name="test_starts_idle_on_floor" classname="player_state_test" time="0.103">
 		</testcase>
-		<testcase name="test_idle_to_walk_and_back_to_idle" classname="player_state_test" time="0.212">
+		<testcase name="test_idle_to_walk_and_back_to_idle" classname="player_state_test" time="0.222">
 		</testcase>
-		<testcase name="test_walk_moves_and_faces_each_side" classname="player_state_test" time="0.663">
+		<testcase name="test_walk_moves_and_faces_each_side" classname="player_state_test" time="0.654">
 		</testcase>
-		<testcase name="test_idle_to_jump" classname="player_state_test" time="0.150">
+		<testcase name="test_idle_to_jump" classname="player_state_test" time="0.153">
 		</testcase>
-		<testcase name="test_jump_to_fall" classname="player_state_test" time="0.488">
+		<testcase name="test_jump_to_fall" classname="player_state_test" time="0.489">
 		</testcase>
-		<testcase name="test_fall_to_idle_on_landing" classname="player_state_test" time="0.820">
+		<testcase name="test_fall_to_idle_on_landing" classname="player_state_test" time="0.816">
 		</testcase>
-		<testcase name="test_attack_transition" classname="player_state_test" time="0.302">
+		<testcase name="test_attack_transition" classname="player_state_test" time="0.294">
 		</testcase>
-		<testcase name="test_dash_transition" classname="player_state_test" time="0.329">
+		<testcase name="test_dash_transition" classname="player_state_test" time="0.351">
 		</testcase>
-		<testcase name="test_double_jump_is_false" classname="player_state_test" time="0.522">
+		<testcase name="test_double_jump_is_false" classname="player_state_test" time="0.515">
 		</testcase>
-		<testcase name="test_spinning_on_ground_stays_put_and_valid" classname="player_state_test" time="2.161">
+		<testcase name="test_spinning_on_ground_stays_put_and_valid" classname="player_state_test" time="2.158">
 		</testcase>
-		<testcase name="test_spinning_in_air_keeps_single_jump_arc" classname="player_state_test" time="1.289">
+		<testcase name="test_spinning_in_air_keeps_single_jump_arc" classname="player_state_test" time="1.287">
 		</testcase>
-		<testcase name="test_spinning_while_spamming_attack_recovers" classname="player_state_test" time="2.138">
+		<testcase name="test_spinning_while_spamming_attack_recovers" classname="player_state_test" time="2.125">
 		</testcase>
 	</testsuite>
-	<testsuite id="2" name="boss_manup_test" package="test/Scripts" timestamp="2026-12-08T12:46:51" hostname="localhost" tests="15" failures="0" errors="0" skipped="0" flaky="0" time="10.535">
-		<testcase name="test_attack_box_exists_as_a_boss_hitbox" classname="boss_manup_test" time="0.068">
+	<testsuite id="2" name="boss_manup_test" package="test/Scripts" timestamp="2026-12-09T14:27:25" hostname="localhost" tests="15" failures="0" errors="0" skipped="0" flaky="0" time="10.570">
+		<testcase name="test_attack_box_exists_as_a_boss_hitbox" classname="boss_manup_test" time="0.092">
 		</testcase>
-		<testcase name="test_charges_toward_player_on_either_side" classname="boss_manup_test" time="0.579">
+		<testcase name="test_charges_toward_player_on_either_side" classname="boss_manup_test" time="0.586">
 		</testcase>
-		<testcase name="test_charge_is_faster_than_chase_speed" classname="boss_manup_test" time="0.138">
+		<testcase name="test_charge_is_faster_than_chase_speed" classname="boss_manup_test" time="0.121">
 		</testcase>
 		<testcase name="test_stops_once_in_reach" classname="boss_manup_test" time="0.926">
 		</testcase>
-		<testcase name="test_no_swing_while_still_walking_up" classname="boss_manup_test" time="0.340">
+		<testcase name="test_no_swing_while_still_walking_up" classname="boss_manup_test" time="0.362">
 		</testcase>
-		<testcase name="test_swings_after_reaching_the_player" classname="boss_manup_test" time="0.367">
+		<testcase name="test_swings_after_reaching_the_player" classname="boss_manup_test" time="0.346">
 		</testcase>
-		<testcase name="test_attack_box_follows_action" classname="boss_manup_test" time="2.575">
+		<testcase name="test_attack_box_follows_action" classname="boss_manup_test" time="2.590">
 		</testcase>
-		<testcase name="test_attack_on_player_standing_on_top" classname="boss_manup_test" time="0.188">
+		<testcase name="test_attack_on_player_standing_on_top" classname="boss_manup_test" time="0.179">
 		</testcase>
-		<testcase name="test_melee_attack_hurts_player" classname="boss_manup_test" time="0.125">
+		<testcase name="test_melee_attack_hurts_player" classname="boss_manup_test" time="0.120">
 		</testcase>
-		<testcase name="test_charge_then_hit_from_far_in_manup_range" classname="boss_manup_test" time="0.353">
+		<testcase name="test_charge_then_hit_from_far_in_manup_range" classname="boss_manup_test" time="0.358">
 		</testcase>
-		<testcase name="test_one_swing_deals_one_damage" classname="boss_manup_test" time="0.531">
+		<testcase name="test_one_swing_deals_one_damage" classname="boss_manup_test" time="0.538">
 		</testcase>
-		<testcase name="test_follows_player_who_backs_off_within_exit_range" classname="boss_manup_test" time="1.036">
+		<testcase name="test_follows_player_who_backs_off_within_exit_range" classname="boss_manup_test" time="1.022">
 		</testcase>
-		<testcase name="test_swing_in_progress_does_not_move" classname="boss_manup_test" time="0.436">
+		<testcase name="test_swing_in_progress_does_not_move" classname="boss_manup_test" time="0.458">
 		</testcase>
-		<testcase name="test_eat_windup_does_not_move" classname="boss_manup_test" time="2.623">
+		<testcase name="test_eat_windup_does_not_move" classname="boss_manup_test" time="2.597">
 		</testcase>
-		<testcase name="test_stops_charging_when_player_leaves" classname="boss_manup_test" time="0.160">
+		<testcase name="test_stops_charging_when_player_leaves" classname="boss_manup_test" time="0.185">
 		</testcase>
 	</testsuite>
-	<testsuite id="3" name="vida_test" package="test/Scripts" timestamp="2026-12-08T12:47:02" hostname="localhost" tests="28" failures="0" errors="0" skipped="0" flaky="0" time="23.376">
-		<testcase name="test_player_starts_with_full_health" classname="vida_test" time="0.068">
+	<testsuite id="3" name="vida_test" package="test/Scripts" timestamp="2026-12-09T14:27:35" hostname="localhost" tests="28" failures="0" errors="0" skipped="0" flaky="0" time="23.380">
+		<testcase name="test_player_starts_with_full_health" classname="vida_test" time="0.061">
 		</testcase>
-		<testcase name="test_player_takes_damage_and_enters_hurt" classname="vida_test" time="0.083">
+		<testcase name="test_player_takes_damage_and_enters_hurt" classname="vida_test" time="0.090">
 		</testcase>
-		<testcase name="test_player_recovers_from_hurt_without_regaining_life" classname="vida_test" time="0.594">
+		<testcase name="test_player_recovers_from_hurt_without_regaining_life" classname="vida_test" time="0.603">
 		</testcase>
-		<testcase name="test_player_knockback_pushes_away_from_hit_on_the_left" classname="vida_test" time="0.753">
+		<testcase name="test_player_knockback_pushes_away_from_hit_on_the_left" classname="vida_test" time="0.739">
 		</testcase>
-		<testcase name="test_player_knockback_pushes_away_from_hit_on_the_right" classname="vida_test" time="0.732">
+		<testcase name="test_player_knockback_pushes_away_from_hit_on_the_right" classname="vida_test" time="0.738">
 		</testcase>
-		<testcase name="test_player_knockback_has_a_small_hop" classname="vida_test" time="0.089">
+		<testcase name="test_player_knockback_has_a_small_hop" classname="vida_test" time="0.091">
 		</testcase>
-		<testcase name="test_player_cancels_attack_when_hurt" classname="vida_test" time="0.152">
+		<testcase name="test_player_cancels_attack_when_hurt" classname="vida_test" time="0.124">
 		</testcase>
-		<testcase name="test_player_cancels_dash_when_hurt" classname="vida_test" time="0.126">
+		<testcase name="test_player_cancels_dash_when_hurt" classname="vida_test" time="0.151">
 		</testcase>
-		<testcase name="test_player_cannot_jump_while_hurt" classname="vida_test" time="0.418">
+		<testcase name="test_player_cannot_jump_while_hurt" classname="vida_test" time="0.414">
 		</testcase>
-		<testcase name="test_player_never_gains_health" classname="vida_test" time="3.409">
+		<testcase name="test_player_never_gains_health" classname="vida_test" time="3.417">
 		</testcase>
-		<testcase name="test_player_negative_or_zero_damage_does_not_heal" classname="vida_test" time="0.069">
+		<testcase name="test_player_negative_or_zero_damage_does_not_heal" classname="vida_test" time="0.070">
 		</testcase>
-		<testcase name="test_player_health_only_goes_down" classname="vida_test" time="1.538">
+		<testcase name="test_player_health_only_goes_down" classname="vida_test" time="1.533">
 		</testcase>
-		<testcase name="test_player_dies_when_health_reaches_zero" classname="vida_test" time="1.807">
+		<testcase name="test_player_dies_when_health_reaches_zero" classname="vida_test" time="1.787">
 		</testcase>
-		<testcase name="test_player_dead_cannot_be_hurt_again_nor_heal" classname="vida_test" time="1.021">
+		<testcase name="test_player_dead_cannot_be_hurt_again_nor_heal" classname="vida_test" time="1.033">
 		</testcase>
 		<testcase name="test_player_dead_ignores_input" classname="vida_test" time="1.553">
 		</testcase>
-		<testcase name="test_player_hitkill_skips_hurt" classname="vida_test" time="0.988">
+		<testcase name="test_player_hitkill_skips_hurt" classname="vida_test" time="0.999">
 		</testcase>
-		<testcase name="test_player_pain_box_overlap_causes_damage" classname="vida_test" time="0.105">
+		<testcase name="test_player_pain_box_overlap_causes_damage" classname="vida_test" time="0.082">
 		</testcase>
-		<testcase name="test_player_own_hitbox_does_not_hurt_himself" classname="vida_test" time="0.069">
+		<testcase name="test_player_own_hitbox_does_not_hurt_himself" classname="vida_test" time="0.072">
 		</testcase>
-		<testcase name="test_boss_starts_with_full_health" classname="vida_test" time="0.072">
+		<testcase name="test_boss_starts_with_full_health" classname="vida_test" time="0.084">
 		</testcase>
-		<testcase name="test_boss_takes_damage_and_enters_hurt" classname="vida_test" time="0.075">
+		<testcase name="test_boss_takes_damage_and_enters_hurt" classname="vida_test" time="0.083">
 		</testcase>
-		<testcase name="test_boss_has_no_knockback" classname="vida_test" time="0.337">
+		<testcase name="test_boss_has_no_knockback" classname="vida_test" time="0.318">
 		</testcase>
-		<testcase name="test_boss_never_gains_health" classname="vida_test" time="4.081">
+		<testcase name="test_boss_never_gains_health" classname="vida_test" time="4.089">
 		</testcase>
-		<testcase name="test_boss_negative_or_zero_damage_does_not_heal" classname="vida_test" time="0.071">
+		<testcase name="test_boss_negative_or_zero_damage_does_not_heal" classname="vida_test" time="0.076">
 		</testcase>
-		<testcase name="test_boss_does_not_heal_when_fleeing" classname="vida_test" time="2.406">
+		<testcase name="test_boss_does_not_heal_when_fleeing" classname="vida_test" time="2.396">
 		</testcase>
-		<testcase name="test_boss_dies_when_health_reaches_zero" classname="vida_test" time="1.140">
+		<testcase name="test_boss_dies_when_health_reaches_zero" classname="vida_test" time="1.150">
 		</testcase>
-		<testcase name="test_boss_dead_cannot_be_hurt_again" classname="vida_test" time="1.282">
+		<testcase name="test_boss_dead_cannot_be_hurt_again" classname="vida_test" time="1.277">
 		</testcase>
-		<testcase name="test_boss_pain_box_overlap_causes_damage" classname="vida_test" time="0.085">
+		<testcase name="test_boss_pain_box_overlap_causes_damage" classname="vida_test" time="0.100">
 		</testcase>
-		<testcase name="test_boss_own_beam_does_not_hurt_boss" classname="vida_test" time="0.081">
+		<testcase name="test_boss_own_beam_does_not_hurt_boss" classname="vida_test" time="0.087">
 		</testcase>
 	</testsuite>
 </testsuites>

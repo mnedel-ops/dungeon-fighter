@@ -1,0 +1,396 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+361,"[US-15 AC1] Fora do alcance do beam, o Boss anda em direção ao jogador.",US-15,27,"Mateus Nedel dos Reis",7123,Passed,"2026-12-09 12:43:58","1. Iniciar a partida
+2. Manter o jogador parado a mais de 100 px do Boss
+3. Observar o Boss por ~5 s
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O Boss anda em direção ao jogador
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-15,AC1",false,
+362,"[US-15 AC2] O Boss fica sempre virado para o jogador.",US-15,27,"Mateus Nedel dos Reis",9841,Passed,"2026-12-09 12:44:09","1. Iniciar a partida
+2. Posicionar o jogador à esquerda do Boss e observar a direção dele
+3. Mover-se para a direita do Boss (pulando por cima ou contornando)
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O Boss sempre fica virado para o jogador
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-15,AC2",false,
+363,"[US-15 AC3] O Boss muda de estado conforme a distância (CHASE → ACT → MANUP).",US-15,27,"Mateus Nedel dos Reis",12473,Passed,"2026-12-09 12:44:23","1. Iniciar a partida e ativar/observar o texto de debug do Boss
+2. Manter o jogador distante e confirmar o estado CHASE
+3. Aproximar-se lentamente até o alcance do beam; confirmar o estado ACT
+4. Continuar até ficar encostado; confirmar o estado MANUP
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. O Boss muda de estado conforme a distância (CHASE → ACT → MANUP).
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-15,AC3",false,
+364,"[US-16 AC1] A ≤ 75 px (e sem estar 'perto'), o Boss para e escolhe entre SMART_BEAM (1,5–2 s) e descanso (0,6–1,2 s).",US-16,28,"Mateus Nedel dos Reis",13986,Passed,"2026-12-09 12:44:38","1. Iniciar a partida e posicionar o jogador a ~60 px do Boss (sem estar 'perto')
+2. Ficar parado e observar por várias rodadas
+3. Cronometrar algumas rodadas para validar as durações
+","1. 
+2. 
+3. 
+","1. 
+2. O Boss para e alterna entre SMART_BEAM (1,5–2 s) e descanso (0,6–1 s)
+3. A ≤ 75 px (e sem estar 'perto'), o Boss para e escolhe entre SMART_BEAM (1,5–2 s) e descanso (0,6–1,2 s).
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-16,AC1",false,
+365,"[US-16 AC2] O SMART_BEAM causa 1 de dano se atingir o jogador.",US-16,28,"Mateus Nedel dos Reis",7742,Passed,"2026-12-09 12:44:47","1. Iniciar a partida e aproximar-se a ~60 px do Boss
+2. Aguardar o Boss iniciar o SMART_BEAM
+3. Permanecer na linha do beam
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O jogador sofre 1 de dano ao ser atingido
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-16,AC2",false,
+366,"[US-16 AC3] O beam só causa dano enquanto ativo; após o fim, não causa mais dano.",US-16,28,"Mateus Nedel dos Reis",7997,Passed,"2026-12-09 12:44:56","1. Iniciar a partida e aguardar o Boss usar o beam
+2. Após o beam terminar, encostar na área onde ele estava
+","1. 
+2. 
+","1. 
+2. Não há dano ao jogador; O efeito visual do beam sumiu
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-16,AC3",false,
+367,"[US-16 AC4] Se o jogador se aproxima ('perto'), o Boss interrompe o beam e parte para o corpo a corpo.",US-16,28,"Mateus Nedel dos Reis",8270,Passed,"2026-12-09 12:45:06","1. Iniciar a partida e ficar a ~60 px do Boss
+2. Aguardar o Boss iniciar o beam
+3. Aproximar-se rapidamente até ficar 'perto'
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O Boss interrompe o beam; Ele passa a atacar corpo a corpo
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-16,AC4",false,
+368,"[US-17 AC1] Com o jogador a ≤ 32 px (lado) / ≤ 40 px (altura), o Boss avança até encostar antes de atacar.",US-17,29,"Mateus Nedel dos Reis",7940,Passed,"2026-12-09 12:45:15","1. Iniciar a partida
+2. Aproximar-se do Boss até ≤ 32 px de distância lateral
+3. Repetir posicionando-se com diferença de altura ≤ 40 px
+4. Observar o Boss
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. Ele avança até encostar antes de atacar
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-17,AC1",false,
+369,"[US-17 AC2] O ataque corpo a corpo dura ~0,4 s e há pausa de ~0,6 s antes do próximo.",US-17,29,"Mateus Nedel dos Reis",8437,Passed,"2026-12-09 12:45:24","1. Iniciar a partida e ficar encostado no Boss
+2. Observar o ataque corpo a corpo e cronometrar sua duração
+3. Cronometrar o intervalo até o próximo ataque
+","1. 
+2. 
+3. 
+","1. 
+2. Duração de ~0,4 s
+3. Pausa de ~0,6 s
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-17,AC2",false,
+370,"[US-17 AC3] O ataque corpo a corpo causa 1 de dano.",US-17,29,"Mateus Nedel dos Reis",4903,Passed,"2026-12-09 12:45:31","1. Iniciar a partida e anotar a vida do jogador
+2. Ficar encostado no Boss até ser atingido uma vez
+","1. 
+2. 
+","1. 
+2. A vida do jogador reduz em 1
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-17,AC3",false,
+371,"[US-17 AC4] Se o jogador se afasta (> 48 px / 60 px), o Boss cancela e volta a perseguir ou usar beam.",US-17,29,"Mateus Nedel dos Reis",9051,Passed,"2026-12-09 12:45:41","1. Iniciar a partida e ficar encostado no Boss (estado MANUP)
+2. Afastar-se para mais de 48 px (lado) / 60 px (altura)
+3. Observar o Boss
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O ataque é cancelado; O Boss volta a perseguir ou usar o beam
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-17,AC4",false,
+372,"[US-18 AC1] Após ~3 s perto do Boss, ele inicia a telegrafia do INTELLECT_EAT (~1 s).",US-18,30,"Mateus Nedel dos Reis",9456,Passed,"2026-12-09 12:45:52","1. Iniciar a partida e aproximar-se do Boss
+2. Permanecer perto por ~3 s sem atacar
+3. Observar o Boss
+4. Cronometrar a telegrafia e confirmar ~1 s
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. A animação Devour inicia
+4. Após ~3 s perto do Boss, ele inicia a telegrafia do INTELLECT_EAT (~1 s).
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-18,AC1",false,
+373,"[US-18 AC2] Se o jogador se afastar durante a telegrafia, o golpe não o atinge.",US-18,30,"Mateus Nedel dos Reis",7947,Passed,"2026-12-09 12:46:01","1. Iniciar a partida e ficar perto do Boss até iniciar a telegrafia do Devour
+2. Durante a telegrafia, afastar-se com Shift ou andando (A/D)
+3. Aguardar o fim da telegrafia
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O golpe não atinge o jogador e ele permanece vivo
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-18,AC2",false,
+374,"[US-18 AC3] Se o jogador permanecer perto no fim da telegrafia, ele morre instantaneamente.",US-18,30,"Mateus Nedel dos Reis",2988,Passed,"2026-12-09 12:46:05","1. Iniciar a partida e ficar perto do Boss até iniciar a telegrafia do Devour
+2. Permanecer parado até o fim da telegrafia
+","1. 
+2. 
+","1. 
+2. O jogador morre instantaneamente
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-18,AC3",false,
+375,"[US-18 AC4] Levar dano do jogador ao Boss durante a telegrafia cancela o INTELLECT_EAT.",US-18,30,"Mateus Nedel dos Reis",5118,Passed,"2026-12-09 12:46:11","1. Iniciar a partida e ficar perto do Boss até iniciar a telegrafia do Devour
+2. Acertar o Boss com J durante a telegrafia
+","1. 
+2. 
+","1. 
+2. O INTELLECT_EAT é cancelado; O jogador não morre
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-18,AC4",false,
+376,"[US-19 AC1] Com vida ≤ 34%, o Boss entra em estado FLEE e se afasta do jogador.",US-19,31,"Mateus Nedel dos Reis",7152,Passed,"2026-12-09 12:46:20","1. Iniciar a partida
+2. Atacar o Boss repetidamente até a vida chegar a ≤ 34%
+3. Observar o Boss e o texto de debug
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O estado muda para FLEE; O Boss se afasta do jogador
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,Medium,Normal,Manual,Acceptance,"US-19,AC1",false,
+377,"[US-19 AC2] No estado FLEE, o Boss não ataca.",US-19,31,"Mateus Nedel dos Reis",6697,Passed,"2026-12-09 12:46:28","1. Levar o Boss a ≤ 34% de vida (estado FLEE)
+2. Observar o Boss por 10 s, incluindo quando o jogador está próximo
+","1. 
+2. 
+","1. 
+2. Ele não usa beam, corpo a corpo nem Devour
+","1. Passed
+2. Passed
+","1. 
+2. ",,,Medium,Normal,Manual,Acceptance,"US-19,AC2",false,
+378,"[US-19 AC3] O Boss para de fugir ao atingir ≥ 160 px do jogador.",US-19,31,"Mateus Nedel dos Reis",5930,Passed,"2026-12-09 12:46:35","1. Levar o Boss ao estado FLEE
+2. Manter o jogador afastado (sem perseguir)
+3. Medir a distância entre os dois quando o Boss parar
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Ele para ao atingir ≥ 160 px
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,Medium,Normal,Manual,Acceptance,"US-19,AC3",false,
+379,"[US-19 AC4] O Boss não atravessa paredes ao fugir.",US-19,31,"Mateus Nedel dos Reis",71396,Passed,"2026-12-09 12:47:47","1. Levar o Boss ao estado FLEE
+2. Posicionar-se de modo a encurralá-lo contra a parede
+3. Observar o Boss tentando fugir
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Ele não atravessa a parede nem sai da arena
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,Medium,Normal,Manual,Acceptance,"US-19,AC4",false,
+380,"[US-20 AC1] Ao chegar a 0 de vida, o Boss toca a animação de morte e some em fade (~1 s).",US-20,32,"Mateus Nedel dos Reis",5907,Passed,"2026-12-09 12:47:54","1. Iniciar a partida e levar o Boss a 1 de vida
+2. Acertar o último golpe
+","1. 
+2. 
+","1. 
+2. A animação de morte é tocada; O Boss some em fade (~1 s)
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-20,AC1",false,
+381,"[US-20 AC2] O Boss morto não causa dano (hitboxes desativadas) nem recebe novo dano.",US-20,32,"Mateus Nedel dos Reis",8680,Passed,"2026-12-09 12:48:04","1. Matar o Boss
+2. Durante o fade, encostar na posição do Boss; confirmar que não há dano ao jogador
+3. Atacar com J onde o Boss estava
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Ele não recebe novo dano (HUD inalterado)
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-20,AC2",false,
+382,"[US-20 AC3] Após o fade, o Boss é removido da cena.",US-20,32,"Mateus Nedel dos Reis",5408,Passed,"2026-12-09 12:48:11","1. Matar o Boss
+2. Aguardar o fim do fade (~1 s)
+3. Observar a arena
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O Boss foi removido da cena (sem sprite nem colisão)
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-20,AC3",false,
+383,"[US-21 AC1] Ao morrer o Boss, a tela de vitória (Glory!) é exibida.",US-21,33,"Mateus Nedel dos Reis",5069,Passed,"2026-12-09 12:48:18","1. Iniciar a partida e matar o Boss
+2. Aguardar o fim do fade
+","1. 
+2. 
+","1. 
+2. A tela de vitória é exibida; O texto 'Glory!' aparece
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-21,AC1",false,
+384,"[US-21 AC2] 'Fight again!' inicia nova partida com vida cheia para jogador e Boss.",US-21,33,"Mateus Nedel dos Reis",5007,Passed,"2026-12-09 12:48:24","1. Chegar à tela de vitória (matar o Boss)
+2. Clicar em 'Fight again!'
+","1. 
+2. 
+","1. 
+2. Uma nova partida inicia; Jogador e Boss estão com vida cheia nos HUDs
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-21,AC2",false,
+385,"[US-21 AC3] 'Pick new henchman!' retorna à seleção de personagem.",US-21,33,"Mateus Nedel dos Reis",4000,Failed,"2026-12-09 12:48:40","1. Chegar à tela de vitória (matar o Boss)
+2. Clicar em 'Pick new henchman!'
+","1. 
+2. 
+","1. 
+2. A tela de seleção de personagem é exibida
+","1. Passed
+2. Failed
+","1. 
+2. ","Nao tem tela de personagens",,High,Critical,Manual,Acceptance,"US-21,AC3",false,
+386,"[US-22 AC1] Ao morrer o jogador, a tela de derrota (Shame!) é exibida.",US-22,34,"Mateus Nedel dos Reis",4781,Passed,"2026-12-09 12:48:48","1. Iniciar a partida e levar a vida do jogador a 0
+2. Aguardar o fim do fade
+","1. 
+2. 
+","1. 
+2. A tela de derrota é exibida; O texto 'Shame!' aparece
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-22,AC1",false,
+387,"[US-22 AC2] 'Fight again!' inicia nova partida com vida cheia para jogador e Boss.",US-22,34,"Mateus Nedel dos Reis",3819,Passed,"2026-12-09 12:48:53","1. Chegar à tela de derrota (jogador morto)
+2. Clicar em 'Fight again!'
+","1. 
+2. 
+","1. 
+2. Uma nova partida inicia; Jogador e Boss estão com vida cheia nos HUDs
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-22,AC2",false,
+388,"[US-22 AC3] 'Pick new henchman!' retorna à seleção de personagem.",US-22,34,"Mateus Nedel dos Reis",3000,Failed,"2026-12-09 12:49:06","1. Chegar à tela de derrota (jogador morto)
+2. Clicar em 'Pick new henchman!'
+","1. 
+2. 
+","1. 
+2. A tela de seleção de personagem é exibida
+","1. Passed
+2. Failed
+","1. 
+2. ","Nao tem essa tela",,High,Critical,Manual,Acceptance,"US-22,AC3",false,
+389,"[US-22 AC4] Se Boss e jogador chegam a 0 quase juntos, só uma tela de fim é exibida.",US-22,34,"Mateus Nedel dos Reis",13924,Passed,"2026-12-09 12:49:23","1. Iniciar a partida e deixar jogador e Boss com 1 de vida cada
+2. Aproximar-se do Boss e trocar golpes de modo que ambos cheguem a 0 quase juntos
+3. Aguardar os fades
+4. Repetir algumas vezes, pois o timing é difícil de reproduzir
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. Apenas uma tela de fim (vitória ou derrota) é exibida
+4. Se Boss e jogador chegam a 0 quase juntos, só uma tela de fim é exibida.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-22,AC4",false,

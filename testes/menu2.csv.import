@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bromaytjsw4t6"
+
+[deps]
+
+files=["res://testes/menu2.title.translation", "res://testes/menu2.suite.translation", "res://testes/menu2.suite.translation", "res://testes/menu2.assignee.translation", "res://testes/menu2.time.translation", "res://testes/menu2.status.translation", "res://testes/menu2.finish.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.comment.translation", "res://testes/menu2.en.translation", "res://testes/menu2.priority.translation", "res://testes/menu2.severity.translation", "res://testes/menu2.automation.translation", "res://testes/menu2.type.translation", "res://testes/menu2.tags.translation", "res://testes/menu2.is.translation", "res://testes/menu2.en.translation"]
+
+source_file="res://testes/menu2.csv"
+dest_files=["res://testes/menu2.title.translation", "res://testes/menu2.suite.translation", "res://testes/menu2.suite.translation", "res://testes/menu2.assignee.translation", "res://testes/menu2.time.translation", "res://testes/menu2.status.translation", "res://testes/menu2.finish.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.steps.translation", "res://testes/menu2.comment.translation", "res://testes/menu2.en.translation", "res://testes/menu2.priority.translation", "res://testes/menu2.severity.translation", "res://testes/menu2.automation.translation", "res://testes/menu2.type.translation", "res://testes/menu2.tags.translation", "res://testes/menu2.is.translation", "res://testes/menu2.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

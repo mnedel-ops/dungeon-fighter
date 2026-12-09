@@ -1,0 +1,281 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+341,"[US-10 AC1] Ao pressionar J ou E, o personagem executa a animação de ataque completa.",US-9,22,"Mateus Nedel dos Reis",7597,Passed,"2026-12-09 12:30:40","1. Iniciar a partida
+2. Pressionar J e observar a animação
+3. Aguardar terminar e pressionar E
+","1. 
+2. 
+3. 
+","1. 
+2. A animação de ataque é tocada por completo
+3. O mesmo comportamento
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-10,AC1",false,
+342,"[US-10 AC2] O machado ataca para o lado em que o personagem está virado.",US-9,22,"Mateus Nedel dos Reis",8629,Passed,"2026-12-09 12:30:50","1. Iniciar a partida
+2. Pressionar A para virar à esquerda e pressionar J
+3. Pressionar D para virar à direita e pressionar J
+","1. 
+2. 
+3. 
+","1. 
+2. O machado ataca para a esquerda
+3. O machado ataca para a direita
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-10,AC2",false,
+343,"[US-10 AC3] É possível atacar enquanto está no ar.",US-9,22,"Mateus Nedel dos Reis",7069,Passed,"2026-12-09 12:30:58","1. Iniciar a partida
+2. Pressionar W para pular
+3. No ar, pressionar J
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A animação de ataque é executada no ar
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-10,AC3",false,
+344,"[US-10 AC4] Apertar o ataque repetidamente não reinicia a animação no meio nem deixa a hitbox ativa após o ataque.",US-9,22,"Mateus Nedel dos Reis",15958,Passed,"2026-12-09 12:31:16","1. Iniciar a partida
+2. Pressionar J 10+ vezes rapidamente
+3. Observar se a animação reinicia no meio de um ataque
+4. Parar de pressionar e aguardar o fim da animação
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. A hitbox do machado não permanece ativa (sem dano em área ao Boss/jogador)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-10,AC4",false,
+345,"[US-10 AC5] O machado do jogador não causa dano ao próprio jogador.",US-9,22,"Mateus Nedel dos Reis",18874,Passed,"2026-12-09 12:31:36","1. Iniciar a partida e manter o jogador longe do Boss
+2. Atacar com J várias vezes, em ambos os lados
+3. Observar o indicador de vida do jogador
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A vida do jogador permanece inalterada
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-10,AC5",false,
+346,"[US-11 AC1] Um golpe do machado que acerta o Boss reduz a vida dele em 1.",US-10,23,"Mateus Nedel dos Reis",25055,Passed,"2026-12-09 12:32:02","1. Iniciar a partida e anotar a vida atual do Boss
+2. Aproximar-se do Boss
+3. Acertar um golpe com J
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A vida do Boss reduz em exatamente 1
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-11,AC1",false,
+347,"[US-11 AC2] O Boss pisca em vermelho e fica atordoado por ~0,3 s ao ser atingido.",US-10,23,"Mateus Nedel dos Reis",12943,Passed,"2026-12-09 12:32:16","1. Iniciar a partida e aproximar-se do Boss
+2. Acertar um golpe com J
+","1. 
+2. 
+","1. 
+2. O Boss pisca em vermelho; Ele fica atordoado por ~0,3 s (sem agir)
+","1. Passed
+2. Passed
+","1. 
+2. Mas nao pisca em vermelho",,,High,Critical,Manual,Acceptance,"US-11,AC2",false,
+348,"[US-11 AC3] Atacar sem alcance não causa dano ao Boss.",US-10,23,"Mateus Nedel dos Reis",27894,Passed,"2026-12-09 12:32:46","1. Iniciar a partida e anotar a vida do Boss
+2. Manter-se a distância maior que o alcance do machado
+3. Atacar com J várias vezes
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A vida do Boss não muda
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-11,AC3",false,
+349,"[US-11 AC4] O dano atinge o Boss mesmo se ele estiver no meio de uma ação (beam, ataque, Devour), cancelando-a.",US-10,23,"Mateus Nedel dos Reis",15515,Passed,"2026-12-09 12:33:02","1. Iniciar a partida e aproximar-se do Boss
+2. Aguardar o Boss iniciar o beam e acertá-lo com J; confirmar que o beam é cancelado
+3. Repetir durante a telegrafia do Devour; confirmar o cancelamento
+4. Repetir durante um ataque corpo a corpo; confirmar o cancelamento
+5. Em cada caso, confirmar a redução de 1 na vida do Boss
+","1. 
+2. 
+3. 
+4. 
+5. 
+","1. 
+2. 
+3. 
+4. 
+5. O dano atinge o Boss mesmo se ele estiver no meio de uma ação (beam, ataque, Devour), cancelando-a.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. 
+2. 
+3. 
+4. 
+5. ",,,High,Critical,Manual,Acceptance,"US-11,AC4",false,
+350,"[US-12 AC1] Cada golpe do Boss que atinge o jogador reduz sua vida em 1.",US-12,24,"Mateus Nedel dos Reis",4900,Passed,"2026-12-09 12:33:09","1. Iniciar a partida e anotar a vida do jogador
+2. Aproximar-se do Boss sem atacar e aguardar um golpe
+","1. 
+2. 
+","1. 
+2. A vida do jogador reduz em exatamente 1 a cada golpe recebido
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-12,AC1",false,
+351,"[US-12 AC2] O jogador toca a animação Apanhar e é empurrado para longe do Boss.",US-12,24,"Mateus Nedel dos Reis",6919,Passed,"2026-12-09 12:33:17","1. Iniciar a partida
+2. Deixar o Boss atingir o jogador
+","1. 
+2. 
+","1. 
+2. A animação Apanhar é tocada; O jogador é empurrado para longe do Boss
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-12,AC2",false,
+352,"[US-12 AC3] Durante o hurt (~0,46 s) os controles ficam bloqueados.",US-12,24,"Mateus Nedel dos Reis",11234,Passed,"2026-12-09 12:33:29","1. Iniciar a partida
+2. Deixar o Boss atingir o jogador
+3. Durante o hurt (~0,46 s), pressionar A/D, W, J e Shift
+4. Após ~0,46 s, confirmar que os controles voltam
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. Nenhuma ação é executada
+4. Durante o hurt (~0,46 s) os controles ficam bloqueados.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-12,AC3",false,
+353,"[US-12 AC4] Se o jogador está atacando ou em dash, ser atingido cancela a ação e desativa a hitbox do machado.",US-12,24,"Mateus Nedel dos Reis",7624,Passed,"2026-12-09 12:33:38","1. Iniciar a partida
+2. Pressionar J para atacar e deixar o Boss atingir o jogador durante o ataque
+3. Repetir com Shift (dash) e ser atingido durante o dash
+","1. 
+2. 
+3. 
+","1. 
+2. O ataque é cancelado e a hitbox do machado desativa (sem dano ao Boss)
+3. O dash é cancelado
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-12,AC4",false,
+354,"[US-13 AC1] O indicador de vida do jogador diminui a cada dano sofrido.",US-13,25,"Mateus Nedel dos Reis",12077,Passed,"2026-12-09 12:33:52","1. Iniciar a partida e observar o indicador de vida do jogador no HUD
+2. Deixar o Boss atingir o jogador
+3. Repetir e confirmar a redução a cada novo dano
+","1. 
+2. 
+3. 
+","1. 
+2. O indicador diminui na mesma proporção do dano
+3. O indicador de vida do jogador diminui a cada dano sofrido.
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-13,AC1",false,
+355,"[US-13 AC2] O indicador de vida do Boss diminui a cada dano causado.",US-13,25,"Mateus Nedel dos Reis",9956,Passed,"2026-12-09 12:34:03","1. Iniciar a partida e observar o indicador de vida do Boss no HUD
+2. Acertar o Boss com J
+3. Repetir e confirmar a redução a cada golpe
+","1. 
+2. 
+3. 
+","1. 
+2. O indicador diminui na mesma proporção do dano
+3. O indicador de vida do Boss diminui a cada dano causado.
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-13,AC2",false,
+356,"[US-13 AC3] O indicador fica vazio quando a vida chega a 0.",US-13,25,"Mateus Nedel dos Reis",5544,Passed,"2026-12-09 12:34:10","1. Iniciar a partida
+2. Reduzir a vida do jogador a 0 (deixar o Boss atingir); observar o indicador
+3. Reiniciar a partida e reduzir a vida do Boss a 0
+","1. 
+2. 
+3. 
+","1. 
+2. O indicador fica vazio
+3. O indicador do Boss fica vazio
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-13,AC3",false,
+358,"[US-14 AC1] Ao chegar a 0 de vida, o jogador toca a animação de morte e some em fade (~0,8 s).",US-14,26,"Mateus Nedel dos Reis",8708,Passed,"2026-12-09 12:34:54","1. Iniciar a partida
+2. Deixar o Boss atingir o jogador até a vida chegar a 0
+","1. 
+2. 
+","1. 
+2. A animação de morte é tocada; O jogador some em fade (~0,8 s)
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-14,AC1",false,
+359,"[US-14 AC2] O jogador morto não recebe mais dano nem responde aos controles.",US-14,26,"Mateus Nedel dos Reis",18023,Passed,"2026-12-09 12:35:14","1. Iniciar a partida e levar a vida do jogador a 0
+2. Durante o fade e após, pressionar A/D, W, J e Shift
+3. Observar o HUD e confirmar que a vida não muda
+","1. 
+2. 
+3. 
+","1. 
+2. Nenhuma ação é executada
+3. O jogador morto não recebe mais dano nem responde aos controles.
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-14,AC2",false,
+360,"[US-14 AC3] Quando o jogador morre, o Boss para de atacar e fica parado.",US-14,26,"Mateus Nedel dos Reis",4331,Passed,"2026-12-09 12:35:19","1. Iniciar a partida e levar a vida do jogador a 0
+2. Observar o Boss após a morte
+","1. 
+2. 
+","1. 
+2. O Boss para de atacar e permanece parado
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-14,AC3",false,

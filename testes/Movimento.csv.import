@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cqhochp40uacl"
+
+[deps]
+
+files=["res://testes/Movimento.title.translation", "res://testes/Movimento.suite.translation", "res://testes/Movimento.suite.translation", "res://testes/Movimento.assignee.translation", "res://testes/Movimento.time.translation", "res://testes/Movimento.status.translation", "res://testes/Movimento.finish.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.comment.translation", "res://testes/Movimento.en.translation", "res://testes/Movimento.priority.translation", "res://testes/Movimento.severity.translation", "res://testes/Movimento.automation.translation", "res://testes/Movimento.type.translation", "res://testes/Movimento.tags.translation", "res://testes/Movimento.is.translation", "res://testes/Movimento.en.translation"]
+
+source_file="res://testes/Movimento.csv"
+dest_files=["res://testes/Movimento.title.translation", "res://testes/Movimento.suite.translation", "res://testes/Movimento.suite.translation", "res://testes/Movimento.assignee.translation", "res://testes/Movimento.time.translation", "res://testes/Movimento.status.translation", "res://testes/Movimento.finish.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.steps.translation", "res://testes/Movimento.comment.translation", "res://testes/Movimento.en.translation", "res://testes/Movimento.priority.translation", "res://testes/Movimento.severity.translation", "res://testes/Movimento.automation.translation", "res://testes/Movimento.type.translation", "res://testes/Movimento.tags.translation", "res://testes/Movimento.is.translation", "res://testes/Movimento.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

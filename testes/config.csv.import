@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cfe75uii7giid"
+
+[deps]
+
+files=["res://testes/config.title.translation", "res://testes/config.suite.translation", "res://testes/config.suite.translation", "res://testes/config.assignee.translation", "res://testes/config.time.translation", "res://testes/config.status.translation", "res://testes/config.finish.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.comment.translation", "res://testes/config.en.translation", "res://testes/config.priority.translation", "res://testes/config.severity.translation", "res://testes/config.automation.translation", "res://testes/config.type.translation", "res://testes/config.tags.translation", "res://testes/config.is.translation", "res://testes/config.en.translation"]
+
+source_file="res://testes/config.csv"
+dest_files=["res://testes/config.title.translation", "res://testes/config.suite.translation", "res://testes/config.suite.translation", "res://testes/config.assignee.translation", "res://testes/config.time.translation", "res://testes/config.status.translation", "res://testes/config.finish.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.steps.translation", "res://testes/config.comment.translation", "res://testes/config.en.translation", "res://testes/config.priority.translation", "res://testes/config.severity.translation", "res://testes/config.automation.translation", "res://testes/config.type.translation", "res://testes/config.tags.translation", "res://testes/config.is.translation", "res://testes/config.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

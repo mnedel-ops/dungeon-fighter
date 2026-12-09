@@ -1,0 +1,151 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+301,"[US-01 AC1] O menu principal exibe os botões Versus, Settings, Credits e Exit.",US-01,13,"Mateus Nedel dos Reis",18608,Passed,"2026-12-09 12:11:11","1. Abrir DungeonFighter.exe
+2. Aguardar o carregamento do menu principal
+3. Observar os botões exibidos
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Versus, Settings, Credits e Exit estão visíveis e legíveis
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-01,AC1",false,
+302,"[US-01 AC2] Ao clicar em Versus, a tela de seleção de personagem é exibida.",US-01,13,"Mateus Nedel dos Reis",27186,Passed,"2026-12-09 12:11:39","1. No menu principal, posicionar o cursor sobre Versus
+2. Clicar com o botão esquerdo em Versus
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de seleção de personagem aparece
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. Lista de personagens nao selecionaveis",,,High,Critical,Manual,Acceptance,"US-01,AC2",false,
+302,"[US-01 AC2] Ao clicar em Versus, a tela de seleção de personagem é exibida.",US-01,13,"Mateus Nedel dos Reis",0,Retest,"2026-12-09 12:13:47","1. No menu principal, posicionar o cursor sobre Versus
+2. Clicar com o botão esquerdo em Versus
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de seleção de personagem aparece
+",,,,,High,Critical,Manual,Acceptance,"US-01,AC2",false,
+302,"[US-01 AC2] Ao clicar em Versus, a tela de seleção de personagem é exibida.",US-01,13,"Mateus Nedel dos Reis",8000,Failed,"2026-12-09 12:14:16","1. No menu principal, posicionar o cursor sobre Versus
+2. Clicar com o botão esquerdo em Versus
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de seleção de personagem aparece
+","1. Passed
+2. Passed
+3. Failed
+","1. 
+2. 
+3. ","Pulou direto pro jogo",,High,Critical,Manual,Acceptance,"US-01,AC2",false,
+303,"[US-01 AC3] Ao clicar com o botão esquerdo na seleção de personagem, a tela de arena é exibida.",US-01,13,"Mateus Nedel dos Reis",23412,Passed,"2026-12-09 12:12:04","1. Na tela de seleção de personagem, posicionar o cursor sobre o personagem
+2. Clicar com o botão esquerdo do mouse
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de arena aparece
+","1. Passed
+2. Passed
+3. Passed
+","1. Mas nao consigo escolher um personagem
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-01,AC3",false,
+303,"[US-01 AC3] Ao clicar com o botão esquerdo na seleção de personagem, a tela de arena é exibida.",US-01,13,"Mateus Nedel dos Reis",0,Retest,"2026-12-09 12:14:35","1. Na tela de seleção de personagem, posicionar o cursor sobre o personagem
+2. Clicar com o botão esquerdo do mouse
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de arena aparece
+",,,,,High,Critical,Manual,Acceptance,"US-01,AC3",false,
+303,"[US-01 AC3] Ao clicar com o botão esquerdo na seleção de personagem, a tela de arena é exibida.",US-01,13,"Mateus Nedel dos Reis",15000,Failed,"2026-12-09 12:15:05","1. Na tela de seleção de personagem, posicionar o cursor sobre o personagem
+2. Clicar com o botão esquerdo do mouse
+3. Observar a tela exibida
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A tela de arena aparece
+","1. Failed
+2. Skipped
+3. Failed
+","1. 
+2. 
+3. ","Nao tem menu de arena",,High,Critical,Manual,Acceptance,"US-01,AC3",false,
+304,"[US-01 AC4] Ao clicar com o botão esquerdo na tela de arena, a partida carrega com Player e Boss visíveis.",US-01,13,"Mateus Nedel dos Reis",16358,Passed,"2026-12-09 12:12:22","1. Na tela de arena, clicar com o botão esquerdo do mouse
+2. Aguardar o carregamento da partida
+3. Observar a cena
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Player e Boss estão visíveis na arena
+","1. Passed
+2. Passed
+3. Passed
+","1. Mas nao consigo selecionar uma arena
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-01,AC4",false,
+304,"[US-01 AC4] Ao clicar com o botão esquerdo na tela de arena, a partida carrega com Player e Boss visíveis.",US-01,13,"Mateus Nedel dos Reis",0,Retest,"2026-12-09 12:15:11","1. Na tela de arena, clicar com o botão esquerdo do mouse
+2. Aguardar o carregamento da partida
+3. Observar a cena
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Player e Boss estão visíveis na arena
+",,,,,High,Critical,Manual,Acceptance,"US-01,AC4",false,
+304,"[US-01 AC4] Ao clicar com o botão esquerdo na tela de arena, a partida carrega com Player e Boss visíveis.",US-01,13,"Mateus Nedel dos Reis",15000,Failed,"2026-12-09 12:15:32","1. Na tela de arena, clicar com o botão esquerdo do mouse
+2. Aguardar o carregamento da partida
+3. Observar a cena
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Player e Boss estão visíveis na arena
+","1. Failed
+2. Skipped
+3. Failed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-01,AC4",false,
+305,"[US-01 AC5] Cliques repetidos rápidos nas telas de seleção não geram erro nem carregam a partida mais de uma vez.",US-01,13,"Mateus Nedel dos Reis",91000,Failed,"2026-12-09 12:16:22","1. Na tela de seleção de personagem, clicar 5+ vezes rapidamente com o botão esquerdo
+2. Repetir o mesmo na tela de arena, se ainda exibida
+3. Aguardar a partida carregar
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Não há mensagem de erro, travamento nem duplicação de Player/Boss; A partida foi carregada apenas uma vez
+","1. Failed
+2. Failed
+3. Skipped
+","1. 
+2. 
+3. ","Ambos menus nao existem",,High,Critical,Manual,Acceptance,"US-01,AC5",false,

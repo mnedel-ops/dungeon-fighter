@@ -1,0 +1,151 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+310,"[US-03 AC1] Settings exibe os botões Audio, Video, Controls, Accessibility e Back.",US-03,15,"Mateus Nedel dos Reis",11734,Passed,"2026-12-09 12:20:28","1. No menu principal, clicar em Settings
+2. Observar a tela exibida
+","1. 
+2. 
+","1. 
+2. Os botões Audio, Video, Controls, Accessibility e Back estão visíveis
+","1. Passed
+2. Passed
+","1. 
+2. ",,,Medium,Normal,Manual,Acceptance,"US-03,AC1",false,
+311,"[US-03 AC2] Cada botão de categoria abre a respectiva tela.",US-03,15,"Mateus Nedel dos Reis",21179,Passed,"2026-12-09 12:20:51","1. Abrir Settings
+2. Clicar em Audio; confirmar que a tela de áudio abre; clicar em Back
+3. Clicar em Video; confirmar que a tela de vídeo abre; clicar em Back
+4. Clicar em Controls; confirmar que a tela de controles abre; clicar em Back
+5. Clicar em Accessibility; confirmar que a tela de acessibilidade abre
+","1. 
+2. 
+3. 
+4. 
+5. 
+","1. 
+2. 
+3. 
+4. 
+5. Cada botão de categoria abre a respectiva tela.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. 
+2. 
+3. 
+4. 
+5. ",,,Medium,Normal,Manual,Acceptance,"US-03,AC2",false,
+312,"[US-03 AC3] O botão Back de cada sub-tela retorna para Settings.",US-03,15,"Mateus Nedel dos Reis",12687,Passed,"2026-12-09 12:21:05","1. Abrir Settings e entrar em Audio; clicar em Back; confirmar retorno a Settings
+2. Entrar em Video; clicar em Back; confirmar retorno a Settings
+3. Entrar em Controls; clicar em Back; confirmar retorno a Settings
+4. Entrar em Accessibility; clicar em Back; confirmar retorno a Settings
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. O botão Back de cada sub-tela retorna para Settings.
+","1. Passed
+2. Passed
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ",,,Medium,Normal,Manual,Acceptance,"US-03,AC3",false,
+313,"[US-03 AC4] O botão Back de Settings retorna ao menu principal.",US-03,15,"Mateus Nedel dos Reis",22444,Passed,"2026-12-09 12:21:32","1. Abrir Settings
+2. Clicar em Back
+","1. 
+2. 
+","1. 
+2. O menu principal é exibido
+","1. Passed
+2. Passed
+","1. 
+2. ",,,Medium,Normal,Manual,Acceptance,"US-03,AC4",false,
+314,"[US-04 AC1] A tela Controls lista: A/D mover, W pular, J ou E atacar, Shift ou K dash.",US-04,16,"Mateus Nedel dos Reis",8000,Failed,"2026-12-09 12:21:53","1. Abrir Settings e clicar em Controls
+2. Ler a lista de controles exibida
+3. Iniciar uma partida
+4. Testar cada tecla listada e confirmar que o comportamento corresponde ao texto
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. Constam: A/D mover, W pular, J ou E atacar, Shift ou K dash
+3. 
+4. A tela Controls lista: A/D mover, W pular, J ou E atacar, Shift ou K dash.
+","1. Passed
+2. Failed
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ","Nao tem controles para alterar",,Low,Normal,Manual,Acceptance,"US-04,AC1",false,
+315,"[US-04 AC2] O controle de volume altera o volume de música/efeitos de forma audível.",US-04,16,"Mateus Nedel dos Reis",6000,Failed,"2026-12-09 12:22:15","1. Abrir Settings e clicar em Audio
+2. Mover o slider de volume para o mínimo
+3. Iniciar uma partida e escutar música e efeitos (ataques, dano)
+4. Voltar a Audio e mover o slider para o máximo
+5. Iniciar uma partida e confirmar que o volume aumentou de forma audível
+","1. 
+2. 
+3. 
+4. 
+5. 
+","1. 
+2. 
+3. 
+4. 
+5. O controle de volume altera o volume de música/efeitos de forma audível.
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+5. Untested
+","1. 
+2. 
+3. 
+4. 
+5. ","Nao tem audio no jogo",,Low,Normal,Manual,Acceptance,"US-04,AC2",false,
+316,"[US-04 AC3] A opção de vídeo permite alternar entre janela e tela cheia.",US-04,16,"Mateus Nedel dos Reis",6000,Failed,"2026-12-09 12:22:39","1. Abrir Settings e clicar em Video
+2. Alternar a opção de janela/tela cheia
+3. Observar a janela do jogo; confirmar a mudança para tela cheia
+4. Alternar novamente; confirmar o retorno ao modo janela
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. A opção de vídeo permite alternar entre janela e tela cheia.
+","1. Passed
+2. Failed
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ","Nao mudou o enquadramento",,Low,Normal,Manual,Acceptance,"US-04,AC3",false,
+317,"[US-04 AC4] As configurações escolhidas persistem ao reabrir o jogo.",US-04,16,"Mateus Nedel dos Reis",4000,Failed,"2026-12-09 12:23:05","1. Alterar uma configuração (ex.: volume para um valor diferente do padrão e modo de vídeo)
+2. Fechar o jogo (Exit)
+3. Reabrir DungeonFighter.exe
+4. Abrir Settings e a tela correspondente
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. Os valores escolhidos foram mantidos
+","1. Failed
+2. Untested
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ","Nao tem controle sobre as confguracoes",,Low,Normal,Manual,Acceptance,"US-04,AC4",false,

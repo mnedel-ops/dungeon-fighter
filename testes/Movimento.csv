@@ -1,0 +1,301 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+318,"[US-05 AC1] Ao segurar D, o personagem anda para a direita com animação de caminhada.",US-05,17,"Mateus Nedel dos Reis",6006,Passed,"2026-12-09 12:23:45","1. Iniciar a partida e aguardar o jogador pousar no chão
+2. Segurar a tecla D por 2 s
+","1. 
+2. 
+","1. 
+2. O personagem anda para a direita; A animação de caminhada (Walk) é tocada durante o movimento
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-05,AC1",false,
+319,"[US-05 AC2] Ao segurar A, o personagem anda para a esquerda com animação de caminhada.",US-05,17,"Mateus Nedel dos Reis",8228,Passed,"2026-12-09 12:23:54","1. Iniciar a partida e aguardar o jogador pousar no chão
+2. Segurar a tecla A por 2 s
+","1. 
+2. 
+","1. 
+2. O personagem anda para a esquerda; A animação de caminhada (Walk) é tocada durante o movimento
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-05,AC2",false,
+320,"[US-05 AC3] Ao soltar a tecla, o personagem para e toca a animação Idle.",US-05,17,"Mateus Nedel dos Reis",5642,Passed,"2026-12-09 12:24:03","1. Iniciar a partida
+2. Segurar D até o personagem andar
+3. Soltar D
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O personagem para imediatamente; A animação Idle é tocada
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-05,AC3",false,
+321,"[US-05 AC4] O sprite e o machado viram para o lado da direção pressionada.",US-05,17,"Mateus Nedel dos Reis",13370,Passed,"2026-12-09 12:25:23","1. Iniciar a partida
+2. Pressionar A e observar o sprite e o machado
+3. Pressionar D e observar o sprite e o machado
+","1. 
+2. 
+3. 
+","1. 
+2. Ambos viram para a esquerda
+3. Ambos viram para a direita
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-05,AC4",false,
+322,"[US-05 AC5] Com A e D pressionados juntos, o personagem permanece parado.",US-05,17,"Mateus Nedel dos Reis",59481,Passed,"2026-12-09 12:25:15","1. Iniciar a partida e manter o jogador parado no chão
+2. Segurar A e D simultaneamente por 2 s
+3. Soltar as teclas e confirmar que o personagem volta ao Idle
+","1. 
+2. 
+3. 
+","1. 
+2. O personagem permanece parado (sem deslizar para nenhum lado)
+3. Com A e D pressionados juntos, o personagem permanece parado.
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-05,AC5",false,
+323,"[US-06 AC1] Ao pressionar pulo (W) no chão, o personagem deve subir.",US-06,18,"Mateus Nedel dos Reis",9569,Passed,"2026-12-09 12:25:29","1. Iniciar a partida e aguardar o jogador no chão
+2. Pressionar W uma vez
+","1. 
+2. 
+","1. 
+2. O personagem sobe
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,Manual,Acceptance,"US-06,AC1",false,
+324,"[US-06 AC2] Ao pressionar pulo (W) no ar, não deve ocorrer um segundo pulo.",US-06,18,"Mateus Nedel dos Reis",8140,Passed,"2026-12-09 12:25:38","1. Iniciar a partida
+2. Pressionar W e, durante a subida, pressionar W novamente
+3. Aguardar pousar, pular de novo e pressionar W durante a descida
+","1. 
+2. 
+3. 
+","1. 
+2. Não ocorre segundo pulo
+3. Também não ocorre segundo pulo
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-06,AC2",false,
+325,"[US-06 AC3] A animação Jump é ativada na subida e a Fall na descida.",US-06,18,"Mateus Nedel dos Reis",10571,Passed,"2026-12-09 12:25:50","1. Iniciar a partida
+2. Pressionar W
+3. Durante a subida, confirmar que a animação Jump é tocada
+4. Na descida, confirmar que a animação Fall é tocada
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. A animação Jump é ativada na subida e a Fall na descida.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-06,AC3",false,
+326,"[US-06 AC4] Ao colidir com uma plataforma acima, o movimento vertical deve ser interrompido.",US-06,18,"Mateus Nedel dos Reis",7000,Failed,"2026-12-09 12:26:08","1. Iniciar a partida e posicionar o jogador sob uma plataforma/teto
+2. Pressionar W
+","1. 
+2. 
+","1. 
+2. O movimento vertical é interrompido ao colidir com a plataforma; O personagem inicia a queda sem atravessá-la
+","1. Passed
+2. Failed
+","1. 
+2. ","Nao tem plataforma",,High,Critical,Manual,Acceptance,"US-06,AC4",false,
+327,"[US-06 AC5] Durante o pulo o personagem mantém o controle horizontal (A/D).",US-06,18,"Mateus Nedel dos Reis",10683,Passed,"2026-12-09 12:26:22","1. Iniciar a partida
+2. Pressionar W para pular
+3. Segurar D enquanto estiver no ar; confirmar deslocamento para a direita
+4. Repetir segurando A; confirmar deslocamento para a esquerda
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. 
+4. Durante o pulo o personagem mantém o controle horizontal (A/D).
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-06,AC5",false,
+328,"[US-06 AC6] Ao pousar, o personagem volta ao estado Idle/Walk.",US-06,18,"Mateus Nedel dos Reis",14247,Passed,"2026-12-09 12:26:38","1. Iniciar a partida
+2. Pressionar W e aguardar o pouso sem segurar outras teclas; confirmar Idle
+3. Pular novamente segurando D até o pouso; confirmar Walk
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. Ao pousar, o personagem volta ao estado Idle/Walk.
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-06,AC6",false,
+329,"[US-07 AC1] Ao pressionar Shift ou K, o personagem avança ~48 px em ~0,18 s na direção para a qual está virado.",US-07,19,"Mateus Nedel dos Reis",20389,Passed,"2026-12-09 12:26:59","1. Iniciar a partida e posicionar o jogador no centro da arena, virado para a direita
+2. Pressionar Shift e medir o deslocamento
+3. Reposicionar e repetir com a tecla K
+","1. 
+2. 
+3. 
+","1. 
+2. Avanço de ~48 px em ~0,18 s na direção virada
+3. O mesmo deslocamento e duração
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-07,AC1",false,
+330,"[US-07 AC2] A animação Dash é tocada e o controle normal retorna ao final do dash.",US-07,19,"Mateus Nedel dos Reis",8424,Passed,"2026-12-09 12:27:09","1. Iniciar a partida
+2. Pressionar Shift
+3. Ao final do dash, tentar andar (A/D)
+","1. 
+2. 
+3. 
+","1. 
+2. A animação Dash é tocada
+3. O controle normal retornou
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-07,AC2",false,
+331,"[US-07 AC3] Dash parado usa a última direção virada.",US-07,19,"Mateus Nedel dos Reis",12682,Passed,"2026-12-09 12:27:37","1. Iniciar a partida
+2. Segurar A para andar para a esquerda e soltar
+3. Com o personagem parado, pressionar Shift
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O dash ocorre para a esquerda (última direção virada)
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-07,AC3",false,
+332,"[US-07 AC4] Dash no ar não sofre queda durante sua duração.",US-07,19,"Mateus Nedel dos Reis",10936,Passed,"2026-12-09 12:27:35","1. Iniciar a partida
+2. Pressionar W para pular
+3. Pressionar Shift enquanto estiver no ar
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O personagem avança sem cair durante o dash; A queda retoma após o fim do dash
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-07,AC4",false,
+333,"[US-07 AC5] O dash não atravessa paredes ou limites da arena.",US-07,19,"Mateus Nedel dos Reis",10578,Passed,"2026-12-09 12:27:48","1. Iniciar a partida
+2. Andar até ficar próximo à parede/limite da arena
+3. Pressionar Shift em direção à parede
+4. Repetir para o outro lado da arena
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. O personagem não atravessa a parede nem ultrapassa o limite
+4. O dash não atravessa paredes ou limites da arena.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-07,AC5",false,
+334,"[US-07 AC6] O dash não é executado durante um ataque em andamento.",US-07,19,"Mateus Nedel dos Reis",12306,Passed,"2026-12-09 12:28:01","1. Iniciar a partida
+2. Pressionar J para iniciar um ataque
+3. Imediatamente pressionar Shift
+4. Após o fim do ataque, pressionar Shift e confirmar que o dash funciona
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. O dash não é executado durante o ataque
+4. O dash não é executado durante um ataque em andamento.
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Acceptance,"US-07,AC6",false,
+335,"[US-08 AC1] O personagem não ultrapassa o limite esquerdo da arena.",US-08,20,"Mateus Nedel dos Reis",8349,Passed,"2026-12-09 12:28:11","1. Iniciar a partida
+2. Segurar A até o personagem alcançar a borda esquerda
+3. Continuar segurando A por 3 s
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O personagem não ultrapassa o limite esquerdo da arena
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-08,AC1",false,
+336,"[US-08 AC2] O personagem não ultrapassa o limite direito da arena.",US-08,20,"Mateus Nedel dos Reis",14788,Passed,"2026-12-09 12:28:28","1. Iniciar a partida
+2. Segurar D até o personagem alcançar a borda direita
+3. Continuar segurando D por 3 s
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O personagem não ultrapassa o limite direito da arena
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-08,AC2",false,
+337,"[US-08 AC3] O personagem sempre pousa no chão e não cai para fora do mapa.",US-08,20,"Mateus Nedel dos Reis",11272,Passed,"2026-12-09 12:28:40","1. Iniciar a partida
+2. Combinar pulos (W) e dashes (Shift) em várias posições (centro, bordas, perto do Boss)
+3. Repetir por ~1 min
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O personagem sempre pousa no chão; Nunca cai para fora do mapa
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Acceptance,"US-08,AC3",false,

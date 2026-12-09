@@ -1,0 +1,51 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+306,"[US-02 AC1] Ao clicar em Credits, a tela de créditos é exibida.",US-02,14,"Mateus Nedel dos Reis",14000,Failed,"2026-12-09 12:17:57","1. No menu principal, clicar em Credits
+2. Observar a tela exibida
+","1. 
+2. 
+","1. 
+2. A tela de créditos aparece com seu conteúdo
+","1. Passed
+2. Failed
+","1. 
+2. ","Menu de Creditos nao aparece",,Medium,Normal,Manual,Acceptance,"US-02,AC1",false,
+307,"[US-02 AC2] A tela de créditos permite voltar ao menu principal.",US-02,14,"Mateus Nedel dos Reis",9000,Failed,"2026-12-09 12:18:27","1. Na tela de créditos, localizar o botão/ação de voltar
+2. Acionar o botão/ação de voltar
+","1. 
+2. 
+","1. 
+2. O menu principal é exibido com todos os botões
+","1. Failed
+2. Skipped
+","1. 
+2. ","Sem menu de creditos",,Medium,Normal,Manual,Acceptance,"US-02,AC2",false,
+308,"[US-02 AC3] Ao clicar em Exit, o jogo fecha em até 2 segundos.",US-02,14,"Mateus Nedel dos Reis",22619,Passed,"2026-12-09 12:18:53","1. No menu principal, preparar um cronômetro
+2. Clicar em Exit e iniciar o cronômetro no mesmo instante
+3. Parar o cronômetro quando a janela fechar
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. O tempo foi ≤ 2 s e o processo não ficou ativo no Gerenciador de Tarefas
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,Medium,Normal,Manual,Acceptance,"US-02,AC3",false,
+309,"[US-02 AC4] Fechar a janela durante a partida encerra o jogo sem travar.",US-02,14,"Mateus Nedel dos Reis",26495,Passed,"2026-12-09 12:19:21","1. Iniciar uma partida (Versus → personagem → arena → clique)
+2. Com a partida em andamento, fechar a janela pelo X
+3. Repetir o teste com Alt+F4 em uma nova partida
+","1. 
+2. 
+3. 
+","1. 
+2. O jogo fecha sem travar nem exibir erro
+3. O processo não permanece ativo no Gerenciador de Tarefas
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,Medium,Normal,Manual,Acceptance,"US-02,AC4",false,
